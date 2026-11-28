@@ -1,0 +1,25 @@
+# config/experiment.yaml — paramètres figés du système multi-agents.
+# Toute mesure dépendant du modèle de langage se rejoue à partir d'ici.
+# Empreintes = identifiants de manifeste Ollama (cf. `ollama list`).
+
+modele_principal:
+  etiquette: "qwen3:8b"       # 16 Go de RAM
+  digest: "500a1f067a9f"
+  temperature: 0              # réponse la plus déterministe possible
+  graine: 42                  # seed Ollama, pour la reproductibilité
+  num_ctx: 8192               # contexte conseillé (annexe A, 16 Go)
+
+modeles_ablation:             # étude d'ablation du Lot 4
+  petit_8go:
+    etiquette: "qwen3:4b"
+    digest: "359d7dd4bcda"
+  tres_petit_ci:              # utilisé par `make reproduce-small`
+    etiquette: "qwen3:0.6b"
+    digest: "7df6b6e09427"
+
+embeddings:                   # RAG (rechercher_standard)
+  etiquette: "nomic-embed-text:latest"
+  digest: "0a109f422b47"
+
+ollama:
+  base_url: "http://localhost:11434"   # fournisseur local, aucune API payante
