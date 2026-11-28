@@ -1,0 +1,109 @@
+"""Infrastructure commune des agents : modèle local, outils MCP, boucle d'exécution.
+
+Fournit : le chargement du modèle (paramètres figés de config/experiment.yaml),
+le chargement des outils via le serveur MCP (choix A), le décodage des retours
+d'outils, et une boucle tool-calling générique qui journalise chaque appel et ne
+renvoie au modèle qu'un **résumé** des résultats (pour tenir dans le contexte).
+"""
+from __future__ import annotations
+
+import collections
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+import yaml
+from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain_ollama import ChatOllama
+
+CONFIG_DEFAUT = "config/experiment.yaml"
+
+
+def charger_config(chemin: str | Path = CONFIG_DEFAUT) -> dict:
+    return yaml.safe_load(Path(chemin).read_text(encoding="utf-8"))
+
+
+def creer_llm(config: dict) -> ChatOllama:
+    """Instancie le modèle local avec les paramètres figés (température, seed, contexte)."""
+    m = config["modele_principal"]
+    params: dict[str, Any] = {
+        "model": m["etiquette"], "temperature": m["temperature"],
+        "num_ctx": m["num_ctx"], "seed": m["graine"],
+    }
+    base = config.get("ollama", {}).get("base_url")
+    if base:
+        params["base_url"] = base
+    return ChatOllama(**params)
+
+
+def client_mcp() -> MultiServerMCPClient:
+    return MultiServerMCPClient({
+        "pqc": {"command": sys.executable, "args": ["-m", "pqc_copilot.mcp_server"],
+                "transport": "stdio"}
+    })
+
+
+async def charger_outils() -> dict:
+    """Charge les outils du serveur MCP, indexés par nom."""
+    return {t.name: t for t in await client_mcp().get_tools()}
+
+
+def decoder(res: Any) -> Any:
+    """Décode un retour d'outil MCP (liste de blocs 'text' portant du JSON)."""
+    if isinstance(res, list):
+        return [json.loads(b["text"]) if isinstance(b, dict) and "text" in b else b for b in res]
+    if isinstance(res, str):
+        return json.loads(res)
+    return res
+
+
+def resumer(nom_outil: str, decode: Any) -> str:
+    """Résumé court d'un résultat, destiné au contexte du modèle (pas les données brutes)."""
+    if isinstance(decode, list):
+        par_type = collections.Counter(d.get("type") for d in decode if isinstance(d, dict))
+        details = f" ({dict(par_type)})" if par_type else ""
+        return f"{nom_outil} : {len(decode)} trouvaille(s){details}"
+    if isinstance(decode, dict):
+        apercu = ", ".join(f"{k}={v}" for k, v in list(decode.items())[:4])
+        return f"{nom_outil} : {apercu}"
+    return f"{nom_outil} : {decode}"
+
+
+async def boucle_outils(llm, outils: dict, systeme: str, demande: str,
+                        journal, nom_agent: str, max_tours: int = 6) -> tuple[list, list]:
+    """Boucle tool-calling : le modèle décide, le code exécute via MCP et résume.
+
+    Renvoie (resultats_listes_concatenes, messages). Les résultats complets sont
+    journalisés et collectés ; seuls des résumés retournent au modèle.
+    """
+    llm_outils = llm.bind_tools(list(outils.values()))
+    messages: list = [SystemMessage(content=systeme), HumanMessage(content=demande)]
+    collectes: list = []
+
+    for _ in range(max_tours):
+        rep = await llm_outils.ainvoke(messages)
+        journal.message(nom_agent, "assistant", rep.content or "(appel d'outil)")
+        messages.append(rep)
+        if not rep.tool_calls:
+            break
+        for tc in rep.tool_calls:
+            outil = outils.get(tc["name"])
+            if outil is None:  # hors liste fermée : refus explicite
+                journal.appel_outil(nom_agent, tc["name"], tc["args"], erreur="hors liste fermee")
+                messages.append(ToolMessage(content="Outil non autorise pour cet agent.",
+                                            tool_call_id=tc["id"]))
+                continue
+            try:
+                decode = decoder(await outil.ainvoke(tc["args"]))
+            except Exception as e:  # robustesse : un outil en échec n'interrompt pas l'agent
+                journal.appel_outil(nom_agent, tc["name"], tc["args"], erreur=str(e))
+                messages.append(ToolMessage(content=f"Erreur outil : {e}", tool_call_id=tc["id"]))
+                continue
+            journal.appel_outil(nom_agent, tc["name"], tc["args"], resultat=decode)
+            if isinstance(decode, list):
+                collectes.extend(decode)
+            messages.append(ToolMessage(content=resumer(tc["name"], decode), tool_call_id=tc["id"]))
+
+    return collectes, messages
