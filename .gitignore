@@ -65,3 +65,4 @@ data/si_*/ssh/authorized_keys
 out/
 demonstrateur/pki/
 results/
+traces/
