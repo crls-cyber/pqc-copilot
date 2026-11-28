@@ -40,12 +40,16 @@ def detecter_cles_reutilisees(pki_dir: str | Path) -> list[CryptoFinding]:
     findings: list[CryptoFinding] = []
     for emp, fichiers in empreintes.items():
         if len(fichiers) > 1:
-            findings.append(CryptoFinding(
-                type="related-crypto-material", primitive="clé réutilisée",
-                emplacement=f"{pki_dir}/ ({', '.join(sorted(fichiers))})",
-                outil="detecter_cles_reutilisees",
-                details={"fichiers": sorted(fichiers), "empreinte": emp},
-            ))
+            tries = sorted(fichiers)
+            # un finding par fichier du groupe : chacun est un actif localisé,
+            # appariable à la vérité terrain par son chemin exact.
+            for nom in tries:
+                findings.append(CryptoFinding(
+                    type="related-crypto-material", primitive="clé réutilisée",
+                    emplacement=f"{pki_dir}/{nom}",
+                    outil="detecter_cles_reutilisees",
+                    details={"reutilise_avec": [f for f in tries if f != nom], "empreinte": emp},
+                ))
     return findings
 
 

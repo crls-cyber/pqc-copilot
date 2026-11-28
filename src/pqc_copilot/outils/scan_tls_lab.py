@@ -62,12 +62,15 @@ def scan_tls_lab(chemin: str | Path) -> list[CryptoFinding]:
                     emplacement=f"{f}:{i}", outil=_OUTIL, details={"fichier": valeur},
                 ))
 
-    # Dédoublonnage par (type, primitive).
+    # Dédoublonnage par (fichier, type, primitive) : un même protocole déclaré
+    # sur deux vhosts distincts reste deux actifs distincts.
     vus: set = set()
     uniques: list[CryptoFinding] = []
     for x in findings:
-        if (x.type, x.primitive) in vus:
+        fichier = x.emplacement.rsplit(":", 1)[0]
+        cle = (fichier, x.type, x.primitive)
+        if cle in vus:
             continue
-        vus.add((x.type, x.primitive))
+        vus.add(cle)
         uniques.append(x)
     return uniques

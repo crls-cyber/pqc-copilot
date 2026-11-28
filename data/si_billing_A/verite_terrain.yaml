@@ -333,7 +333,7 @@ actifs:
   - id: SSH-08
     composant: ssh
     emplacement: "ssh/sshd_config — KEX hérité du défaut"
-    type: algorithm
+    type: protocol
     primitive: diffie-hellman-group14-sha1
     usage: "algorithme d'échange activé implicitement"
     visibilite: cache

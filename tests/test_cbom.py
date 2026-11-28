@@ -30,11 +30,16 @@ def test_detecter_cles_reutilisees_signale_doublon(tmp_path):
     _ecrire_cle(tmp_path, "server-tls.key", autre)
 
     findings = detecter_cles_reutilisees(tmp_path)
-    assert len(findings) == 1
-    f = findings[0]
-    assert f.type == "related-crypto-material"
-    assert f.primitive == "clé réutilisée"
-    assert f.details["fichiers"] == ["client-mtls.key", "facture-signing.key"]
+    # un finding par fichier du couple réutilisé, localisé sur ce fichier
+    assert len(findings) == 2
+    assert all(f.type == "related-crypto-material" for f in findings)
+    assert all(f.primitive == "clé réutilisée" for f in findings)
+    empl = sorted(f.emplacement for f in findings)
+    assert empl == [f"{tmp_path}/client-mtls.key", f"{tmp_path}/facture-signing.key"]
+    # chaque finding référence l'autre clé du couple
+    par_fichier = {f.emplacement.split("/")[-1]: f.details["reutilise_avec"] for f in findings}
+    assert par_fichier["facture-signing.key"] == ["client-mtls.key"]
+    assert par_fichier["client-mtls.key"] == ["facture-signing.key"]
 
 
 def test_detecter_cles_reutilisees_aucun_doublon(tmp_path):

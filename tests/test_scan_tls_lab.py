@@ -34,14 +34,22 @@ def test_commentaires_ignores(tmp_path):
     assert _prims(f) == {"TLS 1.3"}
 
 
-def test_dedoublonnage(tmp_path):
-    (tmp_path / "a.conf").write_text("ssl_protocols TLSv1.2;\n")
-    (tmp_path / "b.conf").write_text("ssl_protocols TLSv1.2;\n")
+def test_dedoublonnage_intra_fichier(tmp_path):
+    # un doublon dans le même fichier ne compte qu'une fois
+    (tmp_path / "a.conf").write_text("ssl_protocols TLSv1.2;\nssl_protocols TLSv1.2;\n")
     f = scan_tls_lab(tmp_path)
     assert len([x for x in f if x.primitive == "TLS 1.2"]) == 1
 
 
-def test_repertoire_sept_actifs(tmp_path):
+def test_meme_protocole_deux_fichiers_compte_double(tmp_path):
+    # deux vhosts distincts déclarant le même protocole = deux actifs
+    (tmp_path / "a.conf").write_text("ssl_protocols TLSv1.2;\n")
+    (tmp_path / "b.conf").write_text("ssl_protocols TLSv1.2;\n")
+    f = scan_tls_lab(tmp_path)
+    assert len([x for x in f if x.primitive == "TLS 1.2"]) == 2
+
+
+def test_repertoire_huit_actifs(tmp_path):
     (tmp_path / "tls.conf").write_text(
         "ssl_protocols TLSv1.2 TLSv1.3;\n"
         "ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384;\n"
@@ -51,7 +59,8 @@ def test_repertoire_sept_actifs(tmp_path):
     (tmp_path / "legacy.conf").write_text("ssl_protocols TLSv1.2;\nssl_ciphers AES256-GCM-SHA384;\n")
     (tmp_path / "snip.conf").write_text("ssl_ciphers AES128-SHA;\n")
     f = scan_tls_lab(tmp_path)
-    assert len(f) == 7
+    # tls.conf: TLS1.2,TLS1.3,suite,X25519,DH (5) + legacy: TLS1.2,suite (2) + snip: suite (1)
+    assert len(f) == 8
 
 
 def test_vide(tmp_path):
