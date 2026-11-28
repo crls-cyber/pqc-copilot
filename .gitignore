@@ -6,6 +6,7 @@
 # --- Secrets et identifiants (JAMAIS versionnés) ---------------------------
 .env
 .env.*
+!.env.example
 *.key
 *.pem
 *.p12
