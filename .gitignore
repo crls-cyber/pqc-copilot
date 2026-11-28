@@ -55,3 +55,10 @@ Thumbs.db
 
 # --- Jupyter ---------------------------------------------------------------
 .ipynb_checkpoints/
+
+# --- Artefacts générés du SI fictif (régénérés par generate_pki.py) --------
+data/si_*/pki/
+data/si_*/ssh/ssh_host_*
+data/si_*/ssh/admin_ed25519
+data/si_*/ssh/admin_ed25519.pub
+data/si_*/ssh/authorized_keys
