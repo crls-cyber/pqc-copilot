@@ -8,6 +8,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from pqc_copilot.cbom import (
     construire_cbom,
     detecter_cles_reutilisees,
+    inventorier_si,
     valider_schema,
 )
 from pqc_copilot.modeles import CryptoFinding
@@ -120,3 +121,21 @@ def test_valider_schema_detecte_un_cbom_invalide():
     valide, erreur = valider_schema(cbom)
     assert not valide
     assert erreur
+
+
+def test_inventorier_si_agrege_les_outils(tmp_path):
+    # mini-SI : inventorier_si doit agréger les trouvailles de plusieurs outils
+    # et tolérer des répertoires pki/ ssh/ vides.
+    for sous in ("pki", "ssh", "nginx", "api"):
+        (tmp_path / sous).mkdir()
+    (tmp_path / "api" / "x.py").write_text(
+        "import bcrypt\nbcrypt.hashpw(b'x', bcrypt.gensalt())\n", encoding="utf-8")
+    (tmp_path / "nginx" / "t.conf").write_text("ssl_protocols TLSv1.3;\n", encoding="utf-8")
+
+    findings = inventorier_si(tmp_path)
+    outils = {f.outil for f in findings}
+    primitives = {f.primitive for f in findings}
+    assert "semgrep_crypto" in outils
+    assert "scan_tls_lab" in outils
+    assert "bcrypt" in primitives
+    assert "TLS 1.3" in primitives

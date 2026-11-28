@@ -6,12 +6,13 @@
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install test reproduce reproduce-small clean
+.PHONY: help install test cov reproduce reproduce-small clean
 
 help:
 	@echo "Cibles disponibles :"
 	@echo "  make install          Installe l'environnement fige (uv sync)"
 	@echo "  make test             Lance la suite de tests (pytest)"
+	@echo "  make cov              Lance les tests avec couverture (>=70%)"
 	@echo "  make reproduce        Reconstruit results/ (pipeline complet)"
 	@echo "  make reproduce-small  Version reduite pour la CI (petit modele)"
 	@echo "  make clean            Supprime caches et artefacts regenerables"
@@ -31,3 +32,6 @@ reproduce-small:
 clean:
 	rm -rf .pytest_cache .ruff_cache .mypy_cache
 	find . -type d -name __pycache__ -prune -exec rm -rf {} +
+
+cov:
+	uv run pytest --cov=pqc_copilot --cov-report=term-missing --cov-fail-under=70
