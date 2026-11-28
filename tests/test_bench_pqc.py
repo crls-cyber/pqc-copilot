@@ -1,0 +1,66 @@
+"""Tests des parsers et de l'analyse de bench_pqc (sans conteneur)."""
+from pqc_copilot.outils.bench_pqc import analyser, parser_mesures
+
+# Sortie figée reproduisant le format réel de mesurer.sh (valeurs constatées sur
+# le conteneur OpenSSL 3.5 ; les débits de handshake sont des exemples plausibles).
+SORTIE = """\
+env.openssl=OpenSSL 3.5.9 29 Sep 2026
+taille.signature.ML-DSA-65=3309
+taille.signature.ECDSA-P256=72
+taille.signature.RSA-2048=256
+taille.pubkey_sig.ML-DSA-65=1974
+taille.pubkey_sig.ECDSA-P256=91
+taille.pubkey_sig.RSA-2048=294
+taille.cert.ML-DSA-65=5520
+taille.cert.ECDSA-P256=396
+taille.cert.RSA-2048=791
+taille.kem_pubkey.ML-KEM-768=1206
+taille.kem_pubkey.X25519=44
+temps.handshake_cps.ECDSA-P256_X25519=2500.0
+temps.handshake_cps.ECDSA-P256_X25519MLKEM768=2058.67
+temps.handshake_cps.RSA-2048_X25519=2300.0
+temps.handshake_cps.ML-DSA-65_X25519=2100.0
+temps.handshake_cps.ML-DSA-65_X25519MLKEM768=2000.0
+"""
+
+
+def test_parser_convertit_les_types():
+    plat = parser_mesures(SORTIE)
+    assert plat["taille.signature.ML-DSA-65"] == 3309          # int
+    assert plat["temps.handshake_cps.ECDSA-P256_X25519MLKEM768"] == 2058.67  # float
+    assert plat["env.openssl"].startswith("OpenSSL 3.5")       # str
+    assert isinstance(plat["taille.kem_pubkey.X25519"], int)
+
+
+def test_parser_ignore_lignes_vides_et_commentaires():
+    plat = parser_mesures("# un commentaire\n\ntaille.cert.X=10\nbruit sans egal\n")
+    assert plat == {"taille.cert.X": 10}
+
+
+def test_analyser_structure_les_tailles():
+    m = analyser(parser_mesures(SORTIE))
+    assert m["tailles_octets"]["signature"]["ML-DSA-65"] == 3309
+    assert m["tailles_octets"]["kem_pubkey"]["X25519"] == 44
+    assert m["tailles_octets"]["certificat"]["ECDSA-P256"] == 396
+    assert m["environnement"]["openssl"].startswith("OpenSSL 3.5")
+
+
+def test_analyser_calcule_les_surcouts():
+    m = analyser(parser_mesures(SORTIE))
+    s = m["surcouts"]
+    assert s["signature_mldsa65_vs_ecdsa_p256"] == round(3309 / 72, 1)      # ~46.0
+    assert s["kem_mlkem768_vs_x25519"] == round(1206 / 44, 1)               # ~27.4
+    assert s["certificat_mldsa65_vs_ecdsa_p256"] == round(5520 / 396, 1)    # ~13.9
+
+
+def test_analyser_cout_temps_en_pourcentage():
+    m = analyser(parser_mesures(SORTIE))
+    # tout-PQC (2000) vs classique (2500) => -20 % de débit
+    assert m["surcouts"]["handshake_debit_tout_pqc_vs_classique_pct"] == -20.0
+
+
+def test_analyser_tolere_mesures_manquantes():
+    # un sous-ensemble sans certains algos ne doit pas lever
+    m = analyser(parser_mesures("taille.signature.ML-DSA-65=3309\n"))
+    assert m["surcouts"]["signature_mldsa65_vs_ecdsa_p256"] is None
+    assert m["handshake_cps"] == {}

@@ -1,0 +1,122 @@
+"""Mesures comparatives du démonstrateur TLS post-quantique (`bench_pqc`).
+
+Outil déterministe de l'agent Démonstrateur. Il ne fait aucune cryptographie
+lui-même : il pilote OpenSSL 3.5 dans le conteneur `pqc-demo` (via `mesurer.sh`),
+puis parse et analyse les mesures. Deux familles :
+
+- **tailles** (déterministes, en DER) : signatures, clés publiques, certificats,
+  clés d'échange KEM — X25519MLKEM768 / ML-DSA-65 face à X25519 / ECDSA / RSA ;
+- **temps** (avec variance) : débit de handshake TLS 1.3 (`s_time`) par config.
+
+La logique de parsing et d'analyse est pure et testée ; seule la collecte
+(`collecter`) lance le conteneur.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+
+def parser_mesures(texte: str) -> dict[str, object]:
+    """Transforme les lignes « cle=valeur » de mesurer.sh en dictionnaire plat.
+
+    Les valeurs purement numériques sont converties en int ou float.
+    """
+    plat: dict[str, object] = {}
+    for ligne in texte.splitlines():
+        ligne = ligne.strip()
+        if not ligne or ligne.startswith("#") or "=" not in ligne:
+            continue
+        cle, val = ligne.split("=", 1)
+        cle, val = cle.strip(), val.strip()
+        if val.isdigit():
+            plat[cle] = int(val)
+        else:
+            try:
+                plat[cle] = float(val)
+            except ValueError:
+                plat[cle] = val
+    return plat
+
+
+def _sous_dict(plat: dict, prefixe: str) -> dict:
+    """Extrait {dernier_segment: valeur} pour toutes les clés d'un préfixe."""
+    n = len(prefixe)
+    return {k[n:]: v for k, v in plat.items() if k.startswith(prefixe)}
+
+
+def _ratio(num, den) -> float | None:
+    if isinstance(num, (int, float)) and isinstance(den, (int, float)) and den:
+        return round(num / den, 1)
+    return None
+
+
+def analyser(plat: dict) -> dict:
+    """Structure les mesures et calcule les surcoûts du post-quantique."""
+    tailles = {
+        "signature": _sous_dict(plat, "taille.signature."),
+        "pubkey_signature": _sous_dict(plat, "taille.pubkey_sig."),
+        "certificat": _sous_dict(plat, "taille.cert."),
+        "kem_pubkey": _sous_dict(plat, "taille.kem_pubkey."),
+    }
+    handshake = _sous_dict(plat, "temps.handshake_cps.")
+
+    sig, cert, kem = tailles["signature"], tailles["certificat"], tailles["kem_pubkey"]
+    surcouts = {
+        "signature_mldsa65_vs_ecdsa_p256": _ratio(sig.get("ML-DSA-65"), sig.get("ECDSA-P256")),
+        "certificat_mldsa65_vs_ecdsa_p256": _ratio(cert.get("ML-DSA-65"), cert.get("ECDSA-P256")),
+        "kem_mlkem768_vs_x25519": _ratio(kem.get("ML-KEM-768"), kem.get("X25519")),
+    }
+    # Coût en temps du tout-post-quantique : débit relatif au classique (en %).
+    base = handshake.get("ECDSA-P256_X25519")
+    pqc = handshake.get("ML-DSA-65_X25519MLKEM768")
+    if isinstance(base, (int, float)) and isinstance(pqc, (int, float)) and base:
+        surcouts["handshake_debit_tout_pqc_vs_classique_pct"] = round(100 * (pqc - base) / base, 1)
+
+    resultat = {"tailles_octets": tailles, "handshake_cps": handshake, "surcouts": surcouts}
+    if "env.openssl" in plat:
+        resultat["environnement"] = {"openssl": plat["env.openssl"]}
+    return resultat
+
+
+def collecter(image: str = "pqc-demo", pki: str = "demonstrateur/pki",
+              script: str = "demonstrateur/mesurer.sh", duree: int = 2) -> str:
+    """Lance mesurer.sh dans le conteneur et renvoie sa sortie brute."""
+    pki_abs = str(Path(pki).resolve())
+    script_abs = str(Path(script).resolve())
+    cmd = [
+        "docker", "run", "--rm", "-e", f"DUREE={duree}",
+        "-v", f"{pki_abs}:/demo/pki",
+        "-v", f"{script_abs}:/demo/mesurer.sh:ro",
+        "-w", "/demo/pki", image, "sh", "/demo/mesurer.sh",
+    ]
+    return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
+
+
+def bench_pqc(image: str = "pqc-demo", pki: str = "demonstrateur/pki",
+              script: str = "demonstrateur/mesurer.sh", duree: int = 2,
+              sortie: str = "results/metrics.json") -> dict:
+    """Collecte, analyse et écrit les métriques du démonstrateur."""
+    brut = collecter(image=image, pki=pki, script=script, duree=duree)
+    metrics = analyser(parser_mesures(brut))
+    chemin = Path(sortie)
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
+    return metrics
+
+
+if __name__ == "__main__":
+    import sys
+
+    m = bench_pqc(duree=int(sys.argv[1]) if len(sys.argv) > 1 else 2)
+    t = m["tailles_octets"]
+    print("=== Tailles (octets, DER) ===")
+    for fam, d in t.items():
+        print(f"  {fam}: {d}")
+    print("=== Handshakes/seconde ===")
+    for k, v in m["handshake_cps"].items():
+        print(f"  {k}: {v}")
+    print("=== Surcoûts post-quantique ===")
+    for k, v in m["surcouts"].items():
+        print(f"  {k}: {v}")
