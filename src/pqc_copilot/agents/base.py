@@ -59,6 +59,22 @@ def decoder(res: Any) -> Any:
     return res
 
 
+def decoder_dict(res: Any) -> dict:
+    """Décode un retour d'outil MCP censé porter un dict unique."""
+    d = decoder(res)
+    if isinstance(d, list):
+        return d[0] if d and isinstance(d[0], dict) else {}
+    return d if isinstance(d, dict) else {}
+
+
+async def synthese(llm, systeme: str, demande: str, journal, nom_agent: str) -> str:
+    """Un appel au modèle sans outil : il explique/synthétise un résultat déjà calculé."""
+    rep = await llm.ainvoke([SystemMessage(content=systeme), HumanMessage(content=demande)])
+    contenu = rep.content if isinstance(rep.content, str) else str(rep.content)
+    journal.message(nom_agent, "assistant", contenu)
+    return contenu
+
+
 def resumer(nom_outil: str, decode: Any) -> str:
     """Résumé court d'un résultat, destiné au contexte du modèle (pas les données brutes)."""
     if isinstance(decode, list):

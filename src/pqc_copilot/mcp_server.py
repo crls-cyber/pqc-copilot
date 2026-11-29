@@ -13,6 +13,7 @@ from __future__ import annotations
 from mcp.server.fastmcp import FastMCP
 
 from .cbom import construire_cbom as _construire_cbom
+from .cbom import detecter_cles_reutilisees as _detecter_cles_reutilisees
 from .cbom import valider_schema as _valider_schema
 from .modeles import CryptoFinding
 from .outils.analyser_x509 import analyser_x509 as _analyser_x509
@@ -56,6 +57,12 @@ def scan_tls_lab(chemin: str) -> list[dict]:
 def semgrep_crypto(chemin: str) -> list[dict]:
     """Détecte la cryptographie dans le code Python et les configurations (AST + motifs)."""
     return _vers_dicts(_semgrep_crypto(chemin))
+
+
+@mcp.tool()
+def detecter_cles_reutilisees(chemin: str) -> list[dict]:
+    """Détecte les clés privées réutilisées entre plusieurs usages (répertoire PKI)."""
+    return _vers_dicts(_detecter_cles_reutilisees(chemin))
 
 
 # --- Cartographe -----------------------------------------------------------
