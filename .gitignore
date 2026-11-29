@@ -66,3 +66,6 @@ out/
 demonstrateur/pki/
 results/
 traces/
+
+# Corpus RAG : PDF regenerables (5 via script) ou a licence non explicite (avis ANSSI) -> non versionnes
+data/standards/*.pdf

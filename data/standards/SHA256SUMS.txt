@@ -1,0 +1,6 @@
+d1d67cc3d6a3252530f86a6cba88591983f7a20b3799b3c453e9dced9fa9eea3  data/standards/ANSSI-avis-migration-2023.pdf
+aa6be4b81dc0ffce4569865d5520e7bf3db3e2b6e3573f278a8019d6ef4ccc56  data/standards/ANSSI-FT-11-TLS-1.3.pdf
+fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac  data/standards/FIPS-203-ML-KEM.pdf
+57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b  data/standards/FIPS-204-ML-DSA.pdf
+8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d  data/standards/FIPS-205-SLH-DSA.pdf
+3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280  data/standards/NIST-IR-8547-transition.pdf
