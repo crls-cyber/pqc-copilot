@@ -28,7 +28,11 @@ SYSTEME = (
     "justification. Reste concis (phrases courtes). Cible : ML-KEM-768 pour "
     "l'echange, ML-DSA-65 pour les signatures, AES-256 et SHA-384 pour le "
     "symetrique. Appuie tes justifications sur les References de standards fournies "
-    "(cite-les par source et page) ; ne cite aucun standard de memoire."
+    "(cite-les par source et page) ; ne cite aucun standard de memoire. Renseigne "
+    "le champ 'standard' de CHAQUE vague avec la reference normative principale "
+    "issue des References fournies, au format 'source p.N' (ex. "
+    "'FIPS-204-ML-DSA.pdf p.17') ; laisse-le vide seulement si aucune reference "
+    "ne s'applique."
 )
 
 
