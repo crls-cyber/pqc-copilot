@@ -1,8 +1,9 @@
 """Serveur MCP exposant les outils déterministes du copilote PQC.
 
-Expose, via le SDK Model Context Protocol officiel (FastMCP), les huit outils
-des Lots 1-2. Les agents LangGraph les consomment par un client MCP
-(langchain-mcp-adapters) : MCP est la **couche d'outils** du système.
+Expose, via le SDK Model Context Protocol officiel (FastMCP), les outils
+déterministes des Lots 1 à 3 (inventaire, CBOM, risque, bench, RAG). Les agents
+LangGraph les consomment par un client MCP (langchain-mcp-adapters) : MCP est la
+**couche d'outils** du système.
 
 Principe inchangé : toute la cryptographie et tous les calculs sont faits ici,
 dans du code déterministe déjà testé ; le modèle de langage ne fait que décider
@@ -21,6 +22,7 @@ from .outils.bench_pqc import bench_pqc as _bench_pqc
 from .outils.scan_ssh import scan_ssh as _scan_ssh
 from .outils.scan_tls_lab import scan_tls_lab as _scan_tls_lab
 from .outils.semgrep_crypto import semgrep_crypto as _semgrep_crypto
+from .rag import rechercher_standard as _rechercher_standard
 from .score_mosca import score_mosca as _score_mosca
 
 mcp = FastMCP("pqc-copilot")
@@ -91,6 +93,13 @@ def score_mosca(findings: list[dict]) -> dict:
 def bench_pqc(duree: int = 2) -> dict:
     """Mesure comparative du démonstrateur TLS post-quantique (tailles DER + handshake)."""
     return _bench_pqc(duree=duree)
+
+
+# --- Architecte ------------------------------------------------------------
+@mcp.tool()
+def rechercher_standard(requete: str, k: int = 4) -> list[dict]:
+    """Recherche les k passages de standards PQC (FIPS/NIST/ANSSI) les plus proches de la requête."""
+    return _rechercher_standard(requete, k=k)
 
 
 def principal() -> None:
