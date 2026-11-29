@@ -4,9 +4,14 @@ Fournit : le chargement du modèle (paramètres figés de config/experiment.yaml
 le chargement des outils via le serveur MCP (choix A), le décodage des retours
 d'outils, et une boucle tool-calling générique qui journalise chaque appel et ne
 renvoie au modèle qu'un **résumé** des résultats (pour tenir dans le contexte).
+
+Robustesse (Lot 3g) : tout appel externe (modèle, outil) est borné par un
+timeout via `borne()`, de sorte qu'un Ollama ou un outil figé ne bloque jamais
+l'audit indéfiniment. Les agents réutilisent `borne()` pour leurs appels directs.
 """
 from __future__ import annotations
 
+import asyncio
 import collections
 import json
 import sys
@@ -19,6 +24,17 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_ollama import ChatOllama
 
 CONFIG_DEFAUT = "config/experiment.yaml"
+
+TIMEOUT_LLM = 1200.0   # s : borne d'un appel au modele (genereux : generation CPU lente)
+TIMEOUT_OUTIL = 180.0  # s : borne d'un appel d'outil (les outils sont rapides)
+
+
+async def borne(coro, timeout_s: float, quoi: str):
+    """Borne une coroutine par un timeout ; convertit en TimeoutError lisible."""
+    try:
+        return await asyncio.wait_for(coro, timeout=timeout_s)
+    except asyncio.TimeoutError as e:
+        raise TimeoutError(f"{quoi} a depasse {timeout_s:.0f}s") from e
 
 
 def charger_config(chemin: str | Path = CONFIG_DEFAUT) -> dict:
@@ -69,7 +85,9 @@ def decoder_dict(res: Any) -> dict:
 
 async def synthese(llm, systeme: str, demande: str, journal, nom_agent: str) -> str:
     """Un appel au modèle sans outil : il explique/synthétise un résultat déjà calculé."""
-    rep = await llm.ainvoke([SystemMessage(content=systeme), HumanMessage(content=demande)])
+    rep = await borne(
+        llm.ainvoke([SystemMessage(content=systeme), HumanMessage(content=demande)]),
+        TIMEOUT_LLM, f"synthese({nom_agent})")
     contenu = rep.content if isinstance(rep.content, str) else str(rep.content)
     journal.message(nom_agent, "assistant", contenu)
     return contenu
@@ -99,7 +117,7 @@ async def boucle_outils(llm, outils: dict, systeme: str, demande: str,
     collectes: list = []
 
     for _ in range(max_tours):
-        rep = await llm_outils.ainvoke(messages)
+        rep = await borne(llm_outils.ainvoke(messages), TIMEOUT_LLM, f"appel LLM ({nom_agent})")
         journal.message(nom_agent, "assistant", rep.content or "(appel d'outil)")
         messages.append(rep)
         if not rep.tool_calls:
@@ -112,8 +130,9 @@ async def boucle_outils(llm, outils: dict, systeme: str, demande: str,
                                             tool_call_id=tc["id"]))
                 continue
             try:
-                decode = decoder(await outil.ainvoke(tc["args"]))
-            except Exception as e:  # robustesse : un outil en échec n'interrompt pas l'agent
+                decode = decoder(await borne(outil.ainvoke(tc["args"]),
+                                             TIMEOUT_OUTIL, f"outil {tc['name']}"))
+            except Exception as e:  # robustesse : un outil en échec (ou timeout) n'interrompt pas l'agent
                 journal.appel_outil(nom_agent, tc["name"], tc["args"], erreur=str(e))
                 messages.append(ToolMessage(content=f"Erreur outil : {e}", tool_call_id=tc["id"]))
                 continue
