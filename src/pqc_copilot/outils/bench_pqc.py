@@ -74,6 +74,7 @@ def analyser(plat: dict) -> dict:
     }
     handshake = _sous_dict(plat, "temps.handshake_cps.")
     ops = _ops(plat)
+    chaine = _sous_dict(plat, "taille.chaine.")
 
     sig, cert, kem = tailles["signature"], tailles["certificat"], tailles["kem_pubkey"]
 
@@ -89,6 +90,8 @@ def analyser(plat: dict) -> dict:
         "signature_slhdsa192s_vs_mldsa65": _ratio(sig.get("SLH-DSA-192s"), sig.get("ML-DSA-65")),
         "sign_temps_slhdsa192f_vs_mldsa65": _op_ratio("SLH-DSA-192f", "ML-DSA-65", "sign"),
         "sign_temps_slhdsa192s_vs_mldsa65": _op_ratio("SLH-DSA-192s", "ML-DSA-65", "sign"),
+        # Chaine ML-DSA 3 niveaux (feuille + intermediaire envoyes) vs cert auto-signe unique
+        "handshake_chaine_vs_cert_unique": _ratio(chaine.get("handshake_certs"), cert.get("ML-DSA-65")),
     }
     # Coût en temps du tout-post-quantique : débit relatif au classique (en %).
     base = handshake.get("ECDSA-P256_X25519")
@@ -99,6 +102,7 @@ def analyser(plat: dict) -> dict:
     resultat = {
         "tailles_octets": tailles,
         "temps_op_us": ops,
+        "chaine_octets": chaine,
         "handshake_cps": handshake,
         "surcouts": surcouts,
     }

@@ -18,6 +18,10 @@ taille.cert.ECDSA-P256=396
 taille.cert.RSA-2048=791
 taille.kem_pubkey.ML-KEM-768=1206
 taille.kem_pubkey.X25519=44
+taille.chaine.cert_root=5540
+taille.chaine.cert_inter=5551
+taille.chaine.cert_leaf=5593
+taille.chaine.handshake_certs=11144
 temps.op_us.ML-DSA-65.keygen=7200
 temps.op_us.ML-DSA-65.sign=9600
 temps.op_us.ML-DSA-65.verify=6400
@@ -86,10 +90,19 @@ def test_analyser_surcouts_slhdsa():
     assert s["sign_temps_slhdsa192s_vs_mldsa65"] == round(792000 / 9600, 1)  # ~82.5
 
 
+def test_analyser_chaine_mldsa():
+    m = analyser(parser_mesures(SORTIE))
+    assert m["chaine_octets"]["handshake_certs"] == 11144
+    # chaine (feuille + intermediaire, 11144) vs cert auto-signe unique (5520) => ~2.0
+    assert m["surcouts"]["handshake_chaine_vs_cert_unique"] == round(11144 / 5520, 1)
+
+
 def test_analyser_tolere_mesures_manquantes():
     # un sous-ensemble sans certains algos ne doit pas lever
     m = analyser(parser_mesures("taille.signature.ML-DSA-65=3309\n"))
     assert m["surcouts"]["signature_mldsa65_vs_ecdsa_p256"] is None
     assert m["surcouts"]["signature_slhdsa192f_vs_mldsa65"] is None
+    assert m["surcouts"]["handshake_chaine_vs_cert_unique"] is None
     assert m["handshake_cps"] == {}
     assert m["temps_op_us"] == {}
+    assert m["chaine_octets"] == {}

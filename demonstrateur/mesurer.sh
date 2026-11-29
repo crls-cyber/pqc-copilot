@@ -45,6 +45,19 @@ openssl genpkey -algorithm X25519     -out /tmp/x25519.key 2>/dev/null
 echo "taille.kem_pubkey.ML-KEM-768=$(openssl pkey -in /tmp/mlkem.key -pubout -outform DER 2>/dev/null | wc -c)"
 echo "taille.kem_pubkey.X25519=$(openssl pkey -in /tmp/x25519.key -pubout -outform DER 2>/dev/null | wc -c)"
 
+# Chaîne de certificats ML-DSA (racine -> intermediaire -> feuille), si generee
+# par gen_chain.sh. Le message Certificate du handshake = feuille + intermediaire
+# (la racine est l'ancre de confiance, non envoyee).
+if [ -f chain/leaf.crt ] && [ -f chain/inter.crt ] && [ -f chain/root.crt ]; then
+    cr=$(openssl x509 -in chain/root.crt  -outform DER 2>/dev/null | wc -c)
+    ci=$(openssl x509 -in chain/inter.crt -outform DER 2>/dev/null | wc -c)
+    cl=$(openssl x509 -in chain/leaf.crt  -outform DER 2>/dev/null | wc -c)
+    echo "taille.chaine.cert_root=$cr"
+    echo "taille.chaine.cert_inter=$ci"
+    echo "taille.chaine.cert_leaf=$cl"
+    echo "taille.chaine.handshake_certs=$(( cl + ci ))"
+fi
+
 # ---------------------------------------------------------------------------
 # Temps des opérations de signature (µs/op), N itérations.
 # openssl speed ne connaît pas ML-DSA/SLH-DSA : on chronomètre nous-mêmes.
