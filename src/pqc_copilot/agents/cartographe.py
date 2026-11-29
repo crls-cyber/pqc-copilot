@@ -5,15 +5,11 @@ le code appelle les outils avec l'état ; le modèle explique le résultat.
 """
 from __future__ import annotations
 
-from .base import decoder_dict, synthese
+from .base import charger_prompt, decoder_dict, synthese
 
 OUTILS = {"construire_cbom", "valider_schema"}
 
-SYSTEME = (
-    "Tu es le Cartographe d'un audit cryptographique. Tu normalises l'inventaire "
-    "en CBOM CycloneDX 1.6 et tu confirmes sa validite au schema. Tu expliques le "
-    "resultat en une phrase, sans inventer de chiffre."
-)
+SYSTEME = charger_prompt("cartographe")
 
 NOM_SI = "SI billing (variante A)"
 

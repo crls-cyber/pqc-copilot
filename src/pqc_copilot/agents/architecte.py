@@ -15,7 +15,7 @@ from __future__ import annotations
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from ..etat import PlanMigration
-from .base import TIMEOUT_LLM, TIMEOUT_OUTIL, borne, decoder
+from .base import TIMEOUT_LLM, TIMEOUT_OUTIL, borne, charger_prompt, decoder
 
 OUTILS = {"rechercher_standard"}  # RAG FIPS/ANSSI/NIST
 
@@ -25,20 +25,7 @@ REQUETES_SOURCING = (
     "ML-DSA signature numerique post-quantique",
 )
 
-SYSTEME = (
-    "Tu es l'Architecte d'une migration post-quantique. A partir de l'analyse de "
-    "risque, tu rediges un plan de migration en VAGUES priorisees (la vague 1 = la "
-    "plus urgente). Pour chaque vague : un intitule, la priorite dominante (P0 a "
-    "P3), les emplacements d'actifs concernes, l'action de migration et sa "
-    "justification. Reste concis (phrases courtes). Cible : ML-KEM-768 pour "
-    "l'echange, ML-DSA-65 pour les signatures, AES-256 et SHA-384 pour le "
-    "symetrique. Appuie tes justifications sur les References de standards fournies "
-    "(cite-les par source et page) ; ne cite aucun standard de memoire. Renseigne "
-    "le champ 'standard' de CHAQUE vague avec la reference normative principale "
-    "issue des References fournies, au format 'source p.N' (ex. "
-    "'FIPS-204-ML-DSA.pdf p.17') ; laisse-le vide seulement si aucune reference "
-    "ne s'applique."
-)
+SYSTEME = charger_prompt("architecte")
 
 
 def _contexte(etat) -> str:

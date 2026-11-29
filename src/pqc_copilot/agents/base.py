@@ -29,6 +29,14 @@ TIMEOUT_LLM = 1200.0   # s : borne d'un appel au modele (genereux : generation C
 TIMEOUT_OUTIL = 180.0  # s : borne d'un appel d'outil (les outils sont rapides)
 
 
+REP_PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
+
+
+def charger_prompt(nom: str) -> str:
+    """Charge le prompt systeme versionne d'un agent (fichier prompts/<nom>.md)."""
+    return (REP_PROMPTS / f"{nom}.md").read_text(encoding="utf-8").strip()
+
+
 async def borne(coro, timeout_s: float, quoi: str):
     """Borne une coroutine par un timeout ; convertit en TimeoutError lisible."""
     try:

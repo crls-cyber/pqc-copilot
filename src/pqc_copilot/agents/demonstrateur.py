@@ -15,18 +15,11 @@ from __future__ import annotations
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from ..etat import VerdictDemo
-from .base import TIMEOUT_LLM, TIMEOUT_OUTIL, borne, decoder_dict
+from .base import TIMEOUT_LLM, TIMEOUT_OUTIL, borne, charger_prompt, decoder_dict
 
 OUTILS = {"bench_pqc"}
 
-SYSTEME = (
-    "Tu es le Demonstrateur d'une migration post-quantique. Tu disposes des "
-    "mesures reelles du demonstrateur TLS 1.3 hybride (X25519MLKEM768 + ML-DSA-65). "
-    "Tu juges si le plan de migration propose est REALISABLE en pratique au vu des "
-    "surcouts mesures (taille et debit de handshake). Le post-quantique coute "
-    "surtout en taille ; un surcout de taille important mais un debit preserve "
-    "reste realisable. Reponds par un verdict et une justification courte."
-)
+SYSTEME = charger_prompt("demonstrateur")
 
 
 async def demontrer(etat, outils_tous: dict, llm, journal, duree: int = 2) -> VerdictDemo:

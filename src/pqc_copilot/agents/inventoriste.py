@@ -7,19 +7,13 @@ dédoublonne les trouvailles, qu'il renvoie comme CryptoFinding pour l'état.
 from __future__ import annotations
 
 from ..modeles import CryptoFinding
-from .base import boucle_outils
+from .base import boucle_outils, charger_prompt
 
 OUTILS = {"analyser_x509", "scan_ssh", "scan_tls_lab", "semgrep_crypto",
           "detecter_cles_reutilisees"}
 
 # Prompt système versionné (toute modification est suivie par git).
-SYSTEME = (
-    "Tu es l'Inventoriste d'un audit cryptographique post-quantique. Ta mission : "
-    "inventorier TOUTE la cryptographie d'un systeme d'information en appelant les "
-    "outils fournis, sans jamais inventer de donnee (seuls les outils produisent "
-    "des faits). Appelle chaque outil sur l'emplacement adapte. Quand les cinq "
-    "outils ont ete lances, arrete-toi."
-)
+SYSTEME = charger_prompt("inventoriste")
 
 
 def _demande(chemin_si: str) -> str:
