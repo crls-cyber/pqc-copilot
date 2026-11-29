@@ -145,14 +145,21 @@ def statut_classique(f: CryptoFinding) -> str:
 
 
 def agilite(f: CryptoFinding) -> str:
-    """Estime le coût de remplacement de l'algorithme."""
+    """Estime le cout de remplacement d'un algorithme selon son point d'ancrage
+    dans le SI (les trois leviers du sujet, 5.3) :
+    - configuration (nginx/sshd)  -> AGILE  : une ligne a changer ;
+    - dependance logicielle       -> MODERE : mettre a jour / remplacer la lib ;
+    - code en dur (cle/algo fige)  -> RIGIDE : refactorisation necessaire.
+    """
     p = f.primitive.lower()
     if p in ("clé réutilisée", "clé symétrique en dur") or "alg=none" in p \
             or "base64" in p or f.details.get("public_exponent") == 3:
         return RIGIDE  # algo/clé figé dans le code -> refactor
     if f.outil in ("scan_tls_lab", "scan_ssh"):
         return AGILE  # négocié en configuration -> une ligne à changer
-    return MODERE
+    if "dependance" in f.details or "cryptography" in p or "pyjwt" in p:
+        return MODERE  # fournie par une dependance -> maj / remplacement de la lib
+    return MODERE  # code applicatif via une bibliotheque -> modification ciblee
 
 
 def _mosca(expose_shor: bool, params: ParametresMosca) -> dict:
