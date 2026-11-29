@@ -2,13 +2,17 @@
 # mesurer.sh — collecte les mesures brutes du démonstrateur TLS post-quantique.
 # Prévu pour le conteneur pqc-demo (OpenSSL 3.5), exécuté dans demonstrateur/pki.
 # Émet des lignes « cle=valeur » (catégorie.sous.libelle=nombre) sur la sortie
-# standard ; bench_pqc (Python) les parse et les analyse. Aucune dépendance
-# autre qu'OpenSSL. Durée des mesures s_time : variable DUREE (défaut 2 s).
+# standard ; bench_pqc (Python) les parse et les analyse. Aucune dépendance autre
+# qu'OpenSSL. Durée des mesures s_time : variable DUREE (défaut 2 s). Itérations
+# des chronométrages de signature : NG/NS/NV (keygen/sign/verify).
 set -eu
 
 MSG=/tmp/msg
 printf "message de test pour signature" > "$MSG"
 DUREE="${DUREE:-2}"
+NG="${NG:-10}"   # iterations keygen
+NS="${NS:-5}"    # iterations signature (bornees par SLH-DSA-192s, lent a signer)
+NV="${NV:-10}"   # iterations verification
 PORT=4433
 
 echo "env.openssl=$(openssl version)"
@@ -16,15 +20,19 @@ echo "env.openssl=$(openssl version)"
 # ---------------------------------------------------------------------------
 # Tailles (déterministes), en DER = octets réellement transmis
 # ---------------------------------------------------------------------------
-# Signature : ML-DSA signe le message brut (-rawin), ECDSA/RSA signent un hash.
-sig_mldsa() { openssl pkeyutl -sign -inkey "$1.key" -rawin -in "$MSG" -out /tmp/sig 2>/dev/null; wc -c < /tmp/sig; }
+# Signature : ML-DSA et SLH-DSA signent le message brut (-rawin), ECDSA/RSA un hash.
+sig_rawin() { openssl pkeyutl -sign -inkey "$1.key" -rawin -in "$MSG" -out /tmp/sig 2>/dev/null; wc -c < /tmp/sig; }
 sig_hash()  { openssl dgst -sha256 -sign "$1.key" -out /tmp/sig "$MSG" 2>/dev/null; wc -c < /tmp/sig; }
 
-echo "taille.signature.ML-DSA-65=$(sig_mldsa server-mldsa65)"
+echo "taille.signature.ML-DSA-65=$(sig_rawin server-mldsa65)"
+echo "taille.signature.SLH-DSA-192f=$(sig_rawin server-slhdsa192f)"
+echo "taille.signature.SLH-DSA-192s=$(sig_rawin server-slhdsa192s)"
 echo "taille.signature.ECDSA-P256=$(sig_hash server-ecdsa-p256)"
 echo "taille.signature.RSA-2048=$(sig_hash server-rsa2048)"
 
-for pair in "ML-DSA-65:server-mldsa65" "ECDSA-P256:server-ecdsa-p256" "RSA-2048:server-rsa2048"; do
+for pair in "ML-DSA-65:server-mldsa65" "SLH-DSA-192f:server-slhdsa192f" \
+            "SLH-DSA-192s:server-slhdsa192s" "ECDSA-P256:server-ecdsa-p256" \
+            "RSA-2048:server-rsa2048"; do
     label=${pair%%:*}
     file=${pair#*:}
     echo "taille.pubkey_sig.${label}=$(openssl pkey -in ${file}.key -pubout -outform DER 2>/dev/null | wc -c)"
@@ -36,6 +44,33 @@ openssl genpkey -algorithm ML-KEM-768 -out /tmp/mlkem.key 2>/dev/null
 openssl genpkey -algorithm X25519     -out /tmp/x25519.key 2>/dev/null
 echo "taille.kem_pubkey.ML-KEM-768=$(openssl pkey -in /tmp/mlkem.key -pubout -outform DER 2>/dev/null | wc -c)"
 echo "taille.kem_pubkey.X25519=$(openssl pkey -in /tmp/x25519.key -pubout -outform DER 2>/dev/null | wc -c)"
+
+# ---------------------------------------------------------------------------
+# Temps des opérations de signature (µs/op), N itérations.
+# openssl speed ne connaît pas ML-DSA/SLH-DSA : on chronomètre nous-mêmes.
+# ---------------------------------------------------------------------------
+chrono() {  # $1=N ; $2.. = commande. Renvoie microsecondes/op (entier, arith. shell).
+    n=$1; shift
+    d=$(date +%s%N)
+    i=0
+    while [ "$i" -lt "$n" ]; do "$@" >/dev/null 2>&1; i=$((i + 1)); done
+    f=$(date +%s%N)
+    echo $(( (f - d) / 1000 / n ))
+}
+
+op_keygen() { openssl genpkey -algorithm "$1" -out /tmp/k.key; }
+op_sign()   { openssl pkeyutl -sign   -inkey "$1.key" -rawin -in "$MSG" -out /tmp/s.sig; }
+op_verify() { openssl pkeyutl -verify -inkey "$1.key" -rawin -in "$MSG" -sigfile /tmp/s.sig; }
+
+mesurer_op() {  # $1=label  $2=fichier_cle  $3=algo_genpkey
+    echo "temps.op_us.$1.keygen=$(chrono "$NG" op_keygen "$3")"
+    echo "temps.op_us.$1.sign=$(chrono "$NS" op_sign "$2")"       # laisse une signature valide dans /tmp/s.sig
+    echo "temps.op_us.$1.verify=$(chrono "$NV" op_verify "$2")"
+}
+
+mesurer_op ML-DSA-65    server-mldsa65    ML-DSA-65
+mesurer_op SLH-DSA-192f server-slhdsa192f SLH-DSA-SHA2-192f
+mesurer_op SLH-DSA-192s server-slhdsa192s SLH-DSA-SHA2-192s
 
 # ---------------------------------------------------------------------------
 # Temps de handshake (s_time → handshakes/seconde), par configuration

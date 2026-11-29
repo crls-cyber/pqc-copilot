@@ -6,6 +6,8 @@ from pqc_copilot.outils.bench_pqc import analyser, parser_mesures
 SORTIE = """\
 env.openssl=OpenSSL 3.5.9 29 Sep 2026
 taille.signature.ML-DSA-65=3309
+taille.signature.SLH-DSA-192f=35664
+taille.signature.SLH-DSA-192s=16224
 taille.signature.ECDSA-P256=72
 taille.signature.RSA-2048=256
 taille.pubkey_sig.ML-DSA-65=1974
@@ -16,6 +18,15 @@ taille.cert.ECDSA-P256=396
 taille.cert.RSA-2048=791
 taille.kem_pubkey.ML-KEM-768=1206
 taille.kem_pubkey.X25519=44
+temps.op_us.ML-DSA-65.keygen=7200
+temps.op_us.ML-DSA-65.sign=9600
+temps.op_us.ML-DSA-65.verify=6400
+temps.op_us.SLH-DSA-192f.keygen=7800
+temps.op_us.SLH-DSA-192f.sign=47000
+temps.op_us.SLH-DSA-192f.verify=8200
+temps.op_us.SLH-DSA-192s.keygen=86000
+temps.op_us.SLH-DSA-192s.sign=792000
+temps.op_us.SLH-DSA-192s.verify=7300
 temps.handshake_cps.ECDSA-P256_X25519=2500.0
 temps.handshake_cps.ECDSA-P256_X25519MLKEM768=2058.67
 temps.handshake_cps.RSA-2048_X25519=2300.0
@@ -59,8 +70,26 @@ def test_analyser_cout_temps_en_pourcentage():
     assert m["surcouts"]["handshake_debit_tout_pqc_vs_classique_pct"] == -20.0
 
 
+def test_analyser_temps_par_operation():
+    m = analyser(parser_mesures(SORTIE))
+    ops = m["temps_op_us"]
+    assert ops["ML-DSA-65"]["sign"] == 9600
+    assert ops["SLH-DSA-192s"]["sign"] == 792000
+    assert set(ops["SLH-DSA-192f"]) == {"keygen", "sign", "verify"}
+
+
+def test_analyser_surcouts_slhdsa():
+    m = analyser(parser_mesures(SORTIE))
+    s = m["surcouts"]
+    assert s["signature_slhdsa192f_vs_mldsa65"] == round(35664 / 3309, 1)    # ~10.8
+    assert s["signature_slhdsa192s_vs_mldsa65"] == round(16224 / 3309, 1)    # ~4.9
+    assert s["sign_temps_slhdsa192s_vs_mldsa65"] == round(792000 / 9600, 1)  # ~82.5
+
+
 def test_analyser_tolere_mesures_manquantes():
     # un sous-ensemble sans certains algos ne doit pas lever
     m = analyser(parser_mesures("taille.signature.ML-DSA-65=3309\n"))
     assert m["surcouts"]["signature_mldsa65_vs_ecdsa_p256"] is None
+    assert m["surcouts"]["signature_slhdsa192f_vs_mldsa65"] is None
     assert m["handshake_cps"] == {}
+    assert m["temps_op_us"] == {}

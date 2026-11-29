@@ -2,11 +2,13 @@
 
 Outil déterministe de l'agent Démonstrateur. Il ne fait aucune cryptographie
 lui-même : il pilote OpenSSL 3.5 dans le conteneur `pqc-demo` (via `mesurer.sh`),
-puis parse et analyse les mesures. Deux familles :
+puis parse et analyse les mesures. Trois familles :
 
 - **tailles** (déterministes, en DER) : signatures, clés publiques, certificats,
-  clés d'échange KEM — X25519MLKEM768 / ML-DSA-65 face à X25519 / ECDSA / RSA ;
-- **temps** (avec variance) : débit de handshake TLS 1.3 (`s_time`) par config.
+  clés d'échange KEM — ML-DSA-65 et SLH-DSA-SHA2-192f/192s face à X25519 / ECDSA / RSA ;
+- **temps par opération** (µs/op) : keygen, signature, vérification des schémas
+  post-quantiques de signature (SLH-DSA signe bien plus lentement que ML-DSA) ;
+- **temps de handshake** (avec variance) : débit de handshake TLS 1.3 (`s_time`).
 
 La logique de parsing et d'analyse est pure et testée ; seule la collecte
 (`collecter`) lance le conteneur.
@@ -46,6 +48,16 @@ def _sous_dict(plat: dict, prefixe: str) -> dict:
     return {k[n:]: v for k, v in plat.items() if k.startswith(prefixe)}
 
 
+def _ops(plat: dict) -> dict:
+    """Regroupe les lignes temps.op_us.<alg>.<op> en {alg: {op: µs}}."""
+    out: dict[str, dict] = {}
+    for k, v in plat.items():
+        if k.startswith("temps.op_us."):
+            alg, op = k[len("temps.op_us."):].rsplit(".", 1)
+            out.setdefault(alg, {})[op] = v
+    return out
+
+
 def _ratio(num, den) -> float | None:
     if isinstance(num, (int, float)) and isinstance(den, (int, float)) and den:
         return round(num / den, 1)
@@ -61,12 +73,22 @@ def analyser(plat: dict) -> dict:
         "kem_pubkey": _sous_dict(plat, "taille.kem_pubkey."),
     }
     handshake = _sous_dict(plat, "temps.handshake_cps.")
+    ops = _ops(plat)
 
     sig, cert, kem = tailles["signature"], tailles["certificat"], tailles["kem_pubkey"]
+
+    def _op_ratio(alg_num, alg_den, op):
+        return _ratio(ops.get(alg_num, {}).get(op), ops.get(alg_den, {}).get(op))
+
     surcouts = {
         "signature_mldsa65_vs_ecdsa_p256": _ratio(sig.get("ML-DSA-65"), sig.get("ECDSA-P256")),
         "certificat_mldsa65_vs_ecdsa_p256": _ratio(cert.get("ML-DSA-65"), cert.get("ECDSA-P256")),
         "kem_mlkem768_vs_x25519": _ratio(kem.get("ML-KEM-768"), kem.get("X25519")),
+        # SLH-DSA (hash-based) vs ML-DSA (reseau euclidien) : taille et temps de signature
+        "signature_slhdsa192f_vs_mldsa65": _ratio(sig.get("SLH-DSA-192f"), sig.get("ML-DSA-65")),
+        "signature_slhdsa192s_vs_mldsa65": _ratio(sig.get("SLH-DSA-192s"), sig.get("ML-DSA-65")),
+        "sign_temps_slhdsa192f_vs_mldsa65": _op_ratio("SLH-DSA-192f", "ML-DSA-65", "sign"),
+        "sign_temps_slhdsa192s_vs_mldsa65": _op_ratio("SLH-DSA-192s", "ML-DSA-65", "sign"),
     }
     # Coût en temps du tout-post-quantique : débit relatif au classique (en %).
     base = handshake.get("ECDSA-P256_X25519")
@@ -74,7 +96,12 @@ def analyser(plat: dict) -> dict:
     if isinstance(base, (int, float)) and isinstance(pqc, (int, float)) and base:
         surcouts["handshake_debit_tout_pqc_vs_classique_pct"] = round(100 * (pqc - base) / base, 1)
 
-    resultat = {"tailles_octets": tailles, "handshake_cps": handshake, "surcouts": surcouts}
+    resultat = {
+        "tailles_octets": tailles,
+        "temps_op_us": ops,
+        "handshake_cps": handshake,
+        "surcouts": surcouts,
+    }
     if "env.openssl" in plat:
         resultat["environnement"] = {"openssl": plat["env.openssl"]}
     return resultat
@@ -110,13 +137,15 @@ if __name__ == "__main__":
     import sys
 
     m = bench_pqc(duree=int(sys.argv[1]) if len(sys.argv) > 1 else 2)
-    t = m["tailles_octets"]
     print("=== Tailles (octets, DER) ===")
-    for fam, d in t.items():
+    for fam, d in m["tailles_octets"].items():
         print(f"  {fam}: {d}")
+    print("=== Temps par operation (us/op) ===")
+    for alg, d in m["temps_op_us"].items():
+        print(f"  {alg}: {d}")
     print("=== Handshakes/seconde ===")
     for k, v in m["handshake_cps"].items():
         print(f"  {k}: {v}")
-    print("=== Surcoûts post-quantique ===")
+    print("=== Surcouts post-quantique ===")
     for k, v in m["surcouts"].items():
         print(f"  {k}: {v}")
