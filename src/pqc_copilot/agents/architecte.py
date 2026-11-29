@@ -4,13 +4,18 @@ Liste fermée : rechercher_standard (RAG FIPS/ANSSI/NIST). Le code interroge le
 RAG sur les thèmes de migration et injecte les passages trouvés dans le contexte ;
 le modèle GÉNÈRE ensuite un PlanMigration validé par Pydantic à partir du résumé
 des actifs prioritaires et de ces références (il ne manipule pas les findings bruts).
+
+Robustesse (Lot 3g) : le sourcing et la génération du plan sont bornés par un
+timeout ; si la génération structurée échoue (timeout, JSON invalide, réponse
+vide), un plan de repli minimal mais valide est produit pour ne pas bloquer le
+pipeline.
 """
 from __future__ import annotations
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from ..etat import PlanMigration
-from .base import decoder
+from .base import TIMEOUT_LLM, TIMEOUT_OUTIL, borne, decoder
 
 OUTILS = {"rechercher_standard"}  # RAG FIPS/ANSSI/NIST
 
@@ -61,7 +66,8 @@ async def _sourcer(outils_tous: dict, journal, k: int = 2) -> str:
     lignes: list[str] = []
     for q in REQUETES_SOURCING:
         try:
-            passages = decoder(await outil.ainvoke({"requete": q, "k": k}))
+            passages = decoder(await borne(
+                outil.ainvoke({"requete": q, "k": k}), TIMEOUT_OUTIL, "rechercher_standard"))
         except Exception as e:  # robustesse : le sourcing ne doit pas bloquer le plan
             journal.appel_outil("Architecte", "rechercher_standard",
                                 {"requete": q}, erreur=str(e))
@@ -86,10 +92,19 @@ async def architecturer(etat, outils_tous: dict, llm, journal) -> PlanMigration:
     contexte = _contexte(etat)
     if references:
         contexte += "\n\nReferences de standards (source, page, extrait) :\n" + references
-    plan = await llm.with_structured_output(PlanMigration).ainvoke([
-        SystemMessage(content=SYSTEME),
-        HumanMessage(content=contexte),
-    ])
+    try:
+        plan = await borne(
+            llm.with_structured_output(PlanMigration).ainvoke([
+                SystemMessage(content=SYSTEME),
+                HumanMessage(content=contexte),
+            ]),
+            TIMEOUT_LLM, "Architecte.plan")
+    except Exception as e:  # repli : plan minimal valide, le pipeline continue
+        journal.message("Architecte", "systeme",
+                        f"Generation du plan echouee ({type(e).__name__}: {e}) ; plan de repli.")
+        plan = PlanMigration(
+            synthese=f"Plan indisponible (echec generation : {type(e).__name__}).",
+            vagues=[])
     journal.message("Architecte", "assistant",
                     f"{plan.synthese} ({len(plan.vagues)} vagues)")
     return plan
