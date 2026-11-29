@@ -49,4 +49,5 @@ async def main() -> None:
     print(f"\n=== SOURCING : {len(appels)} appel(s) rechercher_standard ===")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

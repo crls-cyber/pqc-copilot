@@ -11,4 +11,5 @@ async def main():
         print(f"[{p['score']:.3f}] {p['source']} p.{p['page']}")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
