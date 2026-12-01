@@ -34,7 +34,7 @@ def normaliser_ressource(emplacement: str) -> str:
     """Réduit un emplacement (vérité ou finding) au chemin de fichier relatif."""
     s = re.split(r"\s+[—–]\s+", emplacement)[0].strip()  # retire « — description » (vérité)
     s = re.sub(r":\d+$", "", s)                           # retire « :ligne » (finding)
-    m = re.search(r"si_billing_A/(.+)$", s)               # retire le préfixe absolu (finding)
+    m = re.search(r"si_[^/]+/(.+)$", s)               # retire le préfixe absolu (finding)
     if m:
         s = m.group(1)
     return s.strip().strip("/")

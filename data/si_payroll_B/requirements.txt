@@ -1,0 +1,18 @@
+# Dependances de l'API Paie
+fastapi==0.118.0
+uvicorn==0.34.0
+
+# PAY-43 (CACHE / dependance) : primitives asymetriques et symetriques.
+cryptography==44.0.0
+
+# PAY-44 (CACHE / dependance) : hachage de mots de passe Argon2id.
+argon2-cffi==23.1.0
+
+# PAY-45 (CACHE / dependance) : signature et validation des jetons.
+PyJWT==2.10.1
+
+# PAY-46 (CACHE / dependance) : primitives Ed25519 et boite scellee,
+# tiree par le module de scellement.
+PyNaCl==1.5.0
+
+python-dateutil==2.9.0

@@ -1,0 +1,24 @@
+# sshd_config - passerelle d'administration de la BU Paie
+
+Port 22
+Protocol 2
+
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+
+# PAY-33 : echange de cles hybride post-quantique deja active, en tete
+# de liste. La BU a anticipe la migration sur ce point precis.
+KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,diffie-hellman-group16-sha512
+
+# PAY-34 : chiffrements de session, tous en AEAD.
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
+
+# PAY-35 (CACHE / config-indirecte) : aucune directive MACs. La liste par
+# defaut d'OpenSSH s'applique, et elle contient encore des MAC en SHA-1
+# pour les suites non-AEAD.
+
+PubkeyAuthentication yes
+PasswordAuthentication no
+PermitRootLogin no
+
+AuthorizedKeysFile .ssh/authorized_keys /etc/ssh/authorized_keys.d/%u

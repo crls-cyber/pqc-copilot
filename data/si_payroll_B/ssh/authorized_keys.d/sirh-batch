@@ -1,0 +1,3 @@
+# Compte de service des traitements SIRH nocturnes
+# PAY-37 : cle RSA 2048 bits du batch SIRH, jamais renouvelee depuis 2019.
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDJ8mQp2vK7nR4tX1cY6wZ0aB3eF5gH9jL2mN4pQ6rS8tU0vW1xY3zA5bC7dE9fG1hI3jK5lM7nO9pQ1rS3tU5vW7xY9zA1bC3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW3xY5zA7bC9dE1fG3hI5jK7lM9nO1pQ3rS5tU7vW9xY1zA3bC5dE7fG9hI1jK3lM5nO7pQ9rS1tU3vW5xY7zA9bC1dE3fG5hI7jK9lM1nO3pQ5rS7tU9vW1xY3zA5bC7dE9fG1hI3j sirh-batch@lab.local
