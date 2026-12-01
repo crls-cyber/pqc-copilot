@@ -12,6 +12,7 @@ SHELL := /bin/bash
 
 PY    := uv run python
 SI_A  := data/si_billing_A
+SI_B  := data/si_payroll_B
 RAW   := results/raw
 DUREE ?= 10
 REPETITIONS ?= 3
@@ -61,6 +62,7 @@ modeles:
 
 pki:
 	cd $(SI_A) && uv run python generate_pki.py
+	cd $(SI_B) && uv run python generate_pki.py
 
 index:
 	$(PY) -m pqc_copilot.rag
@@ -71,6 +73,7 @@ $(RAW):
 
 inventaire: | $(RAW)
 	$(PY) scripts/evaluer_si.py $(SI_A) -o $(RAW)/si_billing_A.json
+	$(PY) scripts/evaluer_si.py $(SI_B) -o $(RAW)/si_payroll_B.json --nom "SI payroll (variante B)"
 
 # --- Demonstrateur post-quantique ------------------------------------------
 demo-build:
