@@ -59,10 +59,25 @@ def inventorier_si(racine: str | Path) -> list[CryptoFinding]:
     findings: list[CryptoFinding] = []
     findings += analyser_x509(r / "pki")
     findings += scan_ssh(r / "ssh")
-    for sous in ("api", "factures", "legacy", "backups", "requirements.txt"):
-        cible = r / sous
-        if cible.exists():
-            findings += semgrep_crypto(cible)
+    # Répertoires confiés à un outil dédié : ils ne passent pas par l'analyseur
+    # de code. Tous les autres sous-répertoires du SI sont analysés, quel que
+    # soit leur nom — un SI de paie a un module « paie », pas « factures ».
+    DEDIES = {"pki", "ssh", "nginx"}
+    # L'ordre historique est conservé en tête pour que la variante A produise
+    # exactement la même liste de trouvailles qu'avant cette correction.
+    ORDRE = ("api", "factures", "legacy", "backups")
+    sous_reps = [d for d in ORDRE if (r / d).is_dir()]
+    sous_reps += sorted(
+        p.name for p in r.iterdir()
+        if p.is_dir()
+        and p.name not in DEDIES
+        and p.name not in ORDRE
+        and not p.name.startswith((".", "__"))
+    )
+    for sous in sous_reps:
+        findings += semgrep_crypto(r / sous)
+    if (r / "requirements.txt").exists():
+        findings += semgrep_crypto(r / "requirements.txt")
     findings += scan_tls_lab(r / "nginx")
     findings += detecter_cles_reutilisees(r / "pki")
     return findings
