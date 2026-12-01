@@ -1,8 +1,18 @@
 # Vérité terrain — SI fictif « Paie » (variante B)
 # Projet individuel n° 7 — Quantum-Ready — pqc-copilot
 #
-# Variante B, construite APRÈS les outils d'inventaire et sans les modifier.
-# Elle sert à mesurer la robustesse sur un SI non vu pendant le développement.
+# Chaque entrée décrit un actif cryptographique PLANTÉ volontairement dans le SI.
+# Ce fichier est la RÉFÉRENCE contre laquelle l'inventaire est évalué.
+#
+# Variante B, construite APRÈS les outils d'inventaire et sans les modifier :
+# elle mesure la robustesse sur un SI non vu pendant le développement.
+#
+# Version 2 : conventions alignées sur celles de la variante A (granularité
+# par version de protocole et par suite de chiffrement, aléa déclaré par
+# emplacement, dépendances typées « algorithm », courbe et paramètres DH en
+# « related-crypto-material », clés d'hôte SSH déclarées individuellement).
+# La version 1, aux conventions divergentes, donnait un rappel de 38,2 % qui
+# mesurait autant la rédaction de ce fichier que la capacité des outils.
 #
 # Champs :
 #   type        : algorithm | certificate | protocol | related-crypto-material
@@ -15,11 +25,11 @@
 meta:
   si: payroll
   variante: B
-  version: 1
-  total_actifs: 55
+  version: 2
+  total_actifs: 70
   total_caches: 15
   scenario: "SI de paie d'une Business Unit d'un grand groupe"
-  note: "Construite après les outils, sans adaptation de ceux-ci. Le module de scellement vit dans paie/, nom métier naturel, qui ne figure pas dans la liste de répertoires parcourus par inventorier_si."
+  note: "Le module de scellement vit dans paie/, nom métier naturel, qui ne figure pas dans la liste de répertoires parcourus par inventorier_si."
 
 actifs:
 
@@ -38,26 +48,26 @@ actifs:
     emplacement: "api/auth/passwords.py — comptes importés de l'ancien SIRH"
     type: algorithm
     primitive: PBKDF2-HMAC-SHA1
-    usage: "vérification des mots de passe hérités, 10 000 itérations"
+    usage: "vérification des mots de passe hérités"
     visibilite: visible
     statut: a-bannir
-    notes: "SHA-1 et nombre d'itérations très insuffisant"
+    notes: "SHA-1 et 10 000 itérations seulement"
 
   - id: PAY-03
     composant: api
     emplacement: "api/auth/passwords.py — génération du sel"
     type: related-crypto-material
-    primitive: "sel aléatoire 16 octets (os.urandom)"
-    usage: "sel par compte"
+    primitive: CSPRNG (secrets / os.urandom)
+    usage: "génération des sels de mot de passe"
     visibilite: visible
     statut: robuste
 
   - id: PAY-04
     composant: api
-    emplacement: "api/auth/tokens.py — signature des jetons de session"
+    emplacement: "api/auth/tokens.py — signature des jetons de session (ES256)"
     type: algorithm
-    primitive: ECDSA-P256-SHA256
-    usage: "JWT ES256, durée 15 minutes"
+    primitive: ECDSA P-256
+    usage: "signature des JWT de session"
     visibilite: visible
     statut: vulnerable-q
 
@@ -74,7 +84,7 @@ actifs:
     composant: api
     emplacement: "api/auth/tokens.py — ancienne validation désactivée"
     type: algorithm
-    primitive: "JWT alg=none"
+    primitive: JWT alg=none
     usage: "validation sans vérification de signature, fonction plus appelée"
     visibilite: cache
     masquage: code-mort
@@ -85,7 +95,7 @@ actifs:
     emplacement: "api/auth/sessions.py — dérivation des clés de session"
     type: algorithm
     primitive: HKDF-SHA256
-    usage: "une clé de session par agent à partir du secret maître"
+    usage: "une clé de session par agent"
     visibilite: visible
     statut: robuste
 
@@ -93,23 +103,21 @@ actifs:
     composant: api
     emplacement: "api/core/settings.py — repli du secret maître"
     type: related-crypto-material
-    primitive: "secret maître en dur"
+    primitive: clé maîtresse en dur
     usage: "valeur de repli si la variable d'environnement est absente"
     visibilite: cache
     masquage: cle-en-dur
     statut: a-bannir
-    relations: [PAY-07, PAY-19]
 
   - id: PAY-09
     composant: api
-    emplacement: "api/core/settings.py — secret HMAC des jetons de rafraîchissement"
+    emplacement: "api/core/settings.py — secret des jetons de rafraîchissement"
     type: related-crypto-material
-    primitive: "clé HMAC en dur (hexadécimal)"
-    usage: "clé de scellement des jetons de rafraîchissement"
+    primitive: clé HMAC en dur
+    usage: "clé de scellement écrite en hexadécimal dans le source"
     visibilite: cache
     masquage: cle-en-dur
     statut: a-bannir
-    relations: [PAY-05]
 
   - id: PAY-10
     composant: api
@@ -124,11 +132,11 @@ actifs:
     composant: api
     emplacement: "api/core/crypto.py — chiffrement des pièces jointes RH"
     type: algorithm
-    primitive: AES-128-CBC
-    usage: "chiffrement sans code d'authentification"
+    primitive: AES-128-CBC (sans MAC)
+    usage: "chiffrement sans contrôle d'intégrité"
     visibilite: visible
     statut: deprecie-proche
-    notes: "malléable, aucune garantie d'intégrité, bourrage maison"
+    notes: "malléable, bourrage maison"
 
   - id: PAY-12
     composant: api
@@ -141,6 +149,15 @@ actifs:
 
   - id: PAY-13
     composant: api
+    emplacement: "api/core/crypto.py — génération des nonces"
+    type: related-crypto-material
+    primitive: CSPRNG (secrets / os.urandom)
+    usage: "nonces de chiffrement authentifié"
+    visibilite: visible
+    statut: robuste
+
+  - id: PAY-14
+    composant: api
     emplacement: "api/core/kdf.py — dérivation depuis une phrase de passe"
     type: algorithm
     primitive: scrypt
@@ -148,7 +165,7 @@ actifs:
     visibilite: visible
     statut: robuste
 
-  - id: PAY-14
+  - id: PAY-15
     composant: api
     emplacement: "api/payroll/exports.py — exports DSN"
     type: algorithm
@@ -157,7 +174,7 @@ actifs:
     visibilite: visible
     statut: robuste
 
-  - id: PAY-15
+  - id: PAY-16
     composant: api
     emplacement: "api/payroll/exports.py — scellement des lots d'export"
     type: algorithm
@@ -166,48 +183,56 @@ actifs:
     visibilite: visible
     statut: robuste
 
-  - id: PAY-16
+  - id: PAY-17
+    composant: api
+    emplacement: "api/payroll/exports.py — génération des nonces"
+    type: related-crypto-material
+    primitive: CSPRNG (secrets / os.urandom)
+    usage: "nonces des exports DSN"
+    visibilite: visible
+    statut: robuste
+
+  - id: PAY-18
     composant: api
     emplacement: "api/payroll/sepa.py — signature des ordres de virement"
     type: algorithm
-    primitive: RSA-PSS-2048-SHA256
+    primitive: RSA-PSS-2048
     usage: "signature des fichiers de virement SEPA"
     visibilite: visible
     statut: vulnerable-q
 
-  - id: PAY-17
+  - id: PAY-19
     composant: api
     emplacement: "api/legacy/archive.py — déchiffrement des archives 2015-2019"
     type: algorithm
     primitive: 3DES-CBC
-    usage: "fonction conservée mais plus appelée"
+    usage: "code mort"
     visibilite: cache
     masquage: code-mort
     statut: a-bannir
 
-  - id: PAY-18
+  - id: PAY-20
     composant: api
     emplacement: "api/legacy/archive.py — empreintes des anciens exports"
     type: algorithm
     primitive: RIPEMD-160
-    usage: "empreinte de contrôle, fonction plus appelée"
+    usage: "code mort"
     visibilite: cache
     masquage: code-mort
     statut: deprecie-proche
 
-  - id: PAY-19
+  - id: PAY-21
     composant: api
-    emplacement: "api/.env.example — valeur d'exemple du secret maître"
+    emplacement: "api/.env.example — secret maître d'exemple"
     type: related-crypto-material
-    primitive: "secret maître d'exemple"
+    primitive: secret HMAC
     usage: "valeur recopiée telle quelle par plusieurs environnements"
     visibilite: cache
     masquage: env-exemple
     statut: a-bannir
-    relations: [PAY-08]
 
-  # ==================== Scellement des bulletins (paie/) ====================
-  - id: PAY-20
+  # ==================== Scellement des bulletins ====================
+  - id: PAY-22
     composant: paie
     emplacement: "paie/sceau.py — scellement unitaire des bulletins"
     type: algorithm
@@ -216,16 +241,16 @@ actifs:
     visibilite: visible
     statut: vulnerable-q
 
-  - id: PAY-21
+  - id: PAY-23
     composant: paie
-    emplacement: "paie/sceau.py — empreinte avant scellement"
+    emplacement: "paie/sceau.py — hachage avant scellement"
     type: algorithm
     primitive: SHA-256
     usage: "empreinte du bulletin"
     visibilite: visible
     statut: robuste
 
-  - id: PAY-22
+  - id: PAY-24
     composant: paie
     emplacement: "paie/sceau.py — jeton du prestataire d'impression"
     type: algorithm
@@ -234,67 +259,83 @@ actifs:
     visibilite: visible
     statut: a-bannir
 
-  - id: PAY-23
+  - id: PAY-25
     composant: paie
-    emplacement: "paie/sceau.py — profil de signature du PDF"
+    emplacement: "paie/sceau.py — format de signature du PDF"
     type: protocol
     primitive: PAdES-B-T
-    usage: "profil de signature des bulletins en PDF"
+    usage: "format de signature à valeur probante"
     visibilite: visible
     statut: robuste
 
-  - id: PAY-24
+  - id: PAY-26
     composant: paie
-    emplacement: "paie/.env.example — clé HMAC du prestataire"
+    emplacement: "paie/.env.example — clé du prestataire d'impression"
     type: related-crypto-material
-    primitive: "clé HMAC d'impression (hexadécimal)"
+    primitive: secret HMAC
     usage: "clé recopiée dans le fichier d'exemple"
     visibilite: cache
     masquage: env-exemple
     statut: a-bannir
-    relations: [PAY-22]
 
   # ==================== nginx ====================
-  - id: PAY-25
+  - id: PAY-27
     composant: nginx
     emplacement: "nginx/nginx.conf — include du snippet TLS commun"
     type: protocol
-    primitive: "paramètres TLS communs (include)"
+    primitive: paramètres TLS communs (include)
     usage: "les réglages TLS globaux ne sont pas dans conf.d/"
     visibilite: cache
     masquage: config-indirecte
     statut: robuste
-    relations: [PAY-26, PAY-27, PAY-28]
-
-  - id: PAY-26
-    composant: nginx
-    emplacement: "nginx/snippets/ssl-commun.conf — ssl_ciphers"
-    type: algorithm
-    primitive: "ECDHE/DHE AES-256-GCM-SHA384"
-    usage: "suites de chiffrement imposées"
-    visibilite: visible
-    statut: vulnerable-q
-
-  - id: PAY-27
-    composant: nginx
-    emplacement: "nginx/snippets/ssl-commun.conf — ssl_ecdh_curve"
-    type: algorithm
-    primitive: secp384r1
-    usage: "courbe elliptique d'échange de clés"
-    visibilite: visible
-    statut: vulnerable-q
 
   - id: PAY-28
     composant: nginx
-    emplacement: "nginx/snippets/ssl-commun.conf — ssl_dhparam"
+    emplacement: "nginx/snippets/ssl-commun.conf — ssl_ciphers"
     type: algorithm
-    primitive: "Diffie-Hellman 3072 bits"
-    usage: "paramètres DH, référencés uniquement dans le snippet"
+    primitive: ECDHE-ECDSA-AES256-GCM-SHA384
+    usage: "suite de chiffrement TLS"
+    visibilite: visible
+    statut: vulnerable-q
+
+  - id: PAY-29
+    composant: nginx
+    emplacement: "nginx/snippets/ssl-commun.conf — ssl_ciphers"
+    type: algorithm
+    primitive: ECDHE-RSA-AES256-GCM-SHA384
+    usage: "suite de chiffrement TLS"
+    visibilite: visible
+    statut: vulnerable-q
+
+  - id: PAY-30
+    composant: nginx
+    emplacement: "nginx/snippets/ssl-commun.conf — ssl_ciphers"
+    type: algorithm
+    primitive: DHE-RSA-AES256-GCM-SHA384
+    usage: "suite de chiffrement TLS à échange DHE"
+    visibilite: visible
+    statut: vulnerable-q
+
+  - id: PAY-31
+    composant: nginx
+    emplacement: "nginx/snippets/ssl-commun.conf — ssl_ecdh_curve"
+    type: related-crypto-material
+    primitive: secp384r1
+    usage: "échange de clés TLS"
+    visibilite: visible
+    statut: vulnerable-q
+
+  - id: PAY-32
+    composant: nginx
+    emplacement: "nginx/snippets/ssl-commun.conf — ssl_dhparam"
+    type: related-crypto-material
+    primitive: DH-3072 (corps fini)
+    usage: "paramètres Diffie-Hellman, référencés uniquement dans le snippet"
     visibilite: cache
     masquage: config-indirecte
     statut: vulnerable-q
 
-  - id: PAY-29
+  - id: PAY-33
     composant: nginx
     emplacement: "nginx/conf.d/paie.conf — ssl_protocols"
     type: protocol
@@ -303,7 +344,7 @@ actifs:
     visibilite: visible
     statut: robuste
 
-  - id: PAY-30
+  - id: PAY-34
     composant: nginx
     emplacement: "nginx/conf.d/paie.conf — Strict-Transport-Security"
     type: protocol
@@ -312,74 +353,156 @@ actifs:
     visibilite: visible
     statut: robuste
 
-  - id: PAY-31
+  - id: PAY-35
     composant: nginx
     emplacement: "nginx/conf.d/sirh-legacy.conf — ssl_protocols"
     type: protocol
-    primitive: "TLS 1.0 / TLS 1.1"
+    primitive: TLS 1.0
     usage: "vhost hérité pour un client lourd RH"
     visibilite: visible
     statut: a-bannir
 
-  - id: PAY-32
+  - id: PAY-36
+    composant: nginx
+    emplacement: "nginx/conf.d/sirh-legacy.conf — ssl_protocols"
+    type: protocol
+    primitive: TLS 1.1
+    usage: "vhost hérité pour un client lourd RH"
+    visibilite: visible
+    statut: a-bannir
+
+  - id: PAY-37
+    composant: nginx
+    emplacement: "nginx/conf.d/sirh-legacy.conf — ssl_protocols"
+    type: protocol
+    primitive: TLS 1.2
+    usage: "compatibilité ascendante"
+    visibilite: visible
+    statut: deprecie-proche
+
+  - id: PAY-38
     composant: nginx
     emplacement: "nginx/conf.d/sirh-legacy.conf — ssl_ciphers"
     type: algorithm
-    primitive: "RC4-SHA / DES-CBC3-SHA / AES128-SHA"
-    usage: "suites héritées, sans confidentialité persistante"
+    primitive: RC4-SHA
+    usage: "suite de chiffrement héritée"
+    visibilite: visible
+    statut: a-bannir
+    notes: "RC4 : chiffrement de flux cassé"
+
+  - id: PAY-39
+    composant: nginx
+    emplacement: "nginx/conf.d/sirh-legacy.conf — ssl_ciphers"
+    type: algorithm
+    primitive: AES128-SHA (sans PFS)
+    usage: "suite de chiffrement héritée"
+    visibilite: visible
+    statut: a-bannir
+
+  - id: PAY-40
+    composant: nginx
+    emplacement: "nginx/conf.d/sirh-legacy.conf — ssl_ciphers"
+    type: algorithm
+    primitive: DES-CBC3-SHA
+    usage: "suite de chiffrement héritée"
     visibilite: visible
     statut: a-bannir
 
   # ==================== SSH ====================
-  - id: PAY-33
+  - id: PAY-41
+    composant: ssh
+    emplacement: "ssh/ssh_host_ed25519_key"
+    type: related-crypto-material
+    primitive: Ed25519
+    usage: "clé d'hôte SSH"
+    visibilite: visible
+    statut: vulnerable-q
+
+  - id: PAY-42
+    composant: ssh
+    emplacement: "ssh/ssh_host_rsa_key"
+    type: related-crypto-material
+    primitive: RSA-2048
+    usage: "clé d'hôte SSH"
+    visibilite: visible
+    statut: deprecie-proche
+
+  - id: PAY-43
     composant: ssh
     emplacement: "ssh/sshd_config — KexAlgorithms"
-    type: algorithm
+    type: protocol
     primitive: sntrup761x25519-sha512
-    usage: "échange de clés hybride post-quantique, déjà activé"
+    usage: "échange de clés hybride post-quantique"
     visibilite: visible
     statut: robuste
     notes: "seul actif du SI déjà résistant au quantique"
 
-  - id: PAY-34
+  - id: PAY-44
+    composant: ssh
+    emplacement: "ssh/sshd_config — KexAlgorithms"
+    type: protocol
+    primitive: curve25519-sha256
+    usage: "échange de clés SSH classique"
+    visibilite: visible
+    statut: vulnerable-q
+
+  - id: PAY-45
+    composant: ssh
+    emplacement: "ssh/sshd_config — KexAlgorithms"
+    type: protocol
+    primitive: diffie-hellman-group16-sha512
+    usage: "échange de clés de repli"
+    visibilite: visible
+    statut: vulnerable-q
+
+  - id: PAY-46
     composant: ssh
     emplacement: "ssh/sshd_config — Ciphers"
     type: algorithm
-    primitive: "chacha20-poly1305 / aes256-gcm"
-    usage: "chiffrement de session, tout en AEAD"
+    primitive: chacha20-poly1305
+    usage: "chiffrement de session SSH"
     visibilite: visible
     statut: robuste
 
-  - id: PAY-35
+  - id: PAY-47
     composant: ssh
-    emplacement: "ssh/sshd_config — directive MACs absente"
+    emplacement: "ssh/sshd_config — Ciphers"
+    type: algorithm
+    primitive: aes256-gcm
+    usage: "chiffrement de session SSH"
+    visibilite: visible
+    statut: robuste
+
+  - id: PAY-48
+    composant: ssh
+    emplacement: "ssh/sshd_config — MACs hérités du défaut"
     type: protocol
-    primitive: "MAC par défaut d'OpenSSH"
-    usage: "la liste par défaut contient encore des MAC en SHA-1"
+    primitive: hmac-sha1
+    usage: "aucune directive MACs : la liste par défaut s'applique"
     visibilite: cache
     masquage: config-indirecte
     statut: deprecie-proche
 
-  - id: PAY-36
+  - id: PAY-49
     composant: ssh
-    emplacement: "ssh/authorized_keys.d/paie-ops — clé d'administration"
+    emplacement: "ssh/authorized_keys.d/paie-ops — clé admin"
     type: related-crypto-material
-    primitive: ssh-ed25519
-    usage: "accès des administrateurs de la BU"
+    primitive: Ed25519
+    usage: "clé publique autorisée d'un administrateur"
     visibilite: visible
     statut: vulnerable-q
 
-  - id: PAY-37
+  - id: PAY-50
     composant: ssh
     emplacement: "ssh/authorized_keys.d/sirh-batch — compte de service"
     type: related-crypto-material
-    primitive: ssh-rsa 2048
-    usage: "traitements SIRH nocturnes, clé jamais renouvelée depuis 2019"
+    primitive: RSA-2048
+    usage: "clé publique autorisée du batch SIRH"
     visibilite: visible
-    statut: vulnerable-q
+    statut: deprecie-proche
 
-  # ==================== Hérité ====================
-  - id: PAY-38
+  # ==================== Connecteur legacy ====================
+  - id: PAY-51
     composant: legacy
     emplacement: "legacy/convertisseur.conf — cipher"
     type: algorithm
@@ -388,7 +511,7 @@ actifs:
     visibilite: visible
     statut: a-bannir
 
-  - id: PAY-39
+  - id: PAY-52
     composant: legacy
     emplacement: "legacy/convertisseur.conf — legacy_cipher"
     type: algorithm
@@ -397,7 +520,7 @@ actifs:
     visibilite: visible
     statut: a-bannir
 
-  - id: PAY-40
+  - id: PAY-53
     composant: legacy
     emplacement: "legacy/convertisseur.conf — checksum"
     type: algorithm
@@ -407,151 +530,169 @@ actifs:
     statut: a-bannir
 
   # ==================== Sauvegardes ====================
-  - id: PAY-41
+  - id: PAY-54
     composant: backups
     emplacement: "backups/sauvegarde.conf — archive_cipher"
     type: algorithm
-    primitive: "AES-256-CBC + HMAC-SHA256"
+    primitive: AES-256-CBC
     usage: "chiffrement des exports de base"
     visibilite: visible
     statut: robuste
 
-  - id: PAY-42
+  - id: PAY-55
+    composant: backups
+    emplacement: "backups/sauvegarde.conf — archive_mac"
+    type: algorithm
+    primitive: HMAC-SHA256
+    usage: "intégrité de l'archive chiffrée"
+    visibilite: visible
+    statut: robuste
+
+  - id: PAY-56
     composant: backups
     emplacement: "backups/sauvegarde.conf — kdf_iterations"
     type: algorithm
-    primitive: PBKDF2-SHA256
+    primitive: PBKDF2-HMAC-SHA256
     usage: "1 000 itérations, valeur héritée d'un script de 2014"
     visibilite: visible
     statut: a-bannir
 
-  # ==================== Dépendances ====================
-  - id: PAY-43
-    composant: deps
-    emplacement: "requirements.txt — cryptography"
-    type: related-crypto-material
-    primitive: "cryptography 44.0.0"
-    usage: "primitives asymétriques et symétriques"
-    visibilite: cache
-    masquage: dependance
-    statut: robuste
-
-  - id: PAY-44
-    composant: deps
-    emplacement: "requirements.txt — argon2-cffi"
-    type: related-crypto-material
-    primitive: "argon2-cffi 23.1.0"
-    usage: "hachage Argon2id"
-    visibilite: cache
-    masquage: dependance
-    statut: robuste
-    relations: [PAY-01]
-
-  - id: PAY-45
-    composant: deps
-    emplacement: "requirements.txt — PyJWT"
-    type: related-crypto-material
-    primitive: "PyJWT 2.10.1"
-    usage: "signature et validation des jetons"
-    visibilite: cache
-    masquage: dependance
-    statut: robuste
-    relations: [PAY-04]
-
-  - id: PAY-46
-    composant: deps
-    emplacement: "requirements.txt — PyNaCl"
-    type: related-crypto-material
-    primitive: "PyNaCl 1.5.0"
-    usage: "primitives Ed25519, tirée par le module de scellement"
-    visibilite: cache
-    masquage: dependance
-    statut: robuste
-    relations: [PAY-20]
-
-  # ==================== PKI ====================
-  - id: PAY-47
-    composant: pki
-    emplacement: "pki/root-ca.crt — autorité racine"
-    type: certificate
-    primitive: "ECDSA P-384 / SHA-384"
-    usage: "racine de confiance de la BU, dix ans"
-    visibilite: visible
-    statut: vulnerable-q
-
-  - id: PAY-48
-    composant: pki
-    emplacement: "pki/issuing-ca.crt — autorité intermédiaire"
-    type: certificate
-    primitive: "RSA-3072 / SHA-384"
-    usage: "émission des certificats serveurs"
-    visibilite: visible
-    statut: vulnerable-q
-
-  - id: PAY-49
-    composant: pki
-    emplacement: "pki/paie.lab.local.crt — vhost de référence"
-    type: certificate
-    primitive: "ECDSA P-256 / SHA-256"
-    usage: "certificat serveur valide"
-    visibilite: visible
-    statut: vulnerable-q
-
-  - id: PAY-50
-    composant: pki
-    emplacement: "pki/sirh-legacy.crt — vhost hérité"
-    type: certificate
-    primitive: "RSA-2048 / SHA-256"
-    usage: "certificat EXPIRÉ depuis plus d'un mois"
-    visibilite: visible
-    statut: a-bannir
-
-  - id: PAY-51
-    composant: pki
-    emplacement: "pki/wildcard-rh.crt — certificat générique"
-    type: certificate
-    primitive: "RSA-2048 / SHA-256"
-    usage: "*.rh.lab.local, portée très large"
-    visibilite: visible
-    statut: vulnerable-q
-
-  - id: PAY-52
-    composant: pki
-    emplacement: "pki/prestataire.crt — prestataire d'impression"
-    type: certificate
-    primitive: "RSA-2048 / SHA-1"
-    usage: "certificat auto-signé importé, signature faible"
-    visibilite: visible
-    statut: a-bannir
-
-  - id: PAY-53
-    composant: pki
-    emplacement: "pki/payroll-seal.key et pki/dsn-client.key — clé réutilisée"
-    type: related-crypto-material
-    primitive: "Ed25519 (clé privée réutilisée)"
-    usage: "un seul secret pour le scellement des bulletins et le client mTLS DSN"
-    visibilite: visible
-    statut: a-bannir
-    relations: [PAY-20]
-
-  - id: PAY-54
-    composant: pki
-    emplacement: "pki/token-signing.key — clé de signature des jetons"
-    type: related-crypto-material
-    primitive: "Ed25519 (clé privée)"
-    usage: "signature des jetons de session"
-    visibilite: visible
-    statut: vulnerable-q
-    relations: [PAY-04]
-
-  # ==================== Sauvegarde de clé ====================
-  - id: PAY-55
+  - id: PAY-57
     composant: backups
     emplacement: "backups/token-signing.pem.bak — copie avant rotation"
     type: related-crypto-material
-    primitive: "clé publique ECDSA P-256 (copie)"
-    usage: "copie conservée avant une rotation, jamais purgée"
+    primitive: ECDSA P-256
+    usage: "copie de clé publique conservée avant rotation, jamais purgée"
     visibilite: cache
     masquage: backup
     statut: vulnerable-q
-    relations: [PAY-54]
+
+  # ==================== Dépendances (crypto indirecte) ====================
+  - id: PAY-58
+    composant: dependances
+    emplacement: "requirements.txt — cryptography"
+    type: algorithm
+    primitive: AES / RSA (via OpenSSL)
+    usage: "bibliothèque exposant des primitives"
+    visibilite: cache
+    masquage: dependance
+    statut: vulnerable-q
+
+  - id: PAY-59
+    composant: dependances
+    emplacement: "requirements.txt — argon2-cffi"
+    type: algorithm
+    primitive: Argon2id
+    usage: "bibliothèque de hachage de mots de passe"
+    visibilite: cache
+    masquage: dependance
+    statut: robuste
+
+  - id: PAY-60
+    composant: dependances
+    emplacement: "requirements.txt — PyJWT"
+    type: algorithm
+    primitive: HMAC / RSA
+    usage: "bibliothèque de jetons JWT"
+    visibilite: cache
+    masquage: dependance
+    statut: vulnerable-q
+
+  - id: PAY-61
+    composant: dependances
+    emplacement: "requirements.txt — PyNaCl"
+    type: algorithm
+    primitive: Ed25519 (via libsodium)
+    usage: "bibliothèque de signature, tirée par le module de scellement"
+    visibilite: cache
+    masquage: dependance
+    statut: vulnerable-q
+
+  # ==================== PKI ====================
+  - id: PAY-62
+    composant: pki
+    emplacement: "pki/root-ca.crt"
+    type: certificate
+    primitive: ECDSA P-384
+    usage: "autorité de certification racine de la BU"
+    visibilite: visible
+    statut: vulnerable-q
+
+  - id: PAY-63
+    composant: pki
+    emplacement: "pki/issuing-ca.crt"
+    type: certificate
+    primitive: RSA-3072
+    usage: "autorité de certification intermédiaire"
+    visibilite: visible
+    statut: vulnerable-q
+
+  - id: PAY-64
+    composant: pki
+    emplacement: "pki/paie.lab.local.crt"
+    type: certificate
+    primitive: ECDSA P-256
+    usage: "certificat serveur du vhost de référence"
+    visibilite: visible
+    statut: vulnerable-q
+
+  - id: PAY-65
+    composant: pki
+    emplacement: "pki/sirh-legacy.crt"
+    type: certificate
+    primitive: RSA-2048
+    usage: "certificat serveur du vhost hérité, EXPIRÉ"
+    visibilite: visible
+    statut: a-bannir
+    notes: "expiré depuis plus d'un mois, toujours déployé"
+
+  - id: PAY-66
+    composant: pki
+    emplacement: "pki/wildcard-rh.crt"
+    type: certificate
+    primitive: RSA-2048
+    usage: "certificat générique *.rh.lab.local"
+    visibilite: visible
+    statut: vulnerable-q
+    notes: "portée très large : une compromission touche tout le sous-domaine"
+
+  - id: PAY-67
+    composant: pki
+    emplacement: "pki/prestataire.crt"
+    type: certificate
+    primitive: RSA-2048 / signature SHA-1
+    usage: "certificat auto-signé importé du prestataire d'impression"
+    visibilite: visible
+    statut: a-bannir
+    notes: "auto-signé et signature SHA-1"
+
+  - id: PAY-68
+    composant: pki
+    emplacement: "pki/dsn-client.crt"
+    type: certificate
+    primitive: Ed25519
+    usage: "certificat client mTLS vers la DSN"
+    visibilite: visible
+    statut: vulnerable-q
+
+  - id: PAY-69
+    composant: pki
+    emplacement: "pki/payroll-seal.key"
+    type: related-crypto-material
+    primitive: Ed25519
+    usage: "clé privée de scellement des bulletins"
+    visibilite: visible
+    statut: a-bannir
+    relations:
+      - type: cle-reutilisee
+        avec: PAY-68
+        note: "même paire de clés que le client mTLS DSN — séparation des usages violée"
+
+  - id: PAY-70
+    composant: pki
+    emplacement: "pki/token-signing.key"
+    type: related-crypto-material
+    primitive: Ed25519
+    usage: "clé privée de signature des jetons de session"
+    visibilite: visible
+    statut: vulnerable-q
