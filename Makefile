@@ -13,7 +13,8 @@ SHELL := /bin/bash
 PY    := uv run python
 SI_A  := data/si_billing_A
 RAW   := results/raw
-DUREE ?= 2
+DUREE ?= 10
+REPETITIONS ?= 3
 
 # Doit refleter config/experiment.yaml (verification des empreintes a venir).
 MODELES := qwen3:8b qwen3:4b qwen3:0.6b nomic-embed-text:latest
@@ -100,9 +101,7 @@ demo-ssh: | $(RAW)
 # bench_pqc ecrit results/metrics.json par defaut : on deplace sa sortie dans
 # raw/ pour que l'agregation reste seule a produire results/metrics.json.
 bench: demo-chain | $(RAW)
-	rm -f results/metrics.json
-	$(PY) -m pqc_copilot.outils.bench_pqc $(DUREE)
-	mv results/metrics.json $(RAW)/bench_pqc.json
+	$(PY) scripts/repeter_bench.py -n $(REPETITIONS) -d $(DUREE) -o $(RAW)/bench_pqc.json
 
 # --- Tracabilite et agregation ---------------------------------------------
 env:
