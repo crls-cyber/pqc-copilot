@@ -134,20 +134,78 @@ def reference_verifiable(reference: str) -> bool | None:
     return 1 <= page <= total
 
 
+MOTIF_VAGUE = re.compile(r"\bvague\s*n?[°o]?\s*(\d+)\b", re.IGNORECASE)
+
+
+def designe_une_vague(dependance: str, vagues: list) -> bool:
+    """La dependance reference-t-elle une autre vague du plan ?
+
+    Deux formes acceptees : une mention explicite (« Vague 2 », « vague n°2 »)
+    ou la reprise de l'intitule d'une vague. Une phrase d'action qui ne designe
+    rien ne compte pas -- le critere s'intitule « dependances EXPLICITES ».
+
+    Mesure du 2026-12-06 : qwen3:0.6b remplissait ce champ avec « Verifier les
+    cles asymetriques post-quantiques (ML-DSA) dans les systemes actuels. »,
+    ce qui valait 1,0 sur l'ancien test de simple non-vacuite.
+    """
+    texte = normaliser(dependance)
+    if not texte:
+        return False
+    trouve = MOTIF_VAGUE.search(texte)
+    if trouve:
+        numero = int(trouve.group(1))
+        if 1 <= numero <= max((v.numero for v in vagues), default=0):
+            return True
+    for v in vagues:
+        intitule = normaliser(v.intitule or "")
+        if len(intitule) >= 8 and intitule in texte:
+            return True
+    return False
+
+
+# Les deux criteres qui jugent le CONTENU du plan ; les autres jugent sa forme.
+# Publies separement : une moyenne unique laisse la forme compenser le fond.
+CRITERES_DE_FOND = ("couverture_p0_p1", "standard_verifiable")
+
+
+def sous_scores(notes: dict) -> tuple[float | None, float | None]:
+    """(score de forme, score de fond) en pourcentage, ou None si non evaluable."""
+    fond = [v for c, v in notes.items() if c in CRITERES_DE_FOND and v is not None]
+    forme = [v for c, v in notes.items() if c not in CRITERES_DE_FOND and v is not None]
+    return (
+        round(100 * sum(forme) / len(forme), 1) if forme else None,
+        round(100 * sum(fond) / len(fond), 1) if fond else None,
+    )
+
+
 def noter_plan(plan: PlanMigration | None, risque: dict | None) -> dict:
     """Note un plan de migration selon la grille, indépendamment de son auteur."""
     notes: dict[str, float | None] = {}
     vagues = sorted(plan.vagues, key=lambda v: v.numero) if plan and plan.vagues else []
 
     # 1. Trois vagues présentes et renseignées
-    completes = [v for v in vagues if (v.intitule or "").strip() and (v.action or "").strip()]
-    notes["trois_vagues"] = 1.0 if len(completes) == 3 else (
-        len(completes) / 3 if completes else 0.0)
+    #
+    # « Trois » vient du sujet (Projet 7, §5, exigence 4 : « Feuille de route en
+    # trois vagues »), pas d'une preference : s'en ecarter doit couter. L'ancienne
+    # formule len(completes)/3 valait 1,333 pour quatre vagues, soit plus que le
+    # maximum du critere -- le score global pouvait depasser 100 %, au benefice
+    # systematique des configurations avec modele. La penalite est maintenant
+    # symetrique (deux vagues coutent autant que quatre) et bornee a [0, 1].
+    #
+    # Une vague doit en outre nommer AU MOINS UN ACTIF pour etre dite renseignee :
+    # une feuille de route qui ne migre rien n'est pas une feuille de route. Ce
+    # point est un choix de conception, declare dans SYSTEM_CARD.md.
+    completes = [v for v in vagues
+                 if (v.intitule or "").strip()
+                 and (v.action or "").strip()
+                 and (v.actifs or [])]
+    notes["trois_vagues"] = max(0.0, 1.0 - abs(len(completes) - 3) / 3)
 
     if not vagues:
         for cle in CRITERES:
             notes.setdefault(cle, 0.0)
-        return {"criteres": notes, "score_pct": 0.0, "vagues": 0}
+        return {"criteres": notes, "score_pct": 0.0,
+                "score_forme_pct": 0.0, "score_fond_pct": 0.0, "vagues": 0}
 
     # 2. Priorités ordonnées de la plus urgente à la moins urgente
     rangs = [RANG_PRIORITE.get(str(v.priorite).upper().strip(), 9) for v in vagues]
@@ -158,9 +216,15 @@ def noter_plan(plan: PlanMigration | None, risque: dict | None) -> dict:
     notes["effort_renseigne"] = sum(1 for v in vagues if v.effort_jours > 0) / len(vagues)
 
     # 4. Dépendances, attendues à partir de la deuxième vague
+    #
+    # Le test portait sur la simple non-vacuite de la liste, ce qui recompensait
+    # un contenu arbitraire. Une dependance doit desormais designer une autre
+    # vague (voir designe_une_vague).
     suivantes = [v for v in vagues if v.numero > 1]
     notes["dependances_explicites"] = (
-        sum(1 for v in suivantes if v.dependances) / len(suivantes) if suivantes else 0.0)
+        sum(1 for v in suivantes
+            if any(designe_une_vague(d, vagues) for d in (v.dependances or [])))
+        / len(suivantes) if suivantes else 0.0)
 
     # 5. Champ standard rempli
     sourcees = [v for v in vagues if (v.standard or "").strip()]
@@ -194,9 +258,12 @@ def noter_plan(plan: PlanMigration | None, risque: dict | None) -> dict:
         notes["couverture_p0_p1"] = couverts / len(urgents)
 
     retenues = [v for v in notes.values() if v is not None]
+    forme, fond = sous_scores(notes)
     return {
         "criteres": notes,
         "score_pct": round(100 * sum(retenues) / len(retenues), 1) if retenues else 0.0,
+        "score_forme_pct": forme,
+        "score_fond_pct": fond,
         "vagues": len(vagues),
     }
 
@@ -308,6 +375,13 @@ def executer_avec_llm(si: str, modele: str, sortie: Path, traces: Path) -> dict:
     etat = brut.get("resultat", brut)
     plan_brut = etat.get("plan")
     plan = PlanMigration(**plan_brut) if isinstance(plan_brut, dict) else None
+    # Un sous-processus peut sortir avec le code 0 tout en ayant produit le plan de
+    # repli de l'Architecte (zero vague). Mesure du 2026-12-06 : une telle
+    # execution etait comptee « ok », et son 0,0 % serait entre dans la moyenne --
+    # ce qui aurait fait conclure a tort que les agents font moins bien qu'une
+    # heuristique. Un plan sans vague est un echec de mesure, pas une mesure.
+    if echec is None and (plan is None or not plan.vagues):
+        echec = "plan vide : repli de l'Architecte apres echec de generation"
     verdict = etat.get("verdict") or {}
     return {
         "duree_s": brut.get("execution", {}).get("duree_s", duree),
@@ -385,6 +459,24 @@ def main() -> int:
     dossier, dossier_traces = Path(args.dossier), Path(args.traces)
     resultats: dict = {}
     debut_campagne = time.perf_counter()
+    sortie_finale = Path(args.sortie)
+    sortie_finale.parent.mkdir(parents=True, exist_ok=True)
+
+    def ecrire_agrege(acquis: dict) -> None:
+        """Ecrit l'agrege apres chaque configuration, et non seulement a la fin.
+
+        Une campagne de plusieurs heures interrompue ne laissait qu'un agrege
+        perime : seuls les fichiers par repetition survivaient. On ecrit au fur
+        et a mesure pour qu'une interruption reste exploitable.
+        """
+        sortie_finale.write_text(json.dumps({
+            "campagne_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "si": args.si,
+            "repetitions": args.repetitions,
+            "duree_campagne_s": round(time.perf_counter() - debut_campagne, 1),
+            "criteres": CRITERES,
+            "configurations": acquis,
+        }, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
 
     for cle, meta in retenues.items():
         print(f"\n===== {meta['libelle']} =====", flush=True)
@@ -421,39 +513,42 @@ def main() -> int:
             print(f"   {etat} — {brut['duree_s']} s, {brut['trouvailles']} trouvaille(s), "
                   f"plan noté {note['score_pct']} %", flush=True)
 
+        # Les agregats ne portent que sur les executions RETENUES : moyenner le
+        # 0,0 % d'un plan de repli avec de vraies mesures fabrique une conclusion
+        # fausse. Les echecs sont comptes a part, et leur nombre est publie.
+        reussies = [e for e in executions if not e["echec"]]
         agr = {
-            "duree_s": agreger([e["duree_s"] for e in executions]),
-            "trouvailles": agreger([e["trouvailles"] for e in executions]),
-            "score_plan_pct": agreger([e["note_plan"]["score_pct"] for e in executions]),
-            "vagues": agreger([e["note_plan"]["vagues"] for e in executions]),
+            "duree_s": agreger([e["duree_s"] for e in reussies]),
+            "trouvailles": agreger([e["trouvailles"] for e in reussies]),
+            "score_plan_pct": agreger([e["note_plan"]["score_pct"] for e in reussies]),
+            "score_forme_pct": agreger([e["note_plan"].get("score_forme_pct") for e in reussies]),
+            "score_fond_pct": agreger([e["note_plan"].get("score_fond_pct") for e in reussies]),
+            "vagues": agreger([e["note_plan"]["vagues"] for e in reussies]),
+            "executions": len(executions),
+            "retenues": len(reussies),
             "echecs": sum(1 for e in executions if e["echec"]),
             "criteres": {
-                c: agreger([e["note_plan"]["criteres"].get(c) for e in executions])
+                c: agreger([e["note_plan"]["criteres"].get(c) for e in reussies])
                 for c in CRITERES
             },
         }
         resultats[cle] = {**meta, "executions": executions, "agrege": agr}
+        ecrire_agrege(resultats)  # un arret apres cette configuration reste exploitable
 
-    sortie_finale = Path(args.sortie)
-    sortie_finale.parent.mkdir(parents=True, exist_ok=True)
-    sortie_finale.write_text(json.dumps({
-        "campagne_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "si": args.si,
-        "repetitions": args.repetitions,
-        "duree_campagne_s": round(time.perf_counter() - debut_campagne, 1),
-        "criteres": CRITERES,
-        "configurations": resultats,
-    }, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+    ecrire_agrege(resultats)
 
     # --- Compte rendu ---------------------------------------------------
     print("\n===== RÉSULTAT DE L'ABLATION =====")
-    print(f"{'configuration':<22}{'durée (s)':>14}{'plan (%)':>12}{'vagues':>9}{'échecs':>8}")
+    print("Moyennes calculées sur les exécutions retenues ; les échecs sont exclus.")
+    print(f"{'configuration':<22}{'durée (s)':>14}{'plan (%)':>12}{'vagues':>9}"
+          f"{'retenues':>10}{'échecs':>8}")
     for cle, r in resultats.items():
         a = r["agrege"]
         d = a["duree_s"]["moyenne"] if a["duree_s"] else 0
         s = a["score_plan_pct"]["moyenne"] if a["score_plan_pct"] else 0
         v = a["vagues"]["moyenne"] if a["vagues"] else 0
-        print(f"{cle:<22}{d:>14.1f}{s:>12.1f}{v:>9.1f}{a['echecs']:>8}")
+        print(f"{cle:<22}{d:>14.1f}{s:>12.1f}{v:>9.1f}"
+              f"{a.get('retenues', 0):>10}{a['echecs']:>8}")
     print(f"\nAgrégé dans {sortie_finale}")
     return 0
 

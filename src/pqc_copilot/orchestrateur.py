@@ -5,7 +5,10 @@ Flux : Inventoriste → Cartographe → Analyste → Architecte → [validation 
 
 - État partagé typé : EtatAudit (Pydantic).
 - Validation humaine : un callback (interactif en CLI, auto en make reproduce),
-  appelé avant que le Démonstrateur agisse ; si refusée, l'audit s'arrête.
+  appelé avant que le Démonstrateur agisse ; si refusée, l'audit s'arrête. Le
+  mode automatique n'approuve pas sans condition : un plan sans vague (repli de
+  l'Architecte après échec de génération) est refusé, et le routeur l'arrête de
+  toute façon, quel que soit le callback fourni.
 - Boucle de vérification : plafonnée par max_iterations.
 
 Les routeurs renvoient des libellés ("demonstrateur", "architecte", "fin"), ce
@@ -16,8 +19,37 @@ from __future__ import annotations
 from .etat import EtatAudit
 
 
+def plan_exploitable(etat: EtatAudit) -> bool:
+    """Le plan comporte-t-il au moins une vague ?
+
+    Un plan sans vague est le repli que l'Architecte produit quand sa generation
+    echoue (timeout, JSON invalide, reponse vide). Il n'y a alors rien a valider,
+    rien a demontrer, et rien a mesurer.
+    """
+    plan = getattr(etat, "plan", None)
+    if plan is None:
+        return False
+    return bool(getattr(plan, "vagues", None))
+
+
+def _validation_automatique(etat: EtatAudit) -> bool:
+    """Garde-fou par defaut, en l'absence d'operateur : refuse un plan vide.
+
+    Le defaut precedent approuvait sans condition. Mesure du 2026-12-06 : il a
+    estampille un plan a zero vague, puis le Demonstrateur a consomme vingt
+    minutes de generation pour juger « realisable » un artefact inexistant.
+    """
+    return plan_exploitable(etat)
+
+
 def _router_validation(etat: EtatAudit) -> str:
-    """Après validation humaine : poursuivre vers le Démonstrateur, ou arrêter."""
+    """Après validation humaine : poursuivre vers le Démonstrateur, ou arrêter.
+
+    Un plan sans vague arrete l'audit meme si la validation a ete accordee : ce
+    garde-fou ne depend donc pas du callback fourni par l'appelant.
+    """
+    if not plan_exploitable(etat):
+        return "fin"
     return "demonstrateur" if etat.validation_humaine else "fin"
 
 
@@ -40,7 +72,7 @@ def construire_graphe(outils: dict, llm, journal, demander_validation=None,
     from .agents.inventoriste import inventorier
 
     if demander_validation is None:
-        demander_validation = lambda etat: True  # auto en l'absence de callback
+        demander_validation = _validation_automatique  # refuse un plan vide
 
     async def n_inventoriste(etat: EtatAudit) -> dict:
         return {"findings": await inventorier(etat, outils, llm, journal)}
@@ -58,7 +90,8 @@ def construire_graphe(outils: dict, llm, journal, demander_validation=None,
 
     async def n_validation(etat: EtatAudit) -> dict:
         ok = bool(demander_validation(etat))
-        journal.message("Humain", "validation", f"plan approuve={ok}")
+        nb = len(getattr(etat.plan, "vagues", None) or []) if etat.plan else 0
+        journal.message("Humain", "validation", f"plan approuve={ok} ({nb} vagues)")
         return {"validation_humaine": ok}
 
     async def n_demonstrateur(etat: EtatAudit) -> dict:
