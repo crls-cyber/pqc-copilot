@@ -23,8 +23,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-def sortie_de(*commande: str, delai: int = 30) -> str | None:
-    """Retourne la sortie standard d'une commande, ou None si indisponible."""
+def sortie_de(*commande: str, delai: int = 30, flux: str = "stdout",
+              tolerer_code: bool = False) -> str | None:
+    """Retourne la sortie d'une commande, ou None si indisponible.
+
+    `flux` vaut "stdout" (défaut) ou "stderr" : certains outils écrivent leur
+    version sur la sortie d'erreur. `tolerer_code` accepte un code de retour non
+    nul, ce que fait notamment `ssh -V`, qui sort en 255 après s'être affiché.
+    """
     if shutil.which(commande[0]) is None:
         return None
     try:
@@ -33,9 +39,10 @@ def sortie_de(*commande: str, delai: int = 30) -> str | None:
         )
     except Exception:
         return None
-    if r.returncode != 0:
+    if r.returncode != 0 and not tolerer_code:
         return None
-    return r.stdout.strip() or None
+    texte = r.stderr if flux == "stderr" else r.stdout
+    return texte.strip() or None
 
 
 def premiere_ligne(texte: str | None) -> str | None:
@@ -100,9 +107,14 @@ def outils() -> dict:
         "python_complet": sys.version.replace("\n", " "),
         "uv": premiere_ligne(sortie_de("uv", "--version")),
         "openssl": premiere_ligne(sortie_de("openssl", "version")),
-        "openssh": premiere_ligne(sortie_de("ssh", "-V")) or premiere_ligne(
-            sortie_de("ssh", "-V", delai=5)
-        ),
+        # `ssh -V` ecrit sa version sur la SORTIE D'ERREUR et sort en 255.
+        # Mesure du 2026-12-06 : la sonde renvoyait null alors qu'OpenSSH 10
+        # etait installe. L'ancien repli rappelait la meme commande a
+        # l'identique et ne pouvait donc rien rattraper. L'environnement
+        # declare laissait ainsi un trou sur une exigence obligatoire (§5.6,
+        # echange SSH hybride), dont la demonstration depend de cette version.
+        "openssh": premiere_ligne(
+            sortie_de("ssh", "-V", flux="stderr", tolerer_code=True)),
         "docker": premiere_ligne(sortie_de("docker", "--version")),
         "ollama": premiere_ligne(sortie_de("ollama", "--version")),
         "ollama_modeles": modeles.splitlines() if modeles else None,
