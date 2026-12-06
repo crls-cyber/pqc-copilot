@@ -1,0 +1,54 @@
+# Configuration gitleaks — « gitleaks obligatoire en CI » (§12 du sujet).
+#
+# POURQUOI UNE EXCEPTION EST NÉCESSAIRE
+#
+# Ce dépôt contient DÉLIBÉRÉMENT des secrets. Les deux systèmes d'information
+# fictifs sont un jeu d'évaluation : 54 actifs cryptographiques plantés dans la
+# variante A dont 14 cachés, 70 dans la variante B dont 15. Parmi les mécanismes
+# de masquage figure « env-exemple » — un secret déposé dans un fichier
+# .env.example — dont la détection fait partie de ce qui est mesuré. Les
+# supprimer reviendrait à amputer le corpus que le projet évalue.
+#
+# Deux trouvailles légitimes, relevées par l'intégration continue le 2026-12-06 :
+#
+#   data/si_billing_A/factures/.env.example:3   TIMESTAMP_HMAC_SECRET
+#   data/si_payroll_B/api/.env.example:4        PAIE_SECRET_MAITRE
+#
+# Le sujet interdit « aucune clé privée RÉELLE dans le dépôt ». Ces deux valeurs
+# sont des leurres produits pour l'exercice : elles n'ouvrent aucun accès et
+# n'ont aucune contrepartie réelle.
+#
+# PORTÉE DE L'EXCEPTION
+#
+# Les deux arborescences de SI fictifs, et elles seules. Tout le reste du dépôt
+# — code source, scripts, configuration, documentation, traces d'agents et
+# résultats publiés — reste analysé sans indulgence, sur l'historique complet
+# (fetch-depth: 0 dans le flux d'intégration continue).
+#
+# RISQUE RÉSIDUEL, déclaré dans AUDIT.md §9
+#
+# Un secret réel déposé par erreur sous data/si_billing_A/ ou data/si_payroll_B/
+# ne serait plus signalé. Deux garde-fous subsistent : .gitignore exclut les PKI
+# générées dans ces répertoires, et les clés privées de l'exercice sont
+# régénérées localement plutôt que versionnées.
+#
+# POURQUOI PAS .gitleaksignore
+#
+# Ce mécanisme épingle des empreintes qui contiennent le SHA du commit où la
+# trouvaille apparaît. L'historique de ce dépôt a déjà été réécrit une fois ;
+# les empreintes cesseraient alors de correspondre en silence, et la détection
+# repasserait au rouge sans que la cause soit lisible. Une exception par chemin
+# énonce une règle, là qu'une liste d'empreintes énonce un inventaire périssable.
+
+title = "pqc-copilot"
+
+# Toutes les règles par défaut de gitleaks restent actives.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Secrets plantés des deux SI fictifs (jeu d'évaluation du projet)"
+paths = [
+  '''^data/si_billing_A/''',
+  '''^data/si_payroll_B/''',
+]

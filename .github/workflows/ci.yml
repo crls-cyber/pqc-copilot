@@ -54,7 +54,7 @@ jobs:
             "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz"
           tar xzf gitleaks.tar.gz gitleaks
       - name: Analyse
-        run: ./gitleaks detect --source . --redact --no-banner --verbose
+        run: ./gitleaks detect --source . --config .gitleaks.toml --redact --no-banner --verbose
 
   evaluation:
     name: Évaluation réduite
@@ -86,7 +86,7 @@ jobs:
 
       - name: Publication des métriques
         if: always()
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: metriques-${{ github.sha }}
           path: |
