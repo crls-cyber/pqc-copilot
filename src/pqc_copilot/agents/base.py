@@ -67,6 +67,9 @@ def creer_llm(config: dict) -> ChatOllama:
         raisonnement: true
     Declarer `raisonnement: null` omet le parametre -- utile pour un modele qui ne
     gere pas la reflexion et refuserait l'option.
+
+    `num_predict` borne le nombre de jetons produits par appel. Il est lu sous
+    `modele_principal` ; `null` retire la borne.
     """
     m = config["modele_principal"]
     params: dict[str, Any] = {
@@ -76,6 +79,11 @@ def creer_llm(config: dict) -> ChatOllama:
     raisonnement = m.get("raisonnement", False)  # absent => desactive
     if raisonnement is not None:
         params["reasoning"] = bool(raisonnement)
+    # Borne du nombre de jetons produits. Absente, une generation qui ne se
+    # termine pas consomme la totalite de TIMEOUT_LLM avant d'echouer ; declaree,
+    # elle echoue plus tot et laisse un JSON tronque identifiable.
+    if m.get("num_predict") is not None:
+        params["num_predict"] = int(m["num_predict"])
     base = config.get("ollama", {}).get("base_url")
     if base:
         params["base_url"] = base

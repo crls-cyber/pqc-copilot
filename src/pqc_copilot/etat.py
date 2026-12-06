@@ -18,10 +18,21 @@ class Vague(BaseModel):
     numero: int = Field(description="ordre de la vague (1 = la plus urgente)")
     intitule: str = Field(description="titre court de la vague")
     priorite: str = Field(description="priorité dominante : P0, P1, P2 ou P3")
-    actifs: list[str] = Field(default_factory=list, description="emplacements des actifs concernés")
+    # `actifs` et `effort_jours` sont REQUIS : sans valeur par defaut, ils
+    # entrent dans la liste "required" du schema JSON qui contraint la
+    # generation. Mesure du 2026-12-06 : tant qu'ils etaient facultatifs, la
+    # sortie structuree les omettait systematiquement -- alors que le meme
+    # modele, en generation libre et avec le meme prompt, enumerait les actifs
+    # avec leur chemin exact. Ce que la grille d'ablation note, le schema doit
+    # l'exiger ; et le diagramme de Gantt publie ne peut se passer d'une duree.
+    actifs: list[str] = Field(
+        description="emplacements des actifs concernés, repris mot pour mot du "
+                    "contexte (ex. « data/si/api/core/crypto.py:36 ») ; "
+                    "au moins un par vague")
     action: str = Field(description="action de migration recommandée")
     justification: str = Field(description="pourquoi cette vague, à ce rang")
-    effort_jours: int = Field(default=0, description="effort estimé en jours-homme (0 = non estimé)")
+    effort_jours: int = Field(
+        description="effort estimé en jours-homme, entier strictement positif")
     dependances: list[str] = Field(
         default_factory=list,
         description="prérequis ou vagues dont celle-ci dépend (vide pour la première)")
@@ -30,7 +41,11 @@ class Vague(BaseModel):
 
 class PlanMigration(BaseModel):
     """Sortie structurée de l'Architecte : plan de migration priorisé."""
-    synthese: str = Field(description="synthèse en quelques phrases")
+    # Borne explicite : la sortie structuree recopiait le resume de risque entier
+    # dans ce champ avant d'aborder la premiere vague (mesure du 2026-12-06).
+    synthese: str = Field(
+        description="synthèse du plan en deux phrases au plus ; ne jamais y "
+                    "recopier le contexte ni les chiffres du résumé de risque")
     vagues: list[Vague] = Field(default_factory=list)
 
 

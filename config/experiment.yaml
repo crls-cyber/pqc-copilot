@@ -22,6 +22,14 @@ modele_principal:
                               # qwen3 ne sert pas une sortie structurée validée
                               # par Pydantic et consommait tout le budget.
                               # `true` le réactive ; `null` omet le paramètre.
+  num_predict: 2048           # borne du nombre de jetons produits par appel.
+                              # Mesure du 2026-12-06 : sans borne, l'Architecte
+                              # de qwen3:8b a produit 4 424 jetons sans refermer
+                              # son JSON, consommant les 1 800 s de TIMEOUT_LLM.
+                              # 2048 jetons a 2,6 jetons/s font ~790 s : un
+                              # debordement echoue desormais AVANT la borne de
+                              # temps, donc proprement et en trois fois moins
+                              # de temps. `null` retire la borne.
 
 modeles_ablation:             # étude d'ablation (§6.2)
   petit_8go:                  # configuration (b) : « modèle exécutable sur 8 Go »
