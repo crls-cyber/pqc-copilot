@@ -10,6 +10,11 @@
 .DEFAULT_GOAL := help
 SHELL := /bin/bash
 
+# L'ordre des cibles porte des invariants : « bench » et « audit » doivent
+# preceder « metrics », seule cible autorisee a ecrire results/metrics.json.
+# Une execution parallele les romprait silencieusement.
+.NOTPARALLEL:
+
 PY    := uv run python
 SI_A  := data/si_billing_A
 SI_B  := data/si_payroll_B
@@ -23,7 +28,7 @@ DUREE_CI  ?= 1
 # Doit refleter config/experiment.yaml (verification des empreintes a venir).
 MODELES := qwen3:8b qwen3:4b qwen3:0.6b nomic-embed-text:latest
 
-.PHONY: help install test cov corpus modeles pki index inventaire \
+.PHONY: audit ablation ablation-propre help install test cov corpus modeles pki index inventaire \
         demo-build demo-certs demo-chain demo-ssh bench env metrics \
         site audit-small reproduce reproduce-small clean
 
@@ -34,11 +39,13 @@ help:
 	@echo "  make cov              Tests avec couverture (>= 70 %)"
 	@echo "  make reproduce        Chaine complete -> results/"
 	@echo "  make reproduce-small  Version reduite pour la CI"
+	@echo "  make ablation         Ablation : 3 configurations x 3 repetitions"
+	@echo "  make ablation-propre  Ablation, en repartant de zero"
 	@echo "  make clean            Supprime caches et artefacts regenerables"
 	@echo ""
 	@echo "Etapes unitaires :"
 	@echo "  corpus modeles pki index inventaire"
-	@echo "  demo-build demo-certs demo-chain demo-ssh bench env metrics"
+	@echo "  demo-build demo-certs demo-chain demo-ssh bench audit env metrics"
 
 # --- Environnement ---------------------------------------------------------
 install:
@@ -116,10 +123,7 @@ env:
 metrics: | $(RAW)
 	$(PY) scripts/agreger_metrics.py -i $(RAW) -e results/ENVIRONMENT.json -o results/metrics.json
 
-# --- Chaines completes ------------------------------------------------------
-# Partie deterministe uniquement a ce stade : l'execution du copilote et les
-# campagnes d'ablation y seront branchees une fois la variante B disponible.
-# --- Site public (GitHub Pages) --------------------------------------------
+# --- Site public, genere depuis metrics.json (GitHub Pages) ----------------
 site:
 	$(PY) scripts/generer_site.py --sortie docs
 
@@ -138,7 +142,38 @@ audit-small: | $(RAW)
 	  echo ">>> ollama absent : index RAG et audit reduit ignores" ; \
 	fi
 
-reproduce: install modeles corpus pki index inventaire demo-chain bench demo-ssh env metrics site
+# --- Audit complet du copilote ---------------------------------------------
+# Cinq agents, modele principal de config/experiment.yaml. Produit les metriques
+# DEPENDANT DU MODELE que la liste de controle de l'annexe B demande de comparer
+# a des tolerances declarees : sans cette cible, « make reproduce » n'en produit
+# aucune et la case correspondante est inverifiable.
+#
+# ATTENTION a l'ordre : le Demonstrateur appelle bench_pqc, qui ecrit
+# results/metrics.json. « audit » doit donc preceder « metrics », sinon
+# l'agregation est ecrasee. C'est pourquoi .NOTPARALLEL est declare plus haut.
+audit: index | $(RAW)
+	$(PY) scripts/run_audit.py --auto --si $(SI_A) \
+	  --sortie $(RAW)/audit.json --traces traces/audit.jsonl
+
+# --- Etude d'ablation (exigence §6.2) --------------------------------------
+# Trois configurations x trois repetitions, seuil minimal du sujet. Hors de
+# « reproduce » : la campagne dure plusieurs heures et sa duree est annoncee
+# dans AUDIT.md. La campagne est REPRENABLE — une repetition dont le fichier de
+# resultat existe deja est reprise au lieu d'etre rejouee.
+ablation: index | $(RAW)
+	$(PY) scripts/campagne_ablation.py --si $(SI_A) \
+	  --repetitions $(REPETITIONS) --configs a,b,c
+
+# Rejoue la campagne entiere. A utiliser apres une correction du code : sinon la
+# reprise reutilise des resultats produits par la version precedente.
+ablation-propre:
+	rm -rf results/ablation traces/ablation
+	$(MAKE) ablation
+
+# --- Chaines completes ------------------------------------------------------
+# « index » n'est plus liste explicitement : « audit » l'exige, et make le
+# construit juste avant lui. L'inscrire deux fois le reconstruirait deux fois.
+reproduce: install modeles corpus pki inventaire demo-chain bench demo-ssh audit env metrics site
 	@echo ""
 	@echo ">>> reproduce termine. Resultats dans results/, site dans docs/."
 

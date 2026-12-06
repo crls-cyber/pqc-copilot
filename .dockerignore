@@ -1,0 +1,31 @@
+# Fichiers exclus du contexte de construction de l'image.
+# .git est VOLONTAIREMENT conserve : capturer_environnement.py releve le commit
+# courant, et un environnement capture sans provenance perd son interet.
+
+# Environnement virtuel local : l'image reconstruit le sien depuis uv.lock
+.venv/
+
+# Caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Corpus de standards : plusieurs dizaines de Mo, telecharges et verifies par
+# « make corpus » depuis des URL figees avec leurs empreintes.
+data/standards/*.pdf
+
+# Index RAG : regenere par « make index »
+data/index/
+
+# Secrets regeneres localement, jamais versionnes
+data/si_billing_A/pki/
+data/si_payroll_B/pki/
+demonstrateur/pki/
+
+# Artefacts de session
+*.log
+nohup.out
