@@ -1,0 +1,35 @@
+# Fichier de citation lisible par machine (Citation File Format 1.2.0).
+# Genere par generer_metadonnees.py -- ne pas editer a la main :
+# corrigez la source (pyproject.toml, LICENSE, LICENSE-docs) et relancez.
+cff-version: 1.2.0
+message: "Si vous utilisez ce logiciel, merci de le citer comme suit."
+type: software
+title: "Copilote multi-agents de migration post-quantique : inventaire cryptographique (CBOM), analyse de risque et démonstrateur TLS hybride"
+version: "1.0.0"
+date-released: 2026-12-06
+abstract: "Copilote multi-agents pour la migration d'un systeme d'information vers la cryptographie post-quantique : inventaire des actifs cryptographiques, CBOM CycloneDX 1.6, evaluation de l'urgence par l'inegalite de Mosca et plan de migration en trois vagues vers FIPS 203, 204 et 205. Modeles de langue executes localement ; partie deterministe entierement reproductible."
+authors:
+  - family-names: "FERREIRA"
+    given-names: "Carlos"
+    orcid: "https://orcid.org/0009-0008-7258-7185"
+    affiliation: "Sup de Vinci"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+repository-code: "https://github.com/crls-cyber/pqc-copilot"
+url: "https://crls-cyber.github.io/pqc-copilot/"
+keywords:
+  - "cryptographie post-quantique"
+  - "post-quantum cryptography"
+  - "CBOM"
+  - "CycloneDX"
+  - "ML-KEM"
+  - "ML-DSA"
+  - "FIPS 203"
+  - "FIPS 204"
+  - "crypto-agilite"
+  - "inegalite de Mosca"
+  - "systeme multi-agents"
+  - "LangGraph"
+  - "Model Context Protocol"
+  - "science ouverte"

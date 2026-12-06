@@ -1,11 +1,13 @@
 [project]
 name = "pqc-copilot"
-version = "0.1.0"
+version = "1.0.0"
 description = "Copilote multi-agents de migration post-quantique : inventaire cryptographique (CBOM), analyse de risque et démonstrateur TLS hybride."
 readme = "README.md"
 authors = [
     { name = "crls-cyber", email = "282925640+crls-cyber@users.noreply.github.com" }
 ]
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-docs"]
 requires-python = ">=3.12"
 dependencies = [
     "cryptography>=50.0.2",

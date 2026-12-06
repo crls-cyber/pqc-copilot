@@ -40,8 +40,8 @@ AUTEUR = {
 }
 
 TITRE = (
-    "pqc-copilot : copilote multi-agents pour la migration "
-    "vers la cryptographie post-quantique"
+    "Copilote multi-agents de migration post-quantique : inventaire cryptographique (CBOM), "
+    "analyse de risque et démonstrateur TLS hybride"
 )
 
 MOTS_CLES = [
