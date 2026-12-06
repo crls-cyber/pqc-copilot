@@ -21,8 +21,13 @@ prolongement crédité. Aucune configuration n'est écartée : une qui échoue e
 rapportée comme telle, avec son nombre d'échecs, ce qu'exige le §7.
 
 La campagne est **reprenable** : une exécution dont le fichier de résultat
-existe déjà est sautée. Sur plusieurs heures de calcul, c'est ce qui permet de
-relancer après une interruption sans tout refaire.
+existe déjà est relue, et non rejouée. Sur plusieurs heures de calcul, c'est ce
+qui permet de relancer après une interruption sans tout refaire.
+
+Corrigé le 2026-12-06. La branche de reprise appelait la fonction d'exécution :
+elle annonçait « déjà fait, repris depuis… » puis relançait le sous-processus.
+La propriété affirmée ci-dessus était donc fausse depuis l'origine, et trois
+répétitions de la configuration (b) ont été refaites pour rien ce jour-là.
 
 Usage :
     uv run python scripts/campagne_ablation.py
@@ -377,6 +382,21 @@ def executer_avec_llm(si: str, modele: str, sortie: Path, traces: Path) -> dict:
                 "plan": None, "verdict_realisable": None, "iterations": 0,
                 "echec": echec or "aucun fichier de résultat produit"}
 
+    return lire_resultat(sortie, duree, echec)
+
+
+def lire_resultat(sortie: Path, duree: float | None, echec: str | None) -> dict:
+    """Interprete un fichier de resultat deja produit par run_audit.py.
+
+    Extraite d'executer_avec_llm le 2026-12-06, pour que la reprise dispose de
+    l'interpretation SANS le lancement du sous-processus. La branche de reprise
+    appelait jusque-la executer_avec_llm, c'est-a-dire exactement la fonction de
+    la branche d'execution : elle annoncait une reprise et refaisait le calcul.
+
+    `duree` est le repli employe quand le fichier ne porte pas sa propre mesure.
+    La reprise passe None, ce qui permet a l'appelant de refuser une reprise sans
+    duree plutot que d'injecter un zero dans la moyenne des durees.
+    """
     brut = json.loads(sortie.read_text(encoding="utf-8"))
     etat = brut.get("resultat", brut)
     plan_brut = etat.get("plan")
@@ -505,9 +525,17 @@ def main() -> int:
                 print(f"-- {etiquette} (déterministe)", flush=True)
                 brut = executer_sans_llm(args.si)
             elif sortie.is_file() and not args.refaire:
-                print(f"-- {etiquette} : déjà fait, repris depuis {sortie}", flush=True)
-                brut = executer_avec_llm(args.si, meta["modele"], sortie, traces)
-                brut["repris"] = True
+                # Relecture seule : aucun sous-processus n'est lance. Un fichier
+                # prive de duree mesuree ne peut pas etre repris sans fausser la
+                # moyenne, on le reexecute alors franchement.
+                brut = lire_resultat(sortie, None, None)
+                if brut["duree_s"] is None:
+                    print(f"-- {etiquette} : fichier sans durée mesurée, réexécution",
+                          flush=True)
+                    brut = executer_avec_llm(args.si, meta["modele"], sortie, traces)
+                else:
+                    print(f"-- {etiquette} : déjà fait, repris depuis {sortie}", flush=True)
+                    brut["repris"] = True
             else:
                 print(f"-- {etiquette} : exécution ({meta['modele']})…", flush=True)
                 brut = executer_avec_llm(args.si, meta["modele"], sortie, traces)
