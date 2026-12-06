@@ -162,7 +162,7 @@ audit: index | $(RAW)
 # resultat existe deja est reprise au lieu d'etre rejouee.
 ablation: index | $(RAW)
 	$(PY) scripts/campagne_ablation.py --si $(SI_A) \
-	  --repetitions $(REPETITIONS) --configs a,b,c
+	  --repetitions $(REPETITIONS) --configs a,b,c,d
 
 # Rejoue la campagne entiere. A utiliser apres une correction du code : sinon la
 # reprise reutilise des resultats produits par la version precedente.

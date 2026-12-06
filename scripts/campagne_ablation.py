@@ -14,6 +14,12 @@ l'Architecte : plan priorisé appuyé sur les standards indexés). C'est cette
 symétrie qui permet de conclure sur l'apport des agents : la référence (a) ne
 bénéficie d'aucune indulgence.
 
+Une quatrième configuration (d) est ajoutée au-delà des trois exigées. Le sujet
+en impose trois, il n'en interdit pas une quatrième, et son §10 fait de la
+« comparaison de deux modèles locaux sur la qualité du plan de migration » un
+prolongement crédité. Aucune configuration n'est écartée : une qui échoue est
+rapportée comme telle, avec son nombre d'échecs, ce qu'exige le §7.
+
 La campagne est **reprenable** : une exécution dont le fichier de résultat
 existe déjà est sautée. Sur plusieurs heures de calcul, c'est ce qui permet de
 relancer après une interruption sans tout refaire.
@@ -418,8 +424,8 @@ def main() -> int:
     p.add_argument("--si", default=SI_DEFAUT, help=f"SI audité (défaut: {SI_DEFAUT})")
     p.add_argument("--repetitions", type=int, default=3,
                    help="répétitions par configuration (défaut: 3, minimum exigé)")
-    p.add_argument("--configs", default="a,b,c",
-                   help="configurations à exécuter (défaut: a,b,c)")
+    p.add_argument("--configs", default="a,b,c,d",
+                   help="configurations à exécuter (défaut: a,b,c,d)")
     p.add_argument("--dossier", default=DOSSIER_DEFAUT,
                    help=f"dossier des exécutions (défaut: {DOSSIER_DEFAUT})")
     p.add_argument("--traces", default=TRACES_DEFAUT,
@@ -432,8 +438,13 @@ def main() -> int:
     args = p.parse_args()
 
     conf = charger_config(args.config_yaml)
-    principal = conf["modele_principal"]
-    petit = conf["modeles_ablation"]["petit_8go"]
+    # Les trois modeles d'ablation sont lus dans leurs emplacements propres.
+    # `modele_principal` designe le modele du PRODUIT ; le confondre avec la
+    # configuration (c) faisait heriter `make audit` du modele le plus lent.
+    ablation = conf["modeles_ablation"]
+    petit = ablation["petit_8go"]
+    autre = ablation["taille_differente"]
+    tres_petit = ablation["tres_petit_ci"]
 
     configurations = {
         "a_sans_llm": {
@@ -445,8 +456,12 @@ def main() -> int:
             "modele": petit["etiquette"], "digest": petit.get("digest"),
         },
         "c_16go": {
-            "libelle": f"(c) copilote avec {principal['etiquette']} (second modèle)",
-            "modele": principal["etiquette"], "digest": principal.get("digest"),
+            "libelle": f"(c) copilote avec {autre['etiquette']} (second modèle, taille différente)",
+            "modele": autre["etiquette"], "digest": autre.get("digest"),
+        },
+        "d_tres_petit": {
+            "libelle": f"(d) copilote avec {tres_petit['etiquette']} (configuration supplémentaire)",
+            "modele": tres_petit["etiquette"], "digest": tres_petit.get("digest"),
         },
     }
     demandees = {f"{c.strip()}_" for c in args.configs.split(",") if c.strip()}

@@ -2,18 +2,35 @@
 # Toute mesure dépendant du modèle de langage se rejoue à partir d'ici.
 # Empreintes = identifiants de manifeste Ollama (cf. `ollama list`).
 
+# Modèle du copilote : celui qu'emploient `run_audit.py` et la cible `make audit`
+# de `make reproduce`. Ses paramètres (température, graine, contexte, mode de
+# raisonnement) s'appliquent à TOUTES les configurations de l'ablation, qui ne
+# surchargent que l'étiquette — c'est ce qui fait de l'étude une ablation.
+#
+# Mesure du 2026-12-06 : qwen3:8b tenait ce rôle, mais sur quatre cœurs sans
+# accélérateur il génère à 2,64 jetons/s et dépasse la borne de 1 800 s sur la
+# sortie structurée de l'Architecte. Un auditeur qui lance `make reproduce` en
+# héritait de 34 minutes pour un plan vide. qwen3:4b boucle un audit complet en
+# environ 31 minutes. qwen3:8b reste évalué par l'ablation (configuration c).
 modele_principal:
-  etiquette: "qwen3:8b"       # 16 Go de RAM
-  digest: "500a1f067a9f"
+  etiquette: "qwen3:4b"       # tient sur 8 Go ; ~31 min par audit complet
+  digest: "359d7dd4bcda"
   temperature: 0              # réponse la plus déterministe possible
   graine: 42                  # seed Ollama, pour la reproductibilité
   num_ctx: 8192               # contexte conseillé (annexe A, 16 Go)
+  raisonnement: false         # condition déclarée : le bloc de réflexion de
+                              # qwen3 ne sert pas une sortie structurée validée
+                              # par Pydantic et consommait tout le budget.
+                              # `true` le réactive ; `null` omet le paramètre.
 
-modeles_ablation:             # étude d'ablation du Lot 4
-  petit_8go:
+modeles_ablation:             # étude d'ablation (§6.2)
+  petit_8go:                  # configuration (b) : « modèle exécutable sur 8 Go »
     etiquette: "qwen3:4b"
     digest: "359d7dd4bcda"
-  tres_petit_ci:              # utilisé par `make reproduce-small`
+  taille_differente:          # configuration (c) : « second modèle de taille différente »
+    etiquette: "qwen3:8b"     # 6,7 Go chargés ; ses échecs sont publiés, non écartés
+    digest: "500a1f067a9f"
+  tres_petit_ci:              # configuration (d) et `make reproduce-small`
     etiquette: "qwen3:0.6b"
     digest: "7df6b6e09427"
 
