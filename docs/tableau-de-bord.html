@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord — pqc-copilot</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #ffffff; --carte: #fafafa; --bord: #e4e4e4;
+  --texte: #191919; --texte-doux: #666666;
+  --serie-1: #257de0; --serie-2: #f47230; --serie-3: #00b894; --serie-4: #f2a600;
+  --critical: #dc3c3d; --serious: #f18a59; --warning: #fbb315; --good: #0aac23;
+  --vague-1: #1b64be; --vague-2: #338ced; --vague-3: #84b9f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #191919; --carte: #222222; --bord: #383838;
+    --texte: #efefef; --texte-doux: #9c9c9c;
+    --serie-1: #338ced; --serie-2: #e76624; --serie-3: #00a888; --serie-4: #d28e05;
+    --vague-1: #84b9f3; --vague-2: #338ced; --vague-3: #1757ac;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2rem 1.25rem 4rem; background: var(--surface); color: var(--texte);
+  font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 56rem; margin: 0 auto; }
+h1 { font-size: 1.9rem; margin: 0 0 .3rem; letter-spacing: -.01em; }
+h2 { font-size: 1.25rem; margin: 2.6rem 0 .8rem; padding-bottom: .4rem;
+  border-bottom: 1px solid var(--bord); }
+h3 { font-size: 1rem; margin: 1.6rem 0 .5rem; }
+p.chapeau { color: var(--texte-doux); margin: 0 0 1.5rem; }
+nav a { color: var(--serie-1); margin-right: 1.2rem; }
+a { color: var(--serie-1); }
+.cartes { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 1.5rem; }
+.carte { flex: 1 1 10rem; background: var(--carte); border: 1px solid var(--bord);
+  border-radius: 8px; padding: .85rem 1rem; }
+.carte .nombre { font-size: 1.8rem; font-weight: 600; letter-spacing: -.02em; }
+.carte .quoi { color: var(--texte-doux); font-size: .82rem; }
+.graphe { width: 100%; height: auto; margin: .6rem 0 .2rem; }
+.graphe .lib { font-size: 13px; fill: var(--texte); }
+.graphe .val { font-size: 13px; font-weight: 600; fill: var(--texte); dominant-baseline: middle; }
+.graphe .dans { font-size: 12px; fill: #ffffff; dominant-baseline: middle; }
+.graphe .dans-sombre { font-size: 12px; fill: #0e3d7e; dominant-baseline: middle; }
+.graphe .axe { font-size: 11px; fill: var(--texte-doux); }
+.graphe .grille { stroke: var(--bord); stroke-width: 1; }
+table { border-collapse: collapse; width: 100%; margin: .8rem 0 1.2rem; font-size: .9rem; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--bord); }
+th { color: var(--texte-doux); font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.pastille { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px;
+  margin-right: .45rem; vertical-align: -1px; }
+.vide { color: var(--texte-doux); font-style: italic; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--bord);
+  color: var(--texte-doux); font-size: .85rem; }
+code { background: var(--carte); padding: .1rem .3rem; border-radius: 3px; font-size: .88em; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Page de résultats</a><a href="tableau-de-bord.html">Tableau de bord de migration</a><a href="https://github.com/crls-cyber/pqc-copilot">Dépôt</a></nav>
+<h1>Tableau de bord de la migration</h1>
+<p class="chapeau">Construit à partir du CBOM CycloneDX 1.6 du système d'information et de l'analyse de risque quantique. La couleur ne porte jamais seule l'information : chaque graphique est doublé d'un tableau.</p>
+<div class="cartes"><div class="carte"><div class="nombre">57</div><div class="quoi">Actifs cryptographiques inventoriés</div></div><div class="carte"><div class="nombre">38</div><div class="quoi">Actifs P0 et P1, à traiter en priorité</div></div><div class="carte"><div class="nombre">29.8 %</div><div class="quoi">Taux de crypto-agilité</div></div></div>
+<h2>Répartition par type d'actif</h2>
+<svg class="graphe" viewBox="0 0 640 152" role="img" aria-label="Actifs par type">
+<text class="lib" x="140" y="26.2" text-anchor="end">Algorithmes</text>
+<path d="M150,8 H566.0 A4,4 0 0 1 570.0,12 V30 A4,4 0 0 1 566.0,34 H150 Z" fill="var(--serie-1)"><title>Algorithmes : 27</title></path>
+<text class="val" x="578.0" y="26.2">27</text>
+<text class="lib" x="140" y="62.2" text-anchor="end">Matériel associé</text>
+<path d="M150,44 H332.66666666666663 A4,4 0 0 1 336.66666666666663,48 V66 A4,4 0 0 1 332.66666666666663,70 H150 Z" fill="var(--serie-2)"><title>Matériel associé : 12</title></path>
+<text class="val" x="344.66666666666663" y="62.2">12</text>
+<text class="lib" x="140" y="98.2" text-anchor="end">Certificats</text>
+<path d="M150,80 H301.55555555555554 A4,4 0 0 1 305.55555555555554,84 V102 A4,4 0 0 1 301.55555555555554,106 H150 Z" fill="var(--serie-3)"><title>Certificats : 10</title></path>
+<text class="val" x="313.55555555555554" y="98.2">10</text>
+<text class="lib" x="140" y="134.2" text-anchor="end">Protocoles</text>
+<path d="M150,116 H270.44444444444446 A4,4 0 0 1 274.44444444444446,120 V138 A4,4 0 0 1 270.44444444444446,142 H150 Z" fill="var(--serie-4)"><title>Protocoles : 8</title></path>
+<text class="val" x="282.44444444444446" y="134.2">8</text>
+</svg>
+<table class=""><thead><tr><th>Type</th><th>Actifs</th><th>Part</th></tr></thead><tbody><tr><td>Algorithmes</td><td><span class="n">27</span></td><td><span class="n">47 %</span></td></tr><tr><td>Matériel associé</td><td><span class="n">12</span></td><td><span class="n">21 %</span></td></tr><tr><td>Certificats</td><td><span class="n">10</span></td><td><span class="n">18 %</span></td></tr><tr><td>Protocoles</td><td><span class="n">8</span></td><td><span class="n">14 %</span></td></tr></tbody></table>
+<h2>Priorité de migration</h2>
+<p>Priorités issues de l'inégalité de Mosca : durée de confidentialité des données, durée de migration et horizon de la menace.</p>
+<svg class="graphe" viewBox="0 0 758 152" role="img" aria-label="Actifs par priorité">
+<text class="lib" x="258" y="26.2" text-anchor="end">P0 — À retirer sans délai</text>
+<path d="M268,8 H537.9130434782609 A4,4 0 0 1 541.9130434782609,12 V30 A4,4 0 0 1 537.9130434782609,34 H268 Z" fill="var(--critical)"><title>P0 — À retirer sans délai : 15</title></path>
+<text class="val" x="549.9130434782609" y="26.2">15</text>
+<text class="lib" x="258" y="62.2" text-anchor="end">P1 — À migrer vers le post-quantique</text>
+<path d="M268,44 H684.0 A4,4 0 0 1 688.0,48 V66 A4,4 0 0 1 684.0,70 H268 Z" fill="var(--serious)"><title>P1 — À migrer vers le post-quantique : 23</title></path>
+<text class="val" x="696.0" y="62.2">23</text>
+<text class="lib" x="258" y="98.2" text-anchor="end">P2 — À moderniser</text>
+<path d="M268,80 H300.52173913043475 A4,4 0 0 1 304.52173913043475,84 V102 A4,4 0 0 1 300.52173913043475,106 H268 Z" fill="var(--warning)"><title>P2 — À moderniser : 2</title></path>
+<text class="val" x="312.52173913043475" y="98.2">2</text>
+<text class="lib" x="258" y="134.2" text-anchor="end">P3 — Robuste, à surveiller</text>
+<path d="M268,116 H574.4347826086956 A4,4 0 0 1 578.4347826086956,120 V138 A4,4 0 0 1 574.4347826086956,142 H268 Z" fill="var(--good)"><title>P3 — Robuste, à surveiller : 17</title></path>
+<text class="val" x="586.4347826086956" y="134.2">17</text>
+</svg>
+<table class=""><thead><tr><th>Priorité</th><th>Signification</th><th>Actifs</th></tr></thead><tbody><tr><td><span class="pastille" style="background:var(--critical)"></span>P0</td><td>À retirer sans délai</td><td><span class="n">15</span></td></tr><tr><td><span class="pastille" style="background:var(--serious)"></span>P1</td><td>À migrer vers le post-quantique</td><td><span class="n">23</span></td></tr><tr><td><span class="pastille" style="background:var(--warning)"></span>P2</td><td>À moderniser</td><td><span class="n">2</span></td></tr><tr><td><span class="pastille" style="background:var(--good)"></span>P3</td><td>Robuste, à surveiller</td><td><span class="n">17</span></td></tr></tbody></table>
+<h2>Feuille de route</h2>
+<p>Plan produit sans modèle de langage : 57 actifs répartis en trois vagues selon leur priorité Mosca, effort proportionnel au volume.</p>
+<p class="chapeau">Source : plan déterministe de référence (sans modèle de langage).</p>
+<svg class="graphe" viewBox="0 0 720 186" role="img" aria-label="Feuille de route en trois vagues">
+<line class="grille" x1="150" y1="18" x2="150" y2="180"/>
+<text class="axe" x="150" y="12" text-anchor="middle">0 j</text>
+<line class="grille" x1="270.0" y1="18" x2="270.0" y2="180"/>
+<text class="axe" x="270.0" y="12" text-anchor="middle">16 j</text>
+<line class="grille" x1="390.0" y1="18" x2="390.0" y2="180"/>
+<text class="axe" x="390.0" y="12" text-anchor="middle">32 j</text>
+<line class="grille" x1="510.0" y1="18" x2="510.0" y2="180"/>
+<text class="axe" x="510.0" y="12" text-anchor="middle">47 j</text>
+<line class="grille" x1="630.0" y1="18" x2="630.0" y2="180"/>
+<text class="axe" x="630.0" y="12" text-anchor="middle">63 j</text>
+<text class="lib" x="140" y="48.1" text-anchor="end">Vague 1</text>
+<rect x="151.0" y="26" width="226.57142857142856" height="34" rx="4" fill="var(--vague-1)"><title>Retrait des primitives cassées — 30 jours-homme</title></rect>
+<text class="val" x="388.57142857142856" y="48.1">30 j</text>
+<text class="dans" x="160.0" y="48.1">Retrait des primitives cass</text>
+<text class="lib" x="140" y="98.1" text-anchor="end">Vague 2</text>
+<rect x="379.57142857142856" y="76" width="173.23809523809524" height="34" rx="4" fill="var(--vague-2)"><title>Migration post-quantique des asymétriques — 23 jours-homme</title></rect>
+<text class="val" x="563.8095238095239" y="98.1">23 j</text>
+<text class="dans" x="388.57142857142856" y="98.1">Migration post-quant</text>
+<text class="lib" x="140" y="148.1" text-anchor="end">Vague 3</text>
+<rect x="554.8095238095239" y="126" width="74.19047619047619" height="34" rx="4" fill="var(--vague-3)"><title>Modernisation et surveillance — 10 jours-homme</title></rect>
+<text class="val" x="640.0" y="148.1">10 j</text>
+</svg>
+<table class=""><thead><tr><th>Vague</th><th>Intitulé</th><th>Priorité</th><th>Effort estimé</th><th>Dépendances</th><th>Actifs</th><th>Référence normative</th></tr></thead><tbody><tr><td><span class="pastille" style="background:var(--vague-1)"></span>1</td><td>Retrait des primitives cassées</td><td>P0</td><td><span class="n">30 j</span></td><td>—</td><td><span class="n">15</span></td><td>—</td></tr><tr><td><span class="pastille" style="background:var(--vague-2)"></span>2</td><td>Migration post-quantique des asymétriques</td><td>P1</td><td><span class="n">23 j</span></td><td>Vague 1</td><td><span class="n">23</span></td><td>—</td></tr><tr><td><span class="pastille" style="background:var(--vague-3)"></span>3</td><td>Modernisation et surveillance</td><td>P2</td><td><span class="n">10 j</span></td><td>Vague 2</td><td><span class="n">19</span></td><td>—</td></tr></tbody></table>
+<h3>Actions recommandées</h3>
+<p><strong>Vague 1 — Retrait des primitives cassées.</strong> Remplacer les primitives classiquement cassées ou les secrets exposés. <span class="quoi">Règle fixe : 15 actif(s) de priorité P0.</span></p>
+<p><strong>Vague 2 — Migration post-quantique des asymétriques.</strong> Basculer les échanges vers ML-KEM-768 et les signatures vers ML-DSA-65. <span class="quoi">Règle fixe : 23 actif(s) de priorité P1.</span></p>
+<p><strong>Vague 3 — Modernisation et surveillance.</strong> Moderniser les primitives dépréciées et surveiller les actifs robustes. <span class="quoi">Règle fixe : 19 actif(s) de priorité P2.</span></p>
+<footer>
+Page générée automatiquement par <code>scripts/generer_site.py</code> à partir de
+<code>results/metrics.json</code> et du CBOM — 06/12/2026 07:16 UTC.<br>
+Projet individuel n° 7 « Quantum-Ready ». Code sous Apache-2.0, documentation et données sous CC BY 4.0.
+</footer>
+</main>
+</body>
+</html>

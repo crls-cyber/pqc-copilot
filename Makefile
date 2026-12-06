@@ -16,13 +16,16 @@ SI_B  := data/si_payroll_B
 RAW   := results/raw
 DUREE ?= 10
 REPETITIONS ?= 3
+# Evaluation reduite (integration continue)
+MODELE_CI ?= qwen3:0.6b
+DUREE_CI  ?= 1
 
 # Doit refleter config/experiment.yaml (verification des empreintes a venir).
 MODELES := qwen3:8b qwen3:4b qwen3:0.6b nomic-embed-text:latest
 
 .PHONY: help install test cov corpus modeles pki index inventaire \
         demo-build demo-certs demo-chain demo-ssh bench env metrics \
-        reproduce reproduce-small clean
+        site audit-small reproduce reproduce-small clean
 
 help:
 	@echo "Cibles principales :"
@@ -116,12 +119,34 @@ metrics: | $(RAW)
 # --- Chaines completes ------------------------------------------------------
 # Partie deterministe uniquement a ce stade : l'execution du copilote et les
 # campagnes d'ablation y seront branchees une fois la variante B disponible.
-reproduce: install modeles corpus pki index inventaire demo-chain bench demo-ssh env metrics
-	@echo ""
-	@echo ">>> reproduce termine. Resultats dans results/."
+# --- Site public (GitHub Pages) --------------------------------------------
+site:
+	$(PY) scripts/generer_site.py --sortie docs
 
-reproduce-small:
-	@echo ">>> reproduce-small : a completer (qwen3:0.6b, 1 repetition)."
+# --- Evaluation reduite ----------------------------------------------------
+# Une execution du copilote avec le tres petit modele. Tolerante a l'absence
+# d'Ollama et a l'echec de l'execution : l'integration continue doit exercer la
+# chaine, pas dependre de la disponibilite d'un modele local.
+audit-small: | $(RAW)
+	@if command -v ollama >/dev/null 2>&1; then \
+	  echo ">>> index RAG puis audit reduit ($(MODELE_CI))" ; \
+	  $(PY) -m pqc_copilot.rag || echo "!! index RAG indisponible" ; \
+	  $(PY) scripts/run_audit.py --auto --si $(SI_A) --modele $(MODELE_CI) \
+	    --sortie $(RAW)/audit_small.json --traces traces/audit_small.jsonl \
+	    || echo "!! audit reduit non concluant : la chaine continue" ; \
+	else \
+	  echo ">>> ollama absent : index RAG et audit reduit ignores" ; \
+	fi
+
+reproduce: install modeles corpus pki index inventaire demo-chain bench demo-ssh env metrics site
+	@echo ""
+	@echo ">>> reproduce termine. Resultats dans results/, site dans docs/."
+
+# Evaluation reduite pour l'integration continue : pas de demonstrateur Docker,
+# un seul passage du banc, un tres petit modele.
+reproduce-small: install corpus pki inventaire audit-small env metrics site
+	@echo ""
+	@echo ">>> reproduce-small termine (evaluation reduite)."
 
 clean:
 	rm -rf .pytest_cache .ruff_cache .mypy_cache

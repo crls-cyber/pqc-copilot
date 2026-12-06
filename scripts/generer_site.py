@@ -1,0 +1,584 @@
+#!/usr/bin/env python3
+"""Génère le site public : page de résultats, tableau de bord et Gantt.
+
+Trois exigences du sujet sont couvertes par ce script :
+  §6.7 — page de résultats publique, générée automatiquement à partir de
+         results/metrics.json et publiée sur GitHub Pages ;
+  §5.5 — tableau de bord HTML de la migration, généré à partir du CBOM ;
+  §5.4 — feuille de route en trois vagues présentée en diagramme de Gantt
+         généré depuis les données.
+
+Les pages sont **autonomes** : aucun script, aucune ressource distante, aucun
+réseau à l'affichage. Les graphiques sont du SVG écrit ici même. Chaque
+graphique est accompagné d'étiquettes directes et d'un tableau de valeurs, afin
+que l'information ne repose jamais sur la seule couleur.
+
+Usage :
+    uv run python scripts/generer_site.py
+    uv run python scripts/generer_site.py --sortie docs
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+# --- Palette : instance de référence du référentiel de visualisation -------
+# Catégorielle (4 premiers créneaux) et palette d'état, validées par
+# scripts/validate_palette.js : bandes de clarté, plancher de chroma,
+# séparation pour les déficiences de vision des couleurs et plancher en vision
+# normale. L'avertissement de contraste impose étiquettes visibles et tableau.
+SERIE_CLAIR = ["#257de0", "#f47230", "#00b894", "#f2a600"]
+SERIE_SOMBRE = ["#338ced", "#e76624", "#00a888", "#d28e05"]
+ETAT = {"critical": "#dc3c3d", "serious": "#f18a59",
+        "warning": "#fbb315", "good": "#0aac23"}
+# Rampe ordinale bleue, du plus urgent au moins urgent. Le pas le plus clair
+# retenu est 250 : en mode clair, rien de plus clair ne tient le rapport 2:1.
+VAGUE_CLAIR = ["#1b64be", "#338ced", "#84b9f3"]
+VAGUE_SOMBRE = ["#84b9f3", "#338ced", "#1757ac"]
+
+PRIORITES = [
+    ("P0", "critical", "À retirer sans délai"),
+    ("P1", "serious", "À migrer vers le post-quantique"),
+    ("P2", "warning", "À moderniser"),
+    ("P3", "good", "Robuste, à surveiller"),
+]
+
+TYPES_LISIBLES = {
+    "algorithm": "Algorithmes",
+    "certificate": "Certificats",
+    "protocol": "Protocoles",
+    "related-crypto-material": "Matériel associé",
+}
+
+
+# ===========================================================================
+# Lecture tolérante des artefacts
+# ===========================================================================
+
+def lire_json(chemin: Path):
+    try:
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def valeur(x):
+    """Un agrégat {moyenne: …} ou un nombre simple -> un nombre."""
+    if isinstance(x, dict):
+        return x.get("moyenne")
+    return x if isinstance(x, (int, float)) else None
+
+
+def par_priorite(risque) -> dict:
+    """Décompte par priorité, sans figer la clé du résumé de score_mosca."""
+    if not isinstance(risque, dict):
+        return {}
+    for cle in ("resume", "synthese", "agrege"):
+        bloc = risque.get(cle)
+        if isinstance(bloc, dict) and isinstance(bloc.get("par_priorite"), dict):
+            return bloc["par_priorite"]
+    if isinstance(risque.get("par_priorite"), dict):
+        return risque["par_priorite"]
+    return {}
+
+
+def taux_agilite(risque) -> float | None:
+    if not isinstance(risque, dict):
+        return None
+    for bloc in (risque.get("resume"), risque):
+        if isinstance(bloc, dict):
+            for cle in ("taux_agilite_pct", "agilite_pct"):
+                if isinstance(bloc.get(cle), (int, float)):
+                    return bloc[cle]
+    return None
+
+
+def trouver_plan(racine: Path):
+    """Cherche un plan produit par le copilote, du plus au moins souhaitable."""
+    candidats = [racine / "results" / "ablation" / f"{c}_rep{r}.json"
+                 for c in ("c_16go", "b_8go") for r in (1, 2, 3)]
+    candidats.append(racine / "results" / "audit_resultat.json")
+    for chemin in candidats:
+        brut = lire_json(chemin)
+        if not isinstance(brut, dict):
+            continue
+        etat = brut.get("resultat", brut)
+        plan = etat.get("plan")
+        if isinstance(plan, dict) and plan.get("vagues"):
+            origine = brut.get("execution", {}).get("modele") or "copilote"
+            return plan, f"plan produit par le copilote ({origine})"
+    return None, None
+
+
+def plan_de_repli(racine: Path):
+    """À défaut d'un plan d'agent, le plan déterministe, toujours reproductible."""
+    try:
+        import sys
+        sys.path.insert(0, str(racine / "src"))
+        from pqc_copilot.cbom import inventorier_si
+        from pqc_copilot.score_mosca import score_mosca
+        sys.path.insert(0, str(racine / "scripts"))
+        from campagne_ablation import plan_heuristique
+        findings = inventorier_si(racine / "data" / "si_billing_A")
+        plan = plan_heuristique(score_mosca(findings))
+        return plan.model_dump(), "plan déterministe de référence (sans modèle de langage)"
+    except Exception:
+        return None, None
+
+
+# ===========================================================================
+# Graphiques SVG
+# ===========================================================================
+
+def e(t) -> str:
+    return html.escape(str(t), quote=True)
+
+
+def barre_arrondie(x, y, largeur, hauteur, rayon=4) -> str:
+    """Barre horizontale : extrémité des données arrondie, base carrée."""
+    r = max(0, min(rayon, largeur, hauteur / 2))
+    if largeur <= 0:
+        return ""
+    return (f'M{x},{y} H{x + largeur - r} '
+            f'A{r},{r} 0 0 1 {x + largeur},{y + r} '
+            f'V{y + hauteur - r} '
+            f'A{r},{r} 0 0 1 {x + largeur - r},{y + hauteur} '
+            f'H{x} Z')
+
+
+def barres_horizontales(donnees, couleurs_role, titre_axe="actifs") -> str:
+    """Barres horizontales à étiquettes directes. donnees : [(libellé, valeur, rôle)]."""
+    if not donnees:
+        return '<p class="vide">Aucune donnée.</p>'
+    hauteur_barre, ecart, marge_haut = 26, 10, 8
+    # La colonne de libelles s'adapte au plus long : une etiquette tronquee
+    # rend le graphique illisible, et le referentiel impose des etiquettes
+    # directes visibles (relief exige par l'avertissement de contraste).
+    plus_long = max((len(str(lib)) for lib, _, _ in donnees), default=10)
+    largeur_libelle = max(150, min(320, plus_long * 7 + 16))
+    largeur_piste = 420
+    hauteur = marge_haut + len(donnees) * (hauteur_barre + ecart)
+    maxi = max((v for _, v, _ in donnees if isinstance(v, (int, float))), default=0) or 1
+
+    lignes = [f'<svg class="graphe" viewBox="0 0 {largeur_libelle + largeur_piste + 70} {hauteur}" '
+              f'role="img" aria-label="{e(titre_axe)}">']
+    y = marge_haut
+    for libelle, val, role in donnees:
+        v = val if isinstance(val, (int, float)) else 0
+        largeur = (v / maxi) * largeur_piste
+        lignes.append(
+            f'<text class="lib" x="{largeur_libelle - 10}" y="{y + hauteur_barre * 0.7}" '
+            f'text-anchor="end">{e(libelle)}</text>')
+        lignes.append(
+            f'<path d="{barre_arrondie(largeur_libelle, y, largeur, hauteur_barre)}" '
+            f'fill="var(--{role})"><title>{e(libelle)} : {v}</title></path>')
+        lignes.append(
+            f'<text class="val" x="{largeur_libelle + largeur + 8}" '
+            f'y="{y + hauteur_barre * 0.7}">{v}</text>')
+        y += hauteur_barre + ecart
+    lignes.append('</svg>')
+    return "\n".join(lignes)
+
+
+def gantt(vagues) -> str:
+    """Diagramme de Gantt : les vagues s'enchaînent, largeur = effort estimé."""
+    utiles = [v for v in vagues if isinstance(v, dict)]
+    if not utiles:
+        return '<p class="vide">Aucune vague exploitable.</p>'
+    efforts = [max(0, int(v.get("effort_jours") or 0)) for v in utiles]
+    total = sum(efforts)
+    if total <= 0:
+        return ('<p class="vide">Aucun effort estimé : le modèle n\'a pas renseigné '
+                '<code>effort_jours</code>, et une vague sans durée ne peut être '
+                'représentée sur un diagramme de Gantt.</p>')
+
+    hauteur_barre, ecart, marge_haut = 34, 16, 26
+    largeur_libelle, largeur_piste = 150, 480
+    hauteur = marge_haut + len(utiles) * (hauteur_barre + ecart) + 10
+    lignes = [f'<svg class="graphe" viewBox="0 0 {largeur_libelle + largeur_piste + 90} {hauteur}" '
+              'role="img" aria-label="Feuille de route en trois vagues">']
+
+    # Graduation : jours cumulés
+    for part in (0, 0.25, 0.5, 0.75, 1.0):
+        x = largeur_libelle + part * largeur_piste
+        lignes.append(f'<line class="grille" x1="{x}" y1="{marge_haut - 8}" '
+                      f'x2="{x}" y2="{hauteur - 6}"/>')
+        lignes.append(f'<text class="axe" x="{x}" y="{marge_haut - 14}" '
+                      f'text-anchor="middle">{round(part * total)} j</text>')
+
+    debut = 0
+    y = marge_haut
+    for i, (v, eff) in enumerate(zip(utiles, efforts)):
+        x = largeur_libelle + (debut / total) * largeur_piste
+        largeur = (eff / total) * largeur_piste
+        role = f"vague-{min(i + 1, 3)}"
+        numero = v.get("numero", i + 1)
+        intitule = v.get("intitule") or f"Vague {numero}"
+        lignes.append(
+            f'<text class="lib" x="{largeur_libelle - 10}" y="{y + hauteur_barre * 0.65}" '
+            f'text-anchor="end">Vague {e(numero)}</text>')
+        if largeur > 2:
+            lignes.append(
+                f'<rect x="{x + 1}" y="{y}" width="{max(2, largeur - 2)}" height="{hauteur_barre}" '
+                f'rx="4" fill="var(--{role})"><title>{e(intitule)} — {eff} jours-homme'
+                f'</title></rect>')
+        lignes.append(
+            f'<text class="val" x="{x + largeur + 10}" y="{y + hauteur_barre * 0.65}">'
+            f'{eff} j</text>')
+        # Le texte n'entre dans la barre que s'il y tient : sinon il deborde
+        # sur la valeur voisine. En dessous, l'intitule passe dans le tableau.
+        tient = int((largeur - 28) / 7.2)
+        if tient >= 8:
+            # Le troisieme pas de la rampe est clair : une encre sombre y tient
+            # le contraste, la blanche non. L'encre suit le fond, pas la serie.
+            encre = "dans-sombre" if min(i + 1, 3) == 3 else "dans"
+            lignes.append(
+                f'<text class="{encre}" x="{x + 10}" y="{y + hauteur_barre * 0.65}">'
+                f'{e(intitule[:tient])}</text>')
+        debut += eff
+        y += hauteur_barre + ecart
+    lignes.append('</svg>')
+    return "\n".join(lignes)
+
+
+def tableau(entetes, rangees, classe="") -> str:
+    th = "".join(f"<th>{e(h)}</th>" for h in entetes)
+    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rangees)
+    return f'<table class="{classe}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'
+
+
+# ===========================================================================
+# Gabarit
+# ===========================================================================
+
+STYLE = """
+:root {
+  color-scheme: light dark;
+  --surface: #ffffff; --carte: #fafafa; --bord: #e4e4e4;
+  --texte: #191919; --texte-doux: #666666;
+  --serie-1: %s; --serie-2: %s; --serie-3: %s; --serie-4: %s;
+  --critical: #dc3c3d; --serious: #f18a59; --warning: #fbb315; --good: #0aac23;
+  --vague-1: %s; --vague-2: %s; --vague-3: %s;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #191919; --carte: #222222; --bord: #383838;
+    --texte: #efefef; --texte-doux: #9c9c9c;
+    --serie-1: %s; --serie-2: %s; --serie-3: %s; --serie-4: %s;
+    --vague-1: %s; --vague-2: %s; --vague-3: %s;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2rem 1.25rem 4rem; background: var(--surface); color: var(--texte);
+  font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 56rem; margin: 0 auto; }
+h1 { font-size: 1.9rem; margin: 0 0 .3rem; letter-spacing: -.01em; }
+h2 { font-size: 1.25rem; margin: 2.6rem 0 .8rem; padding-bottom: .4rem;
+  border-bottom: 1px solid var(--bord); }
+h3 { font-size: 1rem; margin: 1.6rem 0 .5rem; }
+p.chapeau { color: var(--texte-doux); margin: 0 0 1.5rem; }
+nav a { color: var(--serie-1); margin-right: 1.2rem; }
+a { color: var(--serie-1); }
+.cartes { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 1.5rem; }
+.carte { flex: 1 1 10rem; background: var(--carte); border: 1px solid var(--bord);
+  border-radius: 8px; padding: .85rem 1rem; }
+.carte .nombre { font-size: 1.8rem; font-weight: 600; letter-spacing: -.02em; }
+.carte .quoi { color: var(--texte-doux); font-size: .82rem; }
+.graphe { width: 100%%; height: auto; margin: .6rem 0 .2rem; }
+.graphe .lib { font-size: 13px; fill: var(--texte); }
+.graphe .val { font-size: 13px; font-weight: 600; fill: var(--texte); dominant-baseline: middle; }
+.graphe .dans { font-size: 12px; fill: #ffffff; dominant-baseline: middle; }
+.graphe .dans-sombre { font-size: 12px; fill: #0e3d7e; dominant-baseline: middle; }
+.graphe .axe { font-size: 11px; fill: var(--texte-doux); }
+.graphe .grille { stroke: var(--bord); stroke-width: 1; }
+table { border-collapse: collapse; width: 100%%; margin: .8rem 0 1.2rem; font-size: .9rem; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--bord); }
+th { color: var(--texte-doux); font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.pastille { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px;
+  margin-right: .45rem; vertical-align: -1px; }
+.vide { color: var(--texte-doux); font-style: italic; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--bord);
+  color: var(--texte-doux); font-size: .85rem; }
+code { background: var(--carte); padding: .1rem .3rem; border-radius: 3px; font-size: .88em; }
+""" % (*SERIE_CLAIR, *VAGUE_CLAIR, *SERIE_SOMBRE, *VAGUE_SOMBRE)
+
+
+def page(titre: str, corps: str, genere_le: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titre)} — pqc-copilot</title>
+<style>{STYLE}</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Page de résultats</a><a href="tableau-de-bord.html">Tableau de bord de migration</a><a href="https://github.com/crls-cyber/pqc-copilot">Dépôt</a></nav>
+{corps}
+<footer>
+Page générée automatiquement par <code>scripts/generer_site.py</code> à partir de
+<code>results/metrics.json</code> et du CBOM — {e(genere_le)}.<br>
+Projet individuel n° 7 « Quantum-Ready ». Code sous Apache-2.0, documentation et données sous CC BY 4.0.
+</footer>
+</main>
+</body>
+</html>
+"""
+
+
+# ===========================================================================
+# Pages
+# ===========================================================================
+
+def page_resultats(metrics: dict, ablation, genere_le: str) -> str:
+    resume = metrics.get("resume", {}) if isinstance(metrics, dict) else {}
+    resultats = metrics.get("resultats", {}) if isinstance(metrics, dict) else {}
+    env = (metrics or {}).get("environnement") or {}
+
+    c = []
+    c.append("<h1>Résultats</h1>")
+    c.append('<p class="chapeau">Copilote multi-agents d\'inventaire cryptographique et de '
+             'migration post-quantique. Toutes les valeurs de cette page proviennent de '
+             '<code>results/metrics.json</code>, régénéré par <code>make reproduce</code>.</p>')
+
+    # Cartes de tête
+    a = resume.get("si_billing_A", {})
+    b = resume.get("si_payroll_B", {})
+    cartes = [
+        (f"{a.get('rappel_pct', '—')} %", "Rappel, variante de développement"),
+        (f"{b.get('rappel_pct', '—')} %", "Rappel, variante non vue"),
+        (f"{b.get('precision_pct', '—')} %", "Précision, variante non vue"),
+    ]
+    bench = (resultats.get("bench_pqc") or {}).get("agrege") or {}
+    surcouts = bench.get("surcouts") or {}
+    debit = valeur(surcouts.get("handshake_debit_tout_pqc_vs_classique_pct"))
+    if debit is not None:
+        cartes.append((f"{debit} %", "Débit de poignée de main, tout post-quantique"))
+    c.append('<div class="cartes">' + "".join(
+        f'<div class="carte"><div class="nombre">{e(n)}</div>'
+        f'<div class="quoi">{e(q)}</div></div>' for n, q in cartes) + "</div>")
+
+    # Inventaire
+    c.append("<h2>Inventaire</h2>")
+    c.append("<p>La variante A a servi au développement des outils ; la variante B, un système "
+             "d'information de paie, n'a jamais été vue pendant leur écriture. L'écart entre "
+             "les deux mesure la capacité de l'inventaire à généraliser.</p>")
+    rangees = []
+    for cle, titre in (("si_billing_A", "A — facturation (développement)"),
+                       ("si_payroll_B", "B — paie (non vue)")):
+        r = resume.get(cle, {})
+        det = resultats.get(cle, {})
+        rangees.append([
+            e(titre),
+            f'<span class="n">{e((det.get("evaluation") or {}).get("total_verite", "—"))}</span>',
+            f'<span class="n">{e(r.get("trouvailles", "—"))}</span>',
+            f'<span class="n">{e(r.get("rappel_pct", "—"))} %</span>',
+            f'<span class="n">{e((det.get("evaluation") or {}).get("rappel_caches_pct", "—"))} %</span>',
+            f'<span class="n">{e(r.get("precision_pct", "—"))} %</span>',
+            "oui" if r.get("cbom_valide") else "non",
+        ])
+    c.append(tableau(["Variante", "Actifs plantés", "Trouvailles", "Rappel",
+                      "Rappel actifs cachés", "Précision", "CBOM valide"], rangees))
+
+    # Coût du post-quantique
+    c.append("<h2>Coût du post-quantique</h2>")
+    tailles = bench.get("tailles_octets") or {}
+    sig, cert, kem = (tailles.get("signature") or {}, tailles.get("certificat") or {},
+                      tailles.get("kem_pubkey") or {})
+    rangees = []
+    for lib, cl, pq, ratio in (
+        ("Signature", sig.get("ECDSA-P256"), sig.get("ML-DSA-65"),
+         surcouts.get("signature_mldsa65_vs_ecdsa_p256")),
+        ("Certificat", cert.get("ECDSA-P256"), cert.get("ML-DSA-65"),
+         surcouts.get("certificat_mldsa65_vs_ecdsa_p256")),
+        ("Clé d'échange", kem.get("X25519"), kem.get("ML-KEM-768"),
+         surcouts.get("kem_mlkem768_vs_x25519")),
+    ):
+        r = valeur(ratio)
+        rangees.append([e(lib),
+                        f'<span class="n">{e(valeur(cl) or "—")} o</span>',
+                        f'<span class="n">{e(valeur(pq) or "—")} o</span>',
+                        f'<span class="n">×{e(r) if r is not None else "—"}</span>'])
+    c.append(tableau(["Grandeur", "Classique", "Post-quantique", "Rapport"], rangees))
+    if isinstance(surcouts.get("handshake_debit_tout_pqc_vs_classique_pct"), dict):
+        d = surcouts["handshake_debit_tout_pqc_vs_classique_pct"]
+        c.append(f'<p>Débit de poignée de main, tout post-quantique contre tout classique : '
+                 f'<strong>{e(d.get("moyenne"))} %</strong> (écart type {e(d.get("ecart_type"))}, '
+                 f'{e(d.get("n"))} répétitions). Le surcoût en temps vient surtout de la '
+                 f'signature, non de l\'échange de clés.</p>')
+
+    # Ablation
+    c.append("<h2>Étude d'ablation</h2>")
+    if isinstance(ablation, dict) and ablation.get("configurations"):
+        c.append("<p>Les trois configurations produisent le même artefact — un plan de migration "
+                 "en vagues — et sont notées par la même grille, dont les critères sont tirés "
+                 "des termes du sujet.</p>")
+        rangees = []
+        for cle, r in ablation["configurations"].items():
+            ag = r.get("agrege", {})
+            d, s = ag.get("duree_s") or {}, ag.get("score_plan_pct") or {}
+            rangees.append([
+                e(r.get("libelle", cle)),
+                f'<span class="n">{e(d.get("moyenne", "—"))}</span>',
+                f'<span class="n">{e(s.get("moyenne", "—"))} %</span>',
+                f'<span class="n">± {e(s.get("ecart_type", "—"))}</span>',
+                f'<span class="n">{e(ag.get("echecs", "—"))}</span>',
+            ])
+        c.append(tableau(["Configuration", "Durée moyenne (s)", "Note du plan",
+                          "Écart type", "Échecs"], rangees))
+        criteres = ablation.get("criteres", {})
+        if criteres:
+            c.append("<h3>Critères de la grille</h3>")
+            c.append(tableau(["Critère", "Ce qu'il vérifie"],
+                             [[f"<code>{e(k)}</code>", e(v)] for k, v in criteres.items()]))
+    else:
+        c.append('<p class="vide">Campagne en cours : les résultats seront publiés ici dès '
+                 'que <code>results/raw/ablation.json</code> sera disponible.</p>')
+
+    # Environnement
+    c.append("<h2>Environnement de mesure</h2>")
+    sys_, mat, out = env.get("systeme") or {}, env.get("materiel") or {}, env.get("outils") or {}
+    c.append(tableau(["Élément", "Valeur"], [
+        ["Distribution", e(sys_.get("distribution", "—"))],
+        ["Processeurs logiques", e(mat.get("processeurs_logiques", "—"))],
+        ["Mémoire", f'{e(mat.get("memoire_totale_go", "—"))} Go'],
+        ["Python", e(out.get("python", "—"))],
+        ["OpenSSL", e(out.get("openssl", "—"))],
+        ["Commit", f'<code>{e((env.get("depot") or {}).get("commit", "—"))}</code>'],
+    ]))
+    return page("Résultats", "\n".join(c), genere_le)
+
+
+def page_tableau_de_bord(cbom, detail_si, plan, origine_plan, genere_le: str) -> str:
+    c = ["<h1>Tableau de bord de la migration</h1>"]
+    c.append('<p class="chapeau">Construit à partir du CBOM CycloneDX 1.6 du système '
+             'd\'information et de l\'analyse de risque quantique. La couleur ne porte jamais '
+             'seule l\'information : chaque graphique est doublé d\'un tableau.</p>')
+
+    composants = (cbom or {}).get("components") or []
+    risque = (detail_si or {}).get("risque")
+    compte_priorite = par_priorite(risque)
+    total = len(composants)
+
+    cartes = [(str(total), "Actifs cryptographiques inventoriés")]
+    urgents = sum(int(compte_priorite.get(p, 0) or 0) for p in ("P0", "P1"))
+    if compte_priorite:
+        cartes.append((str(urgents), "Actifs P0 et P1, à traiter en priorité"))
+    ag = taux_agilite(risque)
+    if ag is not None:
+        cartes.append((f"{ag} %", "Taux de crypto-agilité"))
+    c.append('<div class="cartes">' + "".join(
+        f'<div class="carte"><div class="nombre">{e(n)}</div>'
+        f'<div class="quoi">{e(q)}</div></div>' for n, q in cartes) + "</div>")
+
+    # Répartition par type
+    c.append("<h2>Répartition par type d'actif</h2>")
+    par_type: dict[str, int] = {}
+    for comp in composants:
+        t = ((comp.get("cryptoProperties") or {}).get("assetType")) or "inconnu"
+        par_type[t] = par_type.get(t, 0) + 1
+    donnees = [(TYPES_LISIBLES.get(t, t), n, f"serie-{i + 1}")
+               for i, (t, n) in enumerate(sorted(par_type.items(), key=lambda x: -x[1]))]
+    c.append(barres_horizontales(donnees, SERIE_CLAIR, "Actifs par type"))
+    c.append(tableau(["Type", "Actifs", "Part"],
+                     [[e(lib), f'<span class="n">{n}</span>',
+                       f'<span class="n">{round(100 * n / total)} %</span>' if total else "—"]
+                      for lib, n, _ in donnees]))
+
+    # Répartition par priorité
+    c.append("<h2>Priorité de migration</h2>")
+    if compte_priorite:
+        c.append("<p>Priorités issues de l'inégalité de Mosca : durée de confidentialité des "
+                 "données, durée de migration et horizon de la menace.</p>")
+        donnees = [(f"{p} — {libelle}", int(compte_priorite.get(p, 0) or 0), role)
+                   for p, role, libelle in PRIORITES]
+        c.append(barres_horizontales(donnees, list(ETAT.values()), "Actifs par priorité"))
+        c.append(tableau(["Priorité", "Signification", "Actifs"],
+                         [[f'<span class="pastille" style="background:var(--{role})"></span>{e(p)}',
+                           e(libelle), f'<span class="n">{int(compte_priorite.get(p, 0) or 0)}</span>']
+                          for p, role, libelle in PRIORITES]))
+    else:
+        c.append('<p class="vide">Analyse de risque indisponible.</p>')
+
+    # Feuille de route
+    c.append("<h2>Feuille de route</h2>")
+    if plan and plan.get("vagues"):
+        c.append(f'<p>{e(plan.get("synthese", ""))}</p>')
+        c.append(f'<p class="chapeau">Source : {e(origine_plan)}.</p>')
+        c.append(gantt(plan["vagues"]))
+        rangees = []
+        for v in plan["vagues"]:
+            if not isinstance(v, dict):
+                continue
+            rangees.append([
+                f'<span class="pastille" style="background:var(--vague-'
+                f'{min(int(v.get("numero", 1) or 1), 3)})"></span>{e(v.get("numero", "—"))}',
+                e(v.get("intitule", "—")),
+                e(v.get("priorite", "—")),
+                f'<span class="n">{e(v.get("effort_jours", 0))} j</span>',
+                e(", ".join(v.get("dependances") or []) or "—"),
+                f'<span class="n">{len(v.get("actifs") or [])}</span>',
+                e(v.get("standard") or "—"),
+            ])
+        c.append(tableau(["Vague", "Intitulé", "Priorité", "Effort estimé",
+                          "Dépendances", "Actifs", "Référence normative"], rangees))
+        c.append("<h3>Actions recommandées</h3>")
+        for v in plan["vagues"]:
+            if isinstance(v, dict):
+                c.append(f'<p><strong>Vague {e(v.get("numero", "?"))} — '
+                         f'{e(v.get("intitule", ""))}.</strong> {e(v.get("action", ""))} '
+                         f'<span class="quoi">{e(v.get("justification", ""))}</span></p>')
+    else:
+        c.append('<p class="vide">Aucun plan disponible : lancer <code>make reproduce</code> '
+                 'ou la campagne d\'ablation.</p>')
+    return page("Tableau de bord", "\n".join(c), genere_le)
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description="Génère le site public du projet.")
+    p.add_argument("--racine", type=Path, default=Path("."), help="racine du dépôt")
+    p.add_argument("--sortie", type=Path, default=Path("docs"),
+                   help="dossier du site (défaut: docs, servi par GitHub Pages)")
+    p.add_argument("--si", default="si_billing_A", help="SI illustré par le tableau de bord")
+    args = p.parse_args()
+
+    racine = args.racine
+    metrics = lire_json(racine / "results" / "metrics.json") or {}
+    ablation = lire_json(racine / "results" / "raw" / "ablation.json")
+    cbom = lire_json(racine / "out" / f"cbom_{args.si}.json")
+    detail = lire_json(racine / "results" / "raw" / f"{args.si}.json")
+
+    if not metrics:
+        print("results/metrics.json introuvable : lancer « make reproduce » d'abord.")
+        return 2
+
+    plan, origine = trouver_plan(racine)
+    if plan is None:
+        plan, origine = plan_de_repli(racine)
+
+    genere_le = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
+    args.sortie.mkdir(parents=True, exist_ok=True)
+    (args.sortie / "index.html").write_text(
+        page_resultats(metrics, ablation, genere_le), encoding="utf-8")
+    (args.sortie / "tableau-de-bord.html").write_text(
+        page_tableau_de_bord(cbom, detail, plan, origine or "—", genere_le), encoding="utf-8")
+    (args.sortie / ".nojekyll").write_text("", encoding="utf-8")
+
+    print(f"Site écrit dans {args.sortie}/")
+    print(f"  index.html            page de résultats (§6.7)")
+    print(f"  tableau-de-bord.html  tableau de bord et Gantt (§5.5, §5.4)")
+    print(f"  plan : {origine or 'aucun'}")
+    if not cbom:
+        print(f"  ⚠ CBOM introuvable (out/cbom_{args.si}.json) : tableau de bord incomplet")
+    if not ablation:
+        print("  ⚠ ablation.json absent : section d'ablation en attente")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,1540 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "SI billing (variante A)",
+      "bom-ref": "si-root"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-001",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/pki/backup/server-tls.crt.bak"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "65537"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha1"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-11-28"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2027-06-16"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "True"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "legacy.billing.example"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "legacy.billing.example"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-002",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/pki/client-mtls.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "65537"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-11-27"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2027-11-28"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "False"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "mtls-client.billing.example"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Billing Intermediate CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-003",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/pki/facture-signing.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "65537"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-11-27"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2027-11-28"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "False"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "facture-signer.billing.example"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Billing Intermediate CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA P-384",
+      "bom-ref": "crypto-004",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/pki/intermediate-ca.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:curve",
+          "value": "secp384r1"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-11-27"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2036-11-25"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "False"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "Billing Intermediate CA"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Billing Root CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-005",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/pki/monitoring-selfsigned.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "65537"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-11-27"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2027-11-28"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "True"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "monitoring.billing.example"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "monitoring.billing.example"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-006",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/pki/ocsp-responder.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "65537"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-11-27"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2027-11-28"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "False"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "ocsp.billing.example"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Billing Intermediate CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024",
+      "bom-ref": "crypto-007",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/pki/old-server.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "1024"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "65537"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha1"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2023-01-01"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2024-01-01"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "True"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "True"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "old.billing.example"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "old.billing.example"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-008",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/pki/partner-imported.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "3"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-11-27"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2027-11-28"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "True"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "partner.example"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "partner.example"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-4096",
+      "bom-ref": "crypto-009",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/pki/root-ca.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "4096"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "65537"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-11-27"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2041-11-24"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "True"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "Billing Root CA"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Billing Root CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA P-256",
+      "bom-ref": "crypto-010",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/pki/server-tls.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:curve",
+          "value": "secp256r1"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-11-27"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2027-11-28"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "False"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "api.billing.example"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Billing Intermediate CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "curve25519-sha256",
+      "bom-ref": "crypto-011",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/ssh/sshd_config:12"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:directive",
+          "value": "KexAlgorithms"
+        },
+        {
+          "name": "pqc:valeur",
+          "value": "curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "chacha20-poly1305@openssh.com",
+      "bom-ref": "crypto-012",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/ssh/sshd_config:13"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:directive",
+          "value": "Ciphers"
+        },
+        {
+          "name": "pqc:valeur",
+          "value": "chacha20-poly1305@openssh.com,aes256-gcm@openssh.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "hmac-sha2-256",
+      "bom-ref": "crypto-013",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/ssh/sshd_config:14"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:directive",
+          "value": "MACs"
+        },
+        {
+          "name": "pqc:valeur",
+          "value": "hmac-sha2-256,hmac-sha2-512"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "diffie-hellman-group14-sha1",
+      "bom-ref": "crypto-014",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/ssh/sshd_config:24"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:directive",
+          "value": "KexAlgorithms"
+        },
+        {
+          "name": "pqc:valeur",
+          "value": "+diffie-hellman-group14-sha1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA P-256",
+      "bom-ref": "crypto-015",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/ssh/ssh_host_ecdsa_key"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:curve",
+          "value": "secp256r1"
+        },
+        {
+          "name": "pqc:usage",
+          "value": "cle-hote-ssh"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "bom-ref": "crypto-016",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/ssh/ssh_host_ed25519_key"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:usage",
+          "value": "cle-hote-ssh"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-017",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/ssh/ssh_host_rsa_key"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:usage",
+          "value": "cle-hote-ssh"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "bom-ref": "crypto-018",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/ssh/authorized_keys:1"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:usage",
+          "value": "cle-autorisee"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "DSA-1024",
+      "bom-ref": "crypto-019",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/ssh/authorized_keys.d/legacy:1"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "1024"
+        },
+        {
+          "name": "pqc:usage",
+          "value": "cle-autorisee"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-256",
+      "bom-ref": "crypto-020",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/auth/api_keys.py:7"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "hashlib.sha256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "HMAC-SHA256",
+      "bom-ref": "crypto-021",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/auth/jwt.py:13"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:jwt_alg",
+          "value": "HS256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-022",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/auth/jwt.py:18"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:jwt_alg",
+          "value": "RS256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "JWT alg=none",
+      "bom-ref": "crypto-023",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/auth/jwt.py:23"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:algorithms",
+          "value": "['HS256', 'RS256', 'none']"
+        },
+        {
+          "name": "pqc:verify_signature_off",
+          "value": "True"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "bcrypt",
+      "bom-ref": "crypto-024",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/auth/passwords.py:6"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "bcrypt.hashpw"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "HMAC-SHA1",
+      "bom-ref": "crypto-025",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/auth/sessions.py:9"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "hmac.new"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "PBKDF2-HMAC-SHA256",
+      "bom-ref": "crypto-026",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/core/crypto.py:13"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "PBKDF2HMAC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES-256-GCM",
+      "bom-ref": "crypto-027",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/core/crypto.py:20"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "AESGCM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES-CBC",
+      "bom-ref": "crypto-028",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/core/crypto.py:29"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "Cipher"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES-ECB",
+      "bom-ref": "crypto-029",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/core/crypto.py:36"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "Cipher"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "CSPRNG",
+      "bom-ref": "crypto-030",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/core/random.py:8"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "secrets.token_urlsafe"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "clé symétrique en dur",
+      "bom-ref": "crypto-031",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/core/settings.py:9"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:variable",
+          "value": "SECRET_KEY"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-OAEP",
+      "bom-ref": "crypto-032",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/invoices/encrypt.py:15"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "padding.OAEP"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "3DES-CBC",
+      "bom-ref": "crypto-033",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/legacy/crypto_utils.py:6"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "Cipher"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "MD5",
+      "bom-ref": "crypto-034",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/legacy/hashing.py:7"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "hashlib.md5"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "base64 (obfuscation)",
+      "bom-ref": "crypto-035",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/legacy/obfuscate.py:6"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "base64.b64encode"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS",
+      "bom-ref": "crypto-036",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/payments/psp_client.py:10"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "ssl.create_default_context"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "HMAC-SHA256",
+      "bom-ref": "crypto-037",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/api/payments/webhooks.py:7"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "hmac.new"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "secret HMAC",
+      "bom-ref": "crypto-038",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/factures/.env.example:3"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA PKCS#1 v1.5",
+      "bom-ref": "crypto-039",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/factures/signer.py:20"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "padding.PKCS1v15"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-256",
+      "bom-ref": "crypto-040",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/factures/signer.py:25"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "hashes.Hash"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "PAdES",
+      "bom-ref": "crypto-041",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/factures/signer.py:1"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RC4",
+      "bom-ref": "crypto-042",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/legacy/notifier.conf:5"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "OpenPGP",
+      "bom-ref": "crypto-043",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/backups/backup.sh:12"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES-256",
+      "bom-ref": "crypto-044",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/backups/backup.sh:14"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "cryptography (AES/RSA)",
+      "bom-ref": "crypto-045",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/requirements.txt:3"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:dependance",
+          "value": "cryptography"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "pyjwt (HMAC/RSA)",
+      "bom-ref": "crypto-046",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/requirements.txt:4"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:dependance",
+          "value": "pyjwt"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "bcrypt",
+      "bom-ref": "crypto-047",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/requirements.txt:5"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:dependance",
+          "value": "bcrypt"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS 1.2",
+      "bom-ref": "crypto-048",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/nginx/conf.d/legacy-vhost.conf:9"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES256-GCM-SHA384",
+      "bom-ref": "crypto-049",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/nginx/conf.d/legacy-vhost.conf:10"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        },
+        {
+          "name": "pqc:suite_complete",
+          "value": "AES256-GCM-SHA384"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3",
+      "bom-ref": "crypto-050",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/nginx/conf.d/tls.conf:10"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDHE-RSA-AES256-GCM-SHA384",
+      "bom-ref": "crypto-051",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/nginx/conf.d/tls.conf:11"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        },
+        {
+          "name": "pqc:suite_complete",
+          "value": "ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "X25519",
+      "bom-ref": "crypto-052",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/nginx/conf.d/tls.conf:14"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "DH",
+      "bom-ref": "crypto-053",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/nginx/conf.d/tls.conf:15"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        },
+        {
+          "name": "pqc:fichier",
+          "value": "/etc/nginx/pki/dhparam.pem"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES128-SHA",
+      "bom-ref": "crypto-054",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/nginx/snippets/legacy-ciphers.conf:2"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        },
+        {
+          "name": "pqc:suite_complete",
+          "value": "AES128-SHA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "clé réutilisée",
+      "bom-ref": "crypto-055",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_billing_A/pki/ (client-mtls.key, facture-signing.key)"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "detecter_cles_reutilisees"
+        },
+        {
+          "name": "pqc:fichiers",
+          "value": "['client-mtls.key', 'facture-signing.key']"
+        },
+        {
+          "name": "pqc:empreinte",
+          "value": "f99992c958c67510"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2760 @@
+{
+  "genere_le": "2026-12-01T20:06:34+00:00",
+  "sources": [
+    "results/raw/bench_pqc.json",
+    "results/raw/si_billing_A.json",
+    "results/raw/si_payroll_B.json",
+    "results/ENVIRONMENT.json"
+  ],
+  "resume": {
+    "si_billing_A": {
+      "trouvailles": 57,
+      "cbom_composants": 57,
+      "cbom_valide": true,
+      "rappel_pct": 100.0,
+      "rappel_caches_pct": 100.0,
+      "precision_pct": 94.7
+    },
+    "si_payroll_B": {
+      "trouvailles": 35,
+      "cbom_composants": 35,
+      "cbom_valide": true,
+      "rappel_pct": 48.6,
+      "rappel_caches_pct": 40.0,
+      "precision_pct": 97.1
+    }
+  },
+  "resultats": {
+    "bench_pqc": {
+      "mesure_le": "2026-12-01T20:06:33+00:00",
+      "repetitions": 3,
+      "duree_s_par_configuration": 10,
+      "duree_totale_s": 191.6,
+      "agrege": {
+        "tailles_octets": {
+          "signature": {
+            "ML-DSA-65": 3309,
+            "SLH-DSA-192f": 35664,
+            "SLH-DSA-192s": 16224,
+            "ECDSA-P256": {
+              "moyenne": 70.667,
+              "ecart_type": 0.577,
+              "min": 70,
+              "max": 71,
+              "n": 3,
+              "amplitude_pct": 1.4
+            },
+            "RSA-2048": 256
+          },
+          "pubkey_signature": {
+            "ML-DSA-65": 1974,
+            "SLH-DSA-192f": 66,
+            "SLH-DSA-192s": 66,
+            "ECDSA-P256": 91,
+            "RSA-2048": 294
+          },
+          "certificat": {
+            "ML-DSA-65": 5520,
+            "SLH-DSA-192f": 35967,
+            "SLH-DSA-192s": 16527,
+            "ECDSA-P256": 396,
+            "RSA-2048": 791
+          },
+          "kem_pubkey": {
+            "ML-KEM-768": 1206,
+            "X25519": 44
+          }
+        },
+        "temps_op_us": {
+          "ML-DSA-65": {
+            "keygen": {
+              "moyenne": 3739.667,
+              "ecart_type": 70.238,
+              "min": 3673,
+              "max": 3813,
+              "n": 3,
+              "amplitude_pct": 3.7
+            },
+            "sign": {
+              "moyenne": 4393.0,
+              "ecart_type": 149.83,
+              "min": 4233,
+              "max": 4530,
+              "n": 3,
+              "amplitude_pct": 6.8
+            },
+            "verify": {
+              "moyenne": 3780.0,
+              "ecart_type": 353.586,
+              "min": 3379,
+              "max": 4047,
+              "n": 3,
+              "amplitude_pct": 17.7
+            }
+          },
+          "SLH-DSA-192f": {
+            "keygen": {
+              "moyenne": 4542.0,
+              "ecart_type": 106.099,
+              "min": 4443,
+              "max": 4654,
+              "n": 3,
+              "amplitude_pct": 4.6
+            },
+            "sign": {
+              "moyenne": 26795.0,
+              "ecart_type": 605.357,
+              "min": 26107,
+              "max": 27246,
+              "n": 3,
+              "amplitude_pct": 4.3
+            },
+            "verify": {
+              "moyenne": 4709.667,
+              "ecart_type": 305.4,
+              "min": 4363,
+              "max": 4939,
+              "n": 3,
+              "amplitude_pct": 12.2
+            }
+          },
+          "SLH-DSA-192s": {
+            "keygen": {
+              "moyenne": 52053.0,
+              "ecart_type": 797.649,
+              "min": 51341,
+              "max": 52915,
+              "n": 3,
+              "amplitude_pct": 3.0
+            },
+            "sign": {
+              "moyenne": 514313.0,
+              "ecart_type": 3792.165,
+              "min": 510891,
+              "max": 518390,
+              "n": 3,
+              "amplitude_pct": 1.5
+            },
+            "verify": {
+              "moyenne": 4241.0,
+              "ecart_type": 568.219,
+              "min": 3833,
+              "max": 4890,
+              "n": 3,
+              "amplitude_pct": 24.9
+            }
+          }
+        },
+        "chaine_octets": {
+          "cert_root": 5540,
+          "cert_inter": 5551,
+          "cert_leaf": 5593,
+          "handshake_certs": 11144
+        },
+        "handshake_cps": {
+          "ECDSA-P256_X25519": {
+            "moyenne": 2396.667,
+            "ecart_type": 53.877,
+            "min": 2347.5,
+            "max": 2454.26,
+            "n": 3,
+            "amplitude_pct": 4.5
+          },
+          "ECDSA-P256_X25519MLKEM768": {
+            "moyenne": 2185.28,
+            "ecart_type": 29.174,
+            "min": 2154.51,
+            "max": 2212.54,
+            "n": 3,
+            "amplitude_pct": 2.7
+          },
+          "RSA-2048_X25519": {
+            "moyenne": 2604.737,
+            "ecart_type": 24.136,
+            "min": 2576.9,
+            "max": 2619.83,
+            "n": 3,
+            "amplitude_pct": 1.6
+          },
+          "ML-DSA-65_X25519": {
+            "moyenne": 1958.16,
+            "ecart_type": 34.286,
+            "min": 1925.0,
+            "max": 1993.47,
+            "n": 3,
+            "amplitude_pct": 3.5
+          },
+          "ML-DSA-65_X25519MLKEM768": {
+            "moyenne": 1829.85,
+            "ecart_type": 20.648,
+            "min": 1806.23,
+            "max": 1844.47,
+            "n": 3,
+            "amplitude_pct": 2.1
+          }
+        },
+        "surcouts": {
+          "signature_mldsa65_vs_ecdsa_p256": {
+            "moyenne": 46.833,
+            "ecart_type": 0.404,
+            "min": 46.6,
+            "max": 47.3,
+            "n": 3,
+            "amplitude_pct": 1.5
+          },
+          "certificat_mldsa65_vs_ecdsa_p256": 13.9,
+          "kem_mlkem768_vs_x25519": 27.4,
+          "signature_slhdsa192f_vs_mldsa65": 10.8,
+          "signature_slhdsa192s_vs_mldsa65": 4.9,
+          "sign_temps_slhdsa192f_vs_mldsa65": {
+            "moyenne": 6.1,
+            "ecart_type": 0.265,
+            "min": 5.9,
+            "max": 6.4,
+            "n": 3,
+            "amplitude_pct": 8.2
+          },
+          "sign_temps_slhdsa192s_vs_mldsa65": {
+            "moyenne": 117.2,
+            "ecart_type": 4.912,
+            "min": 112.8,
+            "max": 122.5,
+            "n": 3,
+            "amplitude_pct": 8.3
+          },
+          "handshake_chaine_vs_cert_unique": 2.0,
+          "handshake_debit_tout_pqc_vs_classique_pct": {
+            "moyenne": -23.633,
+            "ecart_type": 1.686,
+            "min": -24.8,
+            "max": -21.7,
+            "n": 3,
+            "amplitude_pct": 13.1
+          }
+        },
+        "environnement": {
+          "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)"
+        }
+      }
+    },
+    "si_billing_A": {
+      "si": "data/si_billing_A",
+      "nom": "SI si_billing_A",
+      "verite_terrain": "data/si_billing_A/verite_terrain.yaml",
+      "inventaire": {
+        "trouvailles": 57,
+        "par_type": {
+          "algorithm": 27,
+          "certificate": 10,
+          "protocol": 8,
+          "related-crypto-material": 12
+        },
+        "duree_s": 0.527
+      },
+      "cbom": {
+        "composants": 57,
+        "schema_cyclonedx_1_6_valide": true,
+        "erreur": null,
+        "chemin": "out/cbom_si_billing_A.json"
+      },
+      "risque": {
+        "parametres": {
+          "x_ans": 10,
+          "y_ans": 3,
+          "annee": 2026,
+          "horizons": {
+            "prudent": 2030,
+            "central": 2035
+          }
+        },
+        "actifs": [
+          {
+            "emplacement": "data/si_billing_A/pki/backup/server-tls.crt.bak",
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P0",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/pki/client-mtls.crt",
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/pki/facture-signing.crt",
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/pki/intermediate-ca.crt",
+            "type": "certificate",
+            "primitive": "ECDSA P-384",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/pki/monitoring-selfsigned.crt",
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "déprécié_proche",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/pki/ocsp-responder.crt",
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/pki/old-server.crt",
+            "type": "certificate",
+            "primitive": "RSA-1024",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P0",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/pki/partner-imported.crt",
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P0",
+            "agilite": "rigide"
+          },
+          {
+            "emplacement": "data/si_billing_A/pki/root-ca.crt",
+            "type": "certificate",
+            "primitive": "RSA-4096",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "déprécié_proche",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/pki/server-tls.crt",
+            "type": "certificate",
+            "primitive": "ECDSA P-256",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/ssh/sshd_config:12",
+            "type": "protocol",
+            "primitive": "curve25519-sha256",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/ssh/sshd_config:13",
+            "type": "algorithm",
+            "primitive": "chacha20-poly1305@openssh.com",
+            "outil": "scan_ssh",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/ssh/sshd_config:14",
+            "type": "algorithm",
+            "primitive": "hmac-sha2-256",
+            "outil": "scan_ssh",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/ssh/sshd_config:24",
+            "type": "protocol",
+            "primitive": "diffie-hellman-group14-sha1",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P0",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/ssh/ssh_host_ecdsa_key",
+            "type": "related-crypto-material",
+            "primitive": "ECDSA P-256",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/ssh/ssh_host_ed25519_key",
+            "type": "related-crypto-material",
+            "primitive": "Ed25519",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/ssh/ssh_host_rsa_key",
+            "type": "related-crypto-material",
+            "primitive": "RSA-2048",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/ssh/authorized_keys:1",
+            "type": "related-crypto-material",
+            "primitive": "Ed25519",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/ssh/authorized_keys.d/legacy:1",
+            "type": "related-crypto-material",
+            "primitive": "DSA-1024",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P0",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/auth/api_keys.py:7",
+            "type": "algorithm",
+            "primitive": "SHA-256",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/auth/jwt.py:13",
+            "type": "algorithm",
+            "primitive": "HMAC-SHA256",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/auth/jwt.py:18",
+            "type": "algorithm",
+            "primitive": "RSA-2048",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/auth/jwt.py:23",
+            "type": "algorithm",
+            "primitive": "JWT alg=none",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "rigide"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/auth/passwords.py:6",
+            "type": "algorithm",
+            "primitive": "bcrypt",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/auth/sessions.py:9",
+            "type": "algorithm",
+            "primitive": "HMAC-SHA1",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "déprécié_proche",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P2",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/core/crypto.py:13",
+            "type": "algorithm",
+            "primitive": "PBKDF2-HMAC-SHA256",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/core/crypto.py:20",
+            "type": "algorithm",
+            "primitive": "AES-256-GCM",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/core/crypto.py:29",
+            "type": "algorithm",
+            "primitive": "AES-CBC",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "déprécié_proche",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P2",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/core/crypto.py:36",
+            "type": "algorithm",
+            "primitive": "AES-ECB",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/core/random.py:8",
+            "type": "related-crypto-material",
+            "primitive": "CSPRNG",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/core/settings.py:9",
+            "type": "related-crypto-material",
+            "primitive": "clé symétrique en dur",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "rigide"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/invoices/encrypt.py:15",
+            "type": "algorithm",
+            "primitive": "RSA-OAEP",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/legacy/crypto_utils.py:6",
+            "type": "algorithm",
+            "primitive": "3DES-CBC",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "affaibli_par_grover",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/legacy/hashing.py:7",
+            "type": "algorithm",
+            "primitive": "MD5",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/legacy/obfuscate.py:6",
+            "type": "algorithm",
+            "primitive": "base64 (obfuscation)",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "rigide"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/payments/psp_client.py:10",
+            "type": "protocol",
+            "primitive": "TLS",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/api/payments/webhooks.py:7",
+            "type": "algorithm",
+            "primitive": "HMAC-SHA256",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/factures/.env.example:3",
+            "type": "related-crypto-material",
+            "primitive": "secret HMAC",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/factures/signer.py:20",
+            "type": "algorithm",
+            "primitive": "RSA PKCS#1 v1.5",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "déprécié_proche",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/factures/signer.py:25",
+            "type": "algorithm",
+            "primitive": "SHA-256",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/factures/signer.py:1",
+            "type": "protocol",
+            "primitive": "PAdES",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/legacy/notifier.conf:5",
+            "type": "algorithm",
+            "primitive": "RC4",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/backups/backup.sh:12",
+            "type": "protocol",
+            "primitive": "OpenPGP",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/backups/backup.sh:14",
+            "type": "algorithm",
+            "primitive": "AES-256",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/requirements.txt:3",
+            "type": "algorithm",
+            "primitive": "cryptography (AES/RSA)",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/requirements.txt:4",
+            "type": "algorithm",
+            "primitive": "pyjwt (HMAC/RSA)",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/requirements.txt:5",
+            "type": "algorithm",
+            "primitive": "bcrypt",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_billing_A/nginx/conf.d/legacy-vhost.conf:9",
+            "type": "protocol",
+            "primitive": "TLS 1.2",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "déprécié_proche",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/nginx/conf.d/legacy-vhost.conf:10",
+            "type": "algorithm",
+            "primitive": "AES256-GCM-SHA384",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:10",
+            "type": "protocol",
+            "primitive": "TLS 1.2",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "déprécié_proche",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:10",
+            "type": "protocol",
+            "primitive": "TLS 1.3",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:11",
+            "type": "algorithm",
+            "primitive": "ECDHE-RSA-AES256-GCM-SHA384",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:14",
+            "type": "related-crypto-material",
+            "primitive": "X25519",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:15",
+            "type": "related-crypto-material",
+            "primitive": "DH",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/nginx/snippets/legacy-ciphers.conf:2",
+            "type": "algorithm",
+            "primitive": "AES128-SHA",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "affaibli_par_grover",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_billing_A/pki/client-mtls.key",
+            "type": "related-crypto-material",
+            "primitive": "clé réutilisée",
+            "outil": "detecter_cles_reutilisees",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "rigide"
+          },
+          {
+            "emplacement": "data/si_billing_A/pki/facture-signing.key",
+            "type": "related-crypto-material",
+            "primitive": "clé réutilisée",
+            "outil": "detecter_cles_reutilisees",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "rigide"
+          }
+        ],
+        "resume": {
+          "total": 57,
+          "par_priorite": {
+            "P0": 15,
+            "P1": 23,
+            "P2": 2,
+            "P3": 17
+          },
+          "par_exposition": {
+            "cassé_par_shor": 28,
+            "résistant": 15,
+            "sans_objet": 12,
+            "affaibli_par_grover": 2
+          },
+          "mosca_exposes": {
+            "prudent": 28,
+            "central": 28
+          },
+          "agilite": {
+            "modéré": 34,
+            "rigide": 6,
+            "agile": 17
+          },
+          "taux_agilite_pct": 29.8
+        }
+      },
+      "evaluation": {
+        "total_verite": 54,
+        "total_caches": 14,
+        "total_findings": 57,
+        "detectes": 54,
+        "rappel_pct": 100.0,
+        "caches_detectes": 14,
+        "rappel_caches_pct": 100.0,
+        "findings_corrects": 54,
+        "precision_pct": 94.7,
+        "faux_negatifs": [],
+        "faux_positifs": [
+          {
+            "type": "protocol",
+            "primitive": "OpenPGP",
+            "emplacement": "backups/backup.sh"
+          },
+          {
+            "type": "algorithm",
+            "primitive": "AES256-GCM-SHA384",
+            "emplacement": "nginx/conf.d/legacy-vhost.conf"
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "clé réutilisée",
+            "emplacement": "pki/client-mtls.key"
+          }
+        ]
+      },
+      "duree_totale_s": 1.182
+    },
+    "si_payroll_B": {
+      "si": "data/si_payroll_B",
+      "nom": "SI payroll (variante B)",
+      "verite_terrain": "data/si_payroll_B/verite_terrain.yaml",
+      "inventaire": {
+        "trouvailles": 35,
+        "par_type": {
+          "algorithm": 11,
+          "certificate": 7,
+          "protocol": 5,
+          "related-crypto-material": 12
+        },
+        "duree_s": 0.212
+      },
+      "cbom": {
+        "composants": 35,
+        "schema_cyclonedx_1_6_valide": true,
+        "erreur": null,
+        "chemin": "out/cbom_si_payroll_B.json"
+      },
+      "risque": {
+        "parametres": {
+          "x_ans": 10,
+          "y_ans": 3,
+          "annee": 2026,
+          "horizons": {
+            "prudent": 2030,
+            "central": 2035
+          }
+        },
+        "actifs": [
+          {
+            "emplacement": "data/si_payroll_B/pki/dsn-client.crt",
+            "type": "certificate",
+            "primitive": "Ed25519",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/pki/issuing-ca.crt",
+            "type": "certificate",
+            "primitive": "RSA-3072",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/pki/paie.lab.local.crt",
+            "type": "certificate",
+            "primitive": "ECDSA P-256",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/pki/prestataire.crt",
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P0",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/pki/root-ca.crt",
+            "type": "certificate",
+            "primitive": "ECDSA P-384",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "déprécié_proche",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/pki/sirh-legacy.crt",
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P0",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/pki/wildcard-rh.crt",
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "outil": "analyser_x509",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/ssh/sshd_config:11",
+            "type": "protocol",
+            "primitive": "sntrup761x25519-sha512@openssh.com",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/ssh/sshd_config:14",
+            "type": "algorithm",
+            "primitive": "chacha20-poly1305@openssh.com",
+            "outil": "scan_ssh",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/ssh/ssh_host_ed25519_key",
+            "type": "related-crypto-material",
+            "primitive": "Ed25519",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/ssh/ssh_host_rsa_key",
+            "type": "related-crypto-material",
+            "primitive": "RSA-2048",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/ssh/authorized_keys.d/paie-ops:3",
+            "type": "related-crypto-material",
+            "primitive": "Ed25519",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/ssh/authorized_keys.d/sirh-batch:3",
+            "type": "related-crypto-material",
+            "primitive": "RSA-2048",
+            "outil": "scan_ssh",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/api/auth/passwords.py:33",
+            "type": "related-crypto-material",
+            "primitive": "CSPRNG",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/api/auth/tokens.py:19",
+            "type": "algorithm",
+            "primitive": "JWT None",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/api/auth/tokens.py:28",
+            "type": "algorithm",
+            "primitive": "HMAC-SHA512",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/api/auth/tokens.py:36",
+            "type": "algorithm",
+            "primitive": "JWT alg=none",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "rigide"
+          },
+          {
+            "emplacement": "data/si_payroll_B/api/core/crypto.py:11",
+            "type": "related-crypto-material",
+            "primitive": "CSPRNG",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/api/core/crypto.py:24",
+            "type": "algorithm",
+            "primitive": "AES-CBC",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "déprécié_proche",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P2",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/api/core/crypto.py:31",
+            "type": "algorithm",
+            "primitive": "AES-CTR",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/api/core/settings.py:15",
+            "type": "related-crypto-material",
+            "primitive": "clé symétrique en dur",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "rigide"
+          },
+          {
+            "emplacement": "data/si_payroll_B/api/legacy/archive.py:11",
+            "type": "algorithm",
+            "primitive": "3DES-CBC",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "affaibli_par_grover",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/api/payroll/exports.py:12",
+            "type": "related-crypto-material",
+            "primitive": "CSPRNG",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/requirements.txt:6",
+            "type": "algorithm",
+            "primitive": "cryptography (AES/RSA)",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/requirements.txt:12",
+            "type": "algorithm",
+            "primitive": "pyjwt (HMAC/RSA)",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/nginx/conf.d/paie.conf:7",
+            "type": "protocol",
+            "primitive": "TLS 1.3",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/nginx/conf.d/sirh-legacy.conf:7",
+            "type": "protocol",
+            "primitive": "TLS 1.0",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/nginx/conf.d/sirh-legacy.conf:7",
+            "type": "protocol",
+            "primitive": "TLS 1.1",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/nginx/conf.d/sirh-legacy.conf:7",
+            "type": "protocol",
+            "primitive": "TLS 1.2",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "déprécié_proche",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/nginx/conf.d/sirh-legacy.conf:10",
+            "type": "algorithm",
+            "primitive": "RC4-SHA",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "résistant",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/nginx/snippets/ssl-commun.conf:4",
+            "type": "algorithm",
+            "primitive": "ECDHE-ECDSA-AES256-GCM-SHA384",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/nginx/snippets/ssl-commun.conf:8",
+            "type": "related-crypto-material",
+            "primitive": "secp384r1",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/nginx/snippets/ssl-commun.conf:12",
+            "type": "related-crypto-material",
+            "primitive": "DH",
+            "outil": "scan_tls_lab",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "agile"
+          },
+          {
+            "emplacement": "data/si_payroll_B/pki/dsn-client.key",
+            "type": "related-crypto-material",
+            "primitive": "clé réutilisée",
+            "outil": "detecter_cles_reutilisees",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "rigide"
+          },
+          {
+            "emplacement": "data/si_payroll_B/pki/payroll-seal.key",
+            "type": "related-crypto-material",
+            "primitive": "clé réutilisée",
+            "outil": "detecter_cles_reutilisees",
+            "exposition_quantique": "sans_objet",
+            "statut_classique": "à_bannir",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P0",
+            "agilite": "rigide"
+          }
+        ],
+        "resume": {
+          "total": 35,
+          "par_priorite": {
+            "P0": 8,
+            "P1": 17,
+            "P2": 1,
+            "P3": 9
+          },
+          "par_exposition": {
+            "cassé_par_shor": 19,
+            "résistant": 6,
+            "sans_objet": 9,
+            "affaibli_par_grover": 1
+          },
+          "mosca_exposes": {
+            "prudent": 19,
+            "central": 19
+          },
+          "agilite": {
+            "modéré": 17,
+            "agile": 14,
+            "rigide": 4
+          },
+          "taux_agilite_pct": 40.0
+        }
+      },
+      "evaluation": {
+        "total_verite": 70,
+        "total_caches": 15,
+        "total_findings": 35,
+        "detectes": 34,
+        "rappel_pct": 48.6,
+        "caches_detectes": 6,
+        "rappel_caches_pct": 40.0,
+        "findings_corrects": 34,
+        "precision_pct": 97.1,
+        "faux_negatifs": [
+          {
+            "id": "PAY-01",
+            "type": "algorithm",
+            "primitive": "Argon2id",
+            "ressource": "api/auth/passwords.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-02",
+            "type": "algorithm",
+            "primitive": "PBKDF2-HMAC-SHA1",
+            "ressource": "api/auth/passwords.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-07",
+            "type": "algorithm",
+            "primitive": "HKDF-SHA256",
+            "ressource": "api/auth/sessions.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-09",
+            "type": "related-crypto-material",
+            "primitive": "clé HMAC en dur",
+            "ressource": "api/core/settings.py",
+            "visibilite": "cache",
+            "masquage": "cle-en-dur"
+          },
+          {
+            "id": "PAY-10",
+            "type": "algorithm",
+            "primitive": "ChaCha20-Poly1305",
+            "ressource": "api/core/crypto.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-14",
+            "type": "algorithm",
+            "primitive": "scrypt",
+            "ressource": "api/core/kdf.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-15",
+            "type": "algorithm",
+            "primitive": "AES-CCM",
+            "ressource": "api/payroll/exports.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-16",
+            "type": "algorithm",
+            "primitive": "CMAC-AES",
+            "ressource": "api/payroll/exports.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-18",
+            "type": "algorithm",
+            "primitive": "RSA-PSS-2048",
+            "ressource": "api/payroll/sepa.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-20",
+            "type": "algorithm",
+            "primitive": "RIPEMD-160",
+            "ressource": "api/legacy/archive.py",
+            "visibilite": "cache",
+            "masquage": "code-mort"
+          },
+          {
+            "id": "PAY-21",
+            "type": "related-crypto-material",
+            "primitive": "secret HMAC",
+            "ressource": "api/.env.example",
+            "visibilite": "cache",
+            "masquage": "env-exemple"
+          },
+          {
+            "id": "PAY-22",
+            "type": "algorithm",
+            "primitive": "Ed25519",
+            "ressource": "paie/sceau.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-23",
+            "type": "algorithm",
+            "primitive": "SHA-256",
+            "ressource": "paie/sceau.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-24",
+            "type": "algorithm",
+            "primitive": "HMAC-MD5",
+            "ressource": "paie/sceau.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-25",
+            "type": "protocol",
+            "primitive": "PAdES-B-T",
+            "ressource": "paie/sceau.py",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-26",
+            "type": "related-crypto-material",
+            "primitive": "secret HMAC",
+            "ressource": "paie/.env.example",
+            "visibilite": "cache",
+            "masquage": "env-exemple"
+          },
+          {
+            "id": "PAY-27",
+            "type": "protocol",
+            "primitive": "paramètres TLS communs (include)",
+            "ressource": "nginx/nginx.conf",
+            "visibilite": "cache",
+            "masquage": "config-indirecte"
+          },
+          {
+            "id": "PAY-29",
+            "type": "algorithm",
+            "primitive": "ECDHE-RSA-AES256-GCM-SHA384",
+            "ressource": "nginx/snippets/ssl-commun.conf",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-30",
+            "type": "algorithm",
+            "primitive": "DHE-RSA-AES256-GCM-SHA384",
+            "ressource": "nginx/snippets/ssl-commun.conf",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-34",
+            "type": "protocol",
+            "primitive": "HSTS",
+            "ressource": "nginx/conf.d/paie.conf",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-39",
+            "type": "algorithm",
+            "primitive": "AES128-SHA (sans PFS)",
+            "ressource": "nginx/conf.d/sirh-legacy.conf",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-40",
+            "type": "algorithm",
+            "primitive": "DES-CBC3-SHA",
+            "ressource": "nginx/conf.d/sirh-legacy.conf",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-44",
+            "type": "protocol",
+            "primitive": "curve25519-sha256",
+            "ressource": "ssh/sshd_config",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-45",
+            "type": "protocol",
+            "primitive": "diffie-hellman-group16-sha512",
+            "ressource": "ssh/sshd_config",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-47",
+            "type": "algorithm",
+            "primitive": "aes256-gcm",
+            "ressource": "ssh/sshd_config",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-48",
+            "type": "protocol",
+            "primitive": "hmac-sha1",
+            "ressource": "ssh/sshd_config",
+            "visibilite": "cache",
+            "masquage": "config-indirecte"
+          },
+          {
+            "id": "PAY-51",
+            "type": "algorithm",
+            "primitive": "Blowfish-CBC",
+            "ressource": "legacy/convertisseur.conf",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-52",
+            "type": "algorithm",
+            "primitive": "DES-CBC",
+            "ressource": "legacy/convertisseur.conf",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-53",
+            "type": "algorithm",
+            "primitive": "MD5",
+            "ressource": "legacy/convertisseur.conf",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-54",
+            "type": "algorithm",
+            "primitive": "AES-256-CBC",
+            "ressource": "backups/sauvegarde.conf",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-55",
+            "type": "algorithm",
+            "primitive": "HMAC-SHA256",
+            "ressource": "backups/sauvegarde.conf",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-56",
+            "type": "algorithm",
+            "primitive": "PBKDF2-HMAC-SHA256",
+            "ressource": "backups/sauvegarde.conf",
+            "visibilite": "visible",
+            "masquage": null
+          },
+          {
+            "id": "PAY-57",
+            "type": "related-crypto-material",
+            "primitive": "ECDSA P-256",
+            "ressource": "backups/token-signing.pem.bak",
+            "visibilite": "cache",
+            "masquage": "backup"
+          },
+          {
+            "id": "PAY-59",
+            "type": "algorithm",
+            "primitive": "Argon2id",
+            "ressource": "requirements.txt",
+            "visibilite": "cache",
+            "masquage": "dependance"
+          },
+          {
+            "id": "PAY-61",
+            "type": "algorithm",
+            "primitive": "Ed25519 (via libsodium)",
+            "ressource": "requirements.txt",
+            "visibilite": "cache",
+            "masquage": "dependance"
+          },
+          {
+            "id": "PAY-70",
+            "type": "related-crypto-material",
+            "primitive": "Ed25519",
+            "ressource": "pki/token-signing.key",
+            "visibilite": "visible",
+            "masquage": null
+          }
+        ],
+        "faux_positifs": [
+          {
+            "type": "related-crypto-material",
+            "primitive": "clé réutilisée",
+            "emplacement": "pki/dsn-client.key"
+          }
+        ]
+      },
+      "duree_totale_s": 0.882
+    }
+  },
+  "environnement": {
+    "capture_le": "2026-12-01T20:06:34+00:00",
+    "systeme": {
+      "distribution": "Debian GNU/Linux 13 (trixie)",
+      "noyau": "6.12.117+deb13-amd64",
+      "plateforme": "Linux-6.12.117+deb13-amd64-x86_64-with-glibc2.41",
+      "architecture": "x86_64"
+    },
+    "materiel": {
+      "processeurs_logiques": 4,
+      "memoire_totale_go": 15.59,
+      "disque_total_go": 91.8,
+      "disque_libre_go": 74.2
+    },
+    "outils": {
+      "python": "3.12.16",
+      "python_complet": "3.12.16 (main, Nov 11 2026, 00:15:59) [Clang 23.1.3 ]",
+      "uv": "uv 0.13.8 (x86_64-unknown-linux-gnu)",
+      "openssl": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)",
+      "openssh": null,
+      "docker": "Docker version 26.1.5+dfsg1, build a72d7cd",
+      "ollama": "ollama version is 0.40.17",
+      "ollama_modeles": [
+        "NAME                       ID              SIZE      MODIFIED   ",
+        "qwen3:0.6b                 7df6b6e09427    522 MB    9 days ago    ",
+        "nomic-embed-text:latest    0a109f422b47    274 MB    9 days ago    ",
+        "qwen3:4b                   359d7dd4bcda    2.5 GB    9 days ago    ",
+        "qwen3:8b                   500a1f067a9f    5.2 GB    9 days ago"
+      ],
+      "git": "git version 2.47.3"
+    },
+    "depot": {
+      "commit": "c35a9e310717441f6da91906742ba548d43a7745",
+      "etiquette": "c35a9e3",
+      "arbre_propre": true,
+      "fichiers_modifies": 0
+    }
+  }
+}

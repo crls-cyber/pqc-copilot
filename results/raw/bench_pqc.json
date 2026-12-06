@@ -1,0 +1,212 @@
+{
+  "mesure_le": "2026-12-01T20:06:33+00:00",
+  "repetitions": 3,
+  "duree_s_par_configuration": 10,
+  "duree_totale_s": 191.6,
+  "agrege": {
+    "tailles_octets": {
+      "signature": {
+        "ML-DSA-65": 3309,
+        "SLH-DSA-192f": 35664,
+        "SLH-DSA-192s": 16224,
+        "ECDSA-P256": {
+          "moyenne": 70.667,
+          "ecart_type": 0.577,
+          "min": 70,
+          "max": 71,
+          "n": 3,
+          "amplitude_pct": 1.4
+        },
+        "RSA-2048": 256
+      },
+      "pubkey_signature": {
+        "ML-DSA-65": 1974,
+        "SLH-DSA-192f": 66,
+        "SLH-DSA-192s": 66,
+        "ECDSA-P256": 91,
+        "RSA-2048": 294
+      },
+      "certificat": {
+        "ML-DSA-65": 5520,
+        "SLH-DSA-192f": 35967,
+        "SLH-DSA-192s": 16527,
+        "ECDSA-P256": 396,
+        "RSA-2048": 791
+      },
+      "kem_pubkey": {
+        "ML-KEM-768": 1206,
+        "X25519": 44
+      }
+    },
+    "temps_op_us": {
+      "ML-DSA-65": {
+        "keygen": {
+          "moyenne": 3739.667,
+          "ecart_type": 70.238,
+          "min": 3673,
+          "max": 3813,
+          "n": 3,
+          "amplitude_pct": 3.7
+        },
+        "sign": {
+          "moyenne": 4393.0,
+          "ecart_type": 149.83,
+          "min": 4233,
+          "max": 4530,
+          "n": 3,
+          "amplitude_pct": 6.8
+        },
+        "verify": {
+          "moyenne": 3780.0,
+          "ecart_type": 353.586,
+          "min": 3379,
+          "max": 4047,
+          "n": 3,
+          "amplitude_pct": 17.7
+        }
+      },
+      "SLH-DSA-192f": {
+        "keygen": {
+          "moyenne": 4542.0,
+          "ecart_type": 106.099,
+          "min": 4443,
+          "max": 4654,
+          "n": 3,
+          "amplitude_pct": 4.6
+        },
+        "sign": {
+          "moyenne": 26795.0,
+          "ecart_type": 605.357,
+          "min": 26107,
+          "max": 27246,
+          "n": 3,
+          "amplitude_pct": 4.3
+        },
+        "verify": {
+          "moyenne": 4709.667,
+          "ecart_type": 305.4,
+          "min": 4363,
+          "max": 4939,
+          "n": 3,
+          "amplitude_pct": 12.2
+        }
+      },
+      "SLH-DSA-192s": {
+        "keygen": {
+          "moyenne": 52053.0,
+          "ecart_type": 797.649,
+          "min": 51341,
+          "max": 52915,
+          "n": 3,
+          "amplitude_pct": 3.0
+        },
+        "sign": {
+          "moyenne": 514313.0,
+          "ecart_type": 3792.165,
+          "min": 510891,
+          "max": 518390,
+          "n": 3,
+          "amplitude_pct": 1.5
+        },
+        "verify": {
+          "moyenne": 4241.0,
+          "ecart_type": 568.219,
+          "min": 3833,
+          "max": 4890,
+          "n": 3,
+          "amplitude_pct": 24.9
+        }
+      }
+    },
+    "chaine_octets": {
+      "cert_root": 5540,
+      "cert_inter": 5551,
+      "cert_leaf": 5593,
+      "handshake_certs": 11144
+    },
+    "handshake_cps": {
+      "ECDSA-P256_X25519": {
+        "moyenne": 2396.667,
+        "ecart_type": 53.877,
+        "min": 2347.5,
+        "max": 2454.26,
+        "n": 3,
+        "amplitude_pct": 4.5
+      },
+      "ECDSA-P256_X25519MLKEM768": {
+        "moyenne": 2185.28,
+        "ecart_type": 29.174,
+        "min": 2154.51,
+        "max": 2212.54,
+        "n": 3,
+        "amplitude_pct": 2.7
+      },
+      "RSA-2048_X25519": {
+        "moyenne": 2604.737,
+        "ecart_type": 24.136,
+        "min": 2576.9,
+        "max": 2619.83,
+        "n": 3,
+        "amplitude_pct": 1.6
+      },
+      "ML-DSA-65_X25519": {
+        "moyenne": 1958.16,
+        "ecart_type": 34.286,
+        "min": 1925.0,
+        "max": 1993.47,
+        "n": 3,
+        "amplitude_pct": 3.5
+      },
+      "ML-DSA-65_X25519MLKEM768": {
+        "moyenne": 1829.85,
+        "ecart_type": 20.648,
+        "min": 1806.23,
+        "max": 1844.47,
+        "n": 3,
+        "amplitude_pct": 2.1
+      }
+    },
+    "surcouts": {
+      "signature_mldsa65_vs_ecdsa_p256": {
+        "moyenne": 46.833,
+        "ecart_type": 0.404,
+        "min": 46.6,
+        "max": 47.3,
+        "n": 3,
+        "amplitude_pct": 1.5
+      },
+      "certificat_mldsa65_vs_ecdsa_p256": 13.9,
+      "kem_mlkem768_vs_x25519": 27.4,
+      "signature_slhdsa192f_vs_mldsa65": 10.8,
+      "signature_slhdsa192s_vs_mldsa65": 4.9,
+      "sign_temps_slhdsa192f_vs_mldsa65": {
+        "moyenne": 6.1,
+        "ecart_type": 0.265,
+        "min": 5.9,
+        "max": 6.4,
+        "n": 3,
+        "amplitude_pct": 8.2
+      },
+      "sign_temps_slhdsa192s_vs_mldsa65": {
+        "moyenne": 117.2,
+        "ecart_type": 4.912,
+        "min": 112.8,
+        "max": 122.5,
+        "n": 3,
+        "amplitude_pct": 8.3
+      },
+      "handshake_chaine_vs_cert_unique": 2.0,
+      "handshake_debit_tout_pqc_vs_classique_pct": {
+        "moyenne": -23.633,
+        "ecart_type": 1.686,
+        "min": -24.8,
+        "max": -21.7,
+        "n": 3,
+        "amplitude_pct": 13.1
+      }
+    },
+    "environnement": {
+      "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)"
+    }
+  }
+}

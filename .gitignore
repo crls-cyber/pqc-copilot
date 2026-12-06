@@ -62,10 +62,14 @@ data/si_*/ssh/ssh_host_*
 data/si_*/ssh/admin_ed25519
 data/si_*/ssh/admin_ed25519.pub
 data/si_*/ssh/authorized_keys
-out/
 demonstrateur/pki/
-results/
-traces/
+
+# --- Artefacts publies (exigence 7 : publication integrale des resultats) ---
+# results/, traces/ et out/ ne sont plus ignores : le sujet exige la
+# publication des donnees brutes, des agregats, des figures, des traces des
+# agents et d'un CBOM d'exemple. Seuls restent ignores les volumes inutiles.
+results/ablation/*/
+traces/*.log
 
 # Corpus RAG : PDF regenerables (5 via script) ou a licence non explicite (avis ANSSI) -> non versionnes
 data/standards/*.pdf

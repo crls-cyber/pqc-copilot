@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résultats — pqc-copilot</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #ffffff; --carte: #fafafa; --bord: #e4e4e4;
+  --texte: #191919; --texte-doux: #666666;
+  --serie-1: #257de0; --serie-2: #f47230; --serie-3: #00b894; --serie-4: #f2a600;
+  --critical: #dc3c3d; --serious: #f18a59; --warning: #fbb315; --good: #0aac23;
+  --vague-1: #1b64be; --vague-2: #338ced; --vague-3: #84b9f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #191919; --carte: #222222; --bord: #383838;
+    --texte: #efefef; --texte-doux: #9c9c9c;
+    --serie-1: #338ced; --serie-2: #e76624; --serie-3: #00a888; --serie-4: #d28e05;
+    --vague-1: #84b9f3; --vague-2: #338ced; --vague-3: #1757ac;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2rem 1.25rem 4rem; background: var(--surface); color: var(--texte);
+  font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 56rem; margin: 0 auto; }
+h1 { font-size: 1.9rem; margin: 0 0 .3rem; letter-spacing: -.01em; }
+h2 { font-size: 1.25rem; margin: 2.6rem 0 .8rem; padding-bottom: .4rem;
+  border-bottom: 1px solid var(--bord); }
+h3 { font-size: 1rem; margin: 1.6rem 0 .5rem; }
+p.chapeau { color: var(--texte-doux); margin: 0 0 1.5rem; }
+nav a { color: var(--serie-1); margin-right: 1.2rem; }
+a { color: var(--serie-1); }
+.cartes { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 1.5rem; }
+.carte { flex: 1 1 10rem; background: var(--carte); border: 1px solid var(--bord);
+  border-radius: 8px; padding: .85rem 1rem; }
+.carte .nombre { font-size: 1.8rem; font-weight: 600; letter-spacing: -.02em; }
+.carte .quoi { color: var(--texte-doux); font-size: .82rem; }
+.graphe { width: 100%; height: auto; margin: .6rem 0 .2rem; }
+.graphe .lib { font-size: 13px; fill: var(--texte); }
+.graphe .val { font-size: 13px; font-weight: 600; fill: var(--texte); dominant-baseline: middle; }
+.graphe .dans { font-size: 12px; fill: #ffffff; dominant-baseline: middle; }
+.graphe .dans-sombre { font-size: 12px; fill: #0e3d7e; dominant-baseline: middle; }
+.graphe .axe { font-size: 11px; fill: var(--texte-doux); }
+.graphe .grille { stroke: var(--bord); stroke-width: 1; }
+table { border-collapse: collapse; width: 100%; margin: .8rem 0 1.2rem; font-size: .9rem; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--bord); }
+th { color: var(--texte-doux); font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.pastille { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px;
+  margin-right: .45rem; vertical-align: -1px; }
+.vide { color: var(--texte-doux); font-style: italic; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--bord);
+  color: var(--texte-doux); font-size: .85rem; }
+code { background: var(--carte); padding: .1rem .3rem; border-radius: 3px; font-size: .88em; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Page de résultats</a><a href="tableau-de-bord.html">Tableau de bord de migration</a><a href="https://github.com/crls-cyber/pqc-copilot">Dépôt</a></nav>
+<h1>Résultats</h1>
+<p class="chapeau">Copilote multi-agents d'inventaire cryptographique et de migration post-quantique. Toutes les valeurs de cette page proviennent de <code>results/metrics.json</code>, régénéré par <code>make reproduce</code>.</p>
+<div class="cartes"><div class="carte"><div class="nombre">100.0 %</div><div class="quoi">Rappel, variante de développement</div></div><div class="carte"><div class="nombre">48.6 %</div><div class="quoi">Rappel, variante non vue</div></div><div class="carte"><div class="nombre">97.1 %</div><div class="quoi">Précision, variante non vue</div></div><div class="carte"><div class="nombre">-23.633 %</div><div class="quoi">Débit de poignée de main, tout post-quantique</div></div></div>
+<h2>Inventaire</h2>
+<p>La variante A a servi au développement des outils ; la variante B, un système d'information de paie, n'a jamais été vue pendant leur écriture. L'écart entre les deux mesure la capacité de l'inventaire à généraliser.</p>
+<table class=""><thead><tr><th>Variante</th><th>Actifs plantés</th><th>Trouvailles</th><th>Rappel</th><th>Rappel actifs cachés</th><th>Précision</th><th>CBOM valide</th></tr></thead><tbody><tr><td>A — facturation (développement)</td><td><span class="n">54</span></td><td><span class="n">57</span></td><td><span class="n">100.0 %</span></td><td><span class="n">100.0 %</span></td><td><span class="n">94.7 %</span></td><td>oui</td></tr><tr><td>B — paie (non vue)</td><td><span class="n">70</span></td><td><span class="n">35</span></td><td><span class="n">48.6 %</span></td><td><span class="n">40.0 %</span></td><td><span class="n">97.1 %</span></td><td>oui</td></tr></tbody></table>
+<h2>Coût du post-quantique</h2>
+<table class=""><thead><tr><th>Grandeur</th><th>Classique</th><th>Post-quantique</th><th>Rapport</th></tr></thead><tbody><tr><td>Signature</td><td><span class="n">70.667 o</span></td><td><span class="n">3309 o</span></td><td><span class="n">×46.833</span></td></tr><tr><td>Certificat</td><td><span class="n">396 o</span></td><td><span class="n">5520 o</span></td><td><span class="n">×13.9</span></td></tr><tr><td>Clé d&#x27;échange</td><td><span class="n">44 o</span></td><td><span class="n">1206 o</span></td><td><span class="n">×27.4</span></td></tr></tbody></table>
+<p>Débit de poignée de main, tout post-quantique contre tout classique : <strong>-23.633 %</strong> (écart type 1.686, 3 répétitions). Le surcoût en temps vient surtout de la signature, non de l'échange de clés.</p>
+<h2>Étude d'ablation</h2>
+<p>Les trois configurations produisent le même artefact — un plan de migration en vagues — et sont notées par la même grille, dont les critères sont tirés des termes du sujet.</p>
+<table class=""><thead><tr><th>Configuration</th><th>Durée moyenne (s)</th><th>Note du plan</th><th>Écart type</th><th>Échecs</th></tr></thead><tbody><tr><td>(a) référence sans modèle de langage</td><td><span class="n">1.0</span></td><td><span class="n">71.4 %</span></td><td><span class="n">± 0.0</span></td><td><span class="n">0</span></td></tr></tbody></table>
+<h3>Critères de la grille</h3>
+<table class=""><thead><tr><th>Critère</th><th>Ce qu&#x27;il vérifie</th></tr></thead><tbody><tr><td><code>trois_vagues</code></td><td>Trois vagues présentes et renseignées</td></tr><tr><td><code>priorites_coherentes</code></td><td>Vagues ordonnées de la priorité la plus urgente à la moins urgente</td></tr><tr><td><code>effort_renseigne</code></td><td>Effort estimé strictement positif sur chaque vague</td></tr><tr><td><code>dependances_explicites</code></td><td>Dépendances renseignées sur les vagues 2 et suivantes</td></tr><tr><td><code>standard_renseigne</code></td><td>Champ « standard » rempli sur chaque vague</td></tr><tr><td><code>standard_verifiable</code></td><td>La référence citée désigne un document et une page réels</td></tr><tr><td><code>couverture_p0_p1</code></td><td>Part des actifs P0 et P1 placés dans une vague</td></tr></tbody></table>
+<h2>Environnement de mesure</h2>
+<table class=""><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Distribution</td><td>Debian GNU/Linux 13 (trixie)</td></tr><tr><td>Processeurs logiques</td><td>4</td></tr><tr><td>Mémoire</td><td>15.59 Go</td></tr><tr><td>Python</td><td>3.12.16</td></tr><tr><td>OpenSSL</td><td>OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)</td></tr><tr><td>Commit</td><td><code>c35a9e310717441f6da91906742ba548d43a7745</code></td></tr></tbody></table>
+<footer>
+Page générée automatiquement par <code>scripts/generer_site.py</code> à partir de
+<code>results/metrics.json</code> et du CBOM — 06/12/2026 07:16 UTC.<br>
+Projet individuel n° 7 « Quantum-Ready ». Code sous Apache-2.0, documentation et données sous CC BY 4.0.
+</footer>
+</main>
+</body>
+</html>

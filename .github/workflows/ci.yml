@@ -1,8 +1,22 @@
+# Intégration continue — exigence §7 du sujet.
+#
+# Trois travaux, à chaque modification de `main`, sur chaque pull request et
+# sur chaque étiquette de version :
+#   tests        : suite complète et couverture, seuil 70 % verrouillé ;
+#   secrets      : détection de secrets par gitleaks sur tout l'historique ;
+#   evaluation   : `make reproduce-small` avec un très petit modèle local, et
+#                  publication des métriques comme artefact.
+#
+# Les versions d'actions sont épinglées à une version exacte : le dépôt
+# astral-sh/setup-uv ne maintient pas d'étiquette majeure mobile (constat du
+# Lot 0, après une CI cassée par une montée de version supposée sûre).
+
 name: CI
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
     branches: [main]
 
@@ -10,17 +24,76 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  tests:
+    name: Tests et couverture
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.0
-
-      - name: Install the project (locked)
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.0
+      - name: Environnement figé
         run: uv sync --locked
-
-      - name: Run tests
+      - name: Suite de tests et couverture (seuil 70 %)
         run: make cov
+
+  secrets:
+    name: Détection de secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0   # gitleaks analyse tout l'historique, pas le seul instantané
+      - name: Installation de gitleaks
+        run: |
+          set -euo pipefail
+          version=$(curl -fsSL https://api.github.com/repos/gitleaks/gitleaks/releases/latest \
+                    | grep -o '"tag_name": *"v[^"]*"' | head -1 | sed 's/.*"v\(.*\)"/\1/')
+          echo "gitleaks version $version"
+          curl -fsSL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz"
+          tar xzf gitleaks.tar.gz gitleaks
+      - name: Analyse
+        run: ./gitleaks detect --source . --redact --no-banner --verbose
+
+  evaluation:
+    name: Évaluation réduite
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Installation d'Ollama
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ollama.com/install.sh | sh
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do
+            ollama list >/dev/null 2>&1 && break
+            sleep 1
+          done
+          ollama --version
+
+      - name: Modèles de l'évaluation réduite
+        run: |
+          set -euo pipefail
+          ollama pull qwen3:0.6b
+          ollama pull nomic-embed-text
+
+      - name: make reproduce-small
+        run: make reproduce-small
+
+      - name: Publication des métriques
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: metriques-${{ github.sha }}
+          path: |
+            results/metrics.json
+            results/ENVIRONMENT.json
+            results/raw/
+            docs/index.html
+            docs/tableau-de-bord.html
+          if-no-files-found: warn
+          retention-days: 90

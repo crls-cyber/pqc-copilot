@@ -1,0 +1,11 @@
+OpenSSH : OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.7 9 Jun 2026
+KEX hybrides post-quantiques disponibles :
+  - sntrup761x25519-sha512
+  - sntrup761x25519-sha512@openssh.com
+  - mlkem768x25519-sha256
+
+=== connexion en forcant KexAlgorithms=mlkem768x25519-sha256 ===
+cote client  : debug1: kex: algorithm: mlkem768x25519-sha256
+cote serveur : debug1: kex: algorithm: mlkem768x25519-sha256 [preauth]
+
+RESULTAT : echange de cles hybride post-quantique mlkem768x25519-sha256 negocie avec succes.

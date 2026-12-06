@@ -1,0 +1,1062 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "SI payroll (variante B)",
+      "bom-ref": "si-root"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "bom-ref": "crypto-001",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/pki/dsn-client.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-11-16"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2027-11-16"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "False"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "dsn-client.paie.lab.local"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Groupe Lab Paie Issuing CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-3072",
+      "bom-ref": "crypto-002",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/pki/issuing-ca.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "3072"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "65537"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha384"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-05-15"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2031-11-05"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "False"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "Groupe Lab Paie Issuing CA"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Groupe Lab Paie Root CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA P-256",
+      "bom-ref": "crypto-003",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/pki/paie.lab.local.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:curve",
+          "value": "secp256r1"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-11-01"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2027-11-01"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "False"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "paie.lab.local"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Groupe Lab Paie Issuing CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-004",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/pki/prestataire.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "65537"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha1"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-12-01"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2031-01-09"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "True"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "impression.prestataire.local"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "impression.prestataire.local"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA P-384",
+      "bom-ref": "crypto-005",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/pki/root-ca.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:curve",
+          "value": "secp384r1"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha384"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2025-12-01"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2036-11-28"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "True"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "Groupe Lab Paie Root CA"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Groupe Lab Paie Root CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-006",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/pki/sirh-legacy.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "65537"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2024-09-22"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2026-10-17"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "True"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "False"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "sirh-legacy.lab.local"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Groupe Lab Paie Issuing CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-007",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/pki/wildcard-rh.crt"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "analyser_x509"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:public_exponent",
+          "value": "65537"
+        },
+        {
+          "name": "pqc:signature_algorithm",
+          "value": "sha256"
+        },
+        {
+          "name": "pqc:not_before",
+          "value": "2026-10-02"
+        },
+        {
+          "name": "pqc:not_after",
+          "value": "2028-10-01"
+        },
+        {
+          "name": "pqc:expired",
+          "value": "False"
+        },
+        {
+          "name": "pqc:self_signed",
+          "value": "False"
+        },
+        {
+          "name": "pqc:subject_cn",
+          "value": "*.rh.lab.local"
+        },
+        {
+          "name": "pqc:issuer_cn",
+          "value": "Groupe Lab Paie Issuing CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "sntrup761x25519-sha512@openssh.com",
+      "bom-ref": "crypto-008",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/ssh/sshd_config:11"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:directive",
+          "value": "KexAlgorithms"
+        },
+        {
+          "name": "pqc:valeur",
+          "value": "sntrup761x25519-sha512@openssh.com,curve25519-sha256,diffie-hellman-group16-sha512"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "chacha20-poly1305@openssh.com",
+      "bom-ref": "crypto-009",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/ssh/sshd_config:14"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:directive",
+          "value": "Ciphers"
+        },
+        {
+          "name": "pqc:valeur",
+          "value": "chacha20-poly1305@openssh.com,aes256-gcm@openssh.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "bom-ref": "crypto-010",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/ssh/ssh_host_ed25519_key"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:usage",
+          "value": "cle-hote-ssh"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-011",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/ssh/ssh_host_rsa_key"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:usage",
+          "value": "cle-hote-ssh"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "bom-ref": "crypto-012",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/ssh/authorized_keys.d/paie-ops:3"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:usage",
+          "value": "cle-autorisee"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto-013",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/ssh/authorized_keys.d/sirh-batch:3"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_ssh"
+        },
+        {
+          "name": "pqc:key_size",
+          "value": "2048"
+        },
+        {
+          "name": "pqc:usage",
+          "value": "cle-autorisee"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "CSPRNG",
+      "bom-ref": "crypto-014",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/api/auth/passwords.py:33"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "os.urandom"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "JWT None",
+      "bom-ref": "crypto-015",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/api/auth/tokens.py:19"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:jwt_alg",
+          "value": "None"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "HMAC-SHA512",
+      "bom-ref": "crypto-016",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/api/auth/tokens.py:28"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "hmac.new"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "JWT alg=none",
+      "bom-ref": "crypto-017",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/api/auth/tokens.py:36"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:algorithms",
+          "value": "['none']"
+        },
+        {
+          "name": "pqc:verify_signature_off",
+          "value": "True"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "CSPRNG",
+      "bom-ref": "crypto-018",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/api/core/crypto.py:11"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "os.urandom"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES-CBC",
+      "bom-ref": "crypto-019",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/api/core/crypto.py:24"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "Cipher"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES-CTR",
+      "bom-ref": "crypto-020",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/api/core/crypto.py:31"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "Cipher"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "clé symétrique en dur",
+      "bom-ref": "crypto-021",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/api/core/settings.py:15"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:variable",
+          "value": "SECRET_RAFRAICHISSEMENT"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "3DES-CBC",
+      "bom-ref": "crypto-022",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/api/legacy/archive.py:11"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "Cipher"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "CSPRNG",
+      "bom-ref": "crypto-023",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/api/payroll/exports.py:12"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "os.urandom"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-256",
+      "bom-ref": "crypto-024",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/paie/sceau.py:24"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "hashlib.sha256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "HMAC",
+      "bom-ref": "crypto-025",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/paie/sceau.py:33"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:appel",
+          "value": "hmac.new"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "PAdES",
+      "bom-ref": "crypto-026",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/paie/sceau.py:36"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "cryptography (AES/RSA)",
+      "bom-ref": "crypto-027",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/requirements.txt:6"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:dependance",
+          "value": "cryptography"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "pyjwt (HMAC/RSA)",
+      "bom-ref": "crypto-028",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/requirements.txt:12"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "semgrep_crypto"
+        },
+        {
+          "name": "pqc:dependance",
+          "value": "pyjwt"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3",
+      "bom-ref": "crypto-029",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/nginx/conf.d/paie.conf:7"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS 1.0",
+      "bom-ref": "crypto-030",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/nginx/conf.d/sirh-legacy.conf:7"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS 1.1",
+      "bom-ref": "crypto-031",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/nginx/conf.d/sirh-legacy.conf:7"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS 1.2",
+      "bom-ref": "crypto-032",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/nginx/conf.d/sirh-legacy.conf:7"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RC4-SHA",
+      "bom-ref": "crypto-033",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/nginx/conf.d/sirh-legacy.conf:10"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        },
+        {
+          "name": "pqc:suite_complete",
+          "value": "RC4-SHA:AES128-SHA:DES-CBC3-SHA:HIGH:!aNULL"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDHE-ECDSA-AES256-GCM-SHA384",
+      "bom-ref": "crypto-034",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/nginx/snippets/ssl-commun.conf:4"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        },
+        {
+          "name": "pqc:suite_complete",
+          "value": "ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "secp384r1",
+      "bom-ref": "crypto-035",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/nginx/snippets/ssl-commun.conf:8"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "DH",
+      "bom-ref": "crypto-036",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/nginx/snippets/ssl-commun.conf:12"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "scan_tls_lab"
+        },
+        {
+          "name": "pqc:fichier",
+          "value": "/etc/nginx/dhparam-3072.pem"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "clé réutilisée",
+      "bom-ref": "crypto-037",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/pki/dsn-client.key"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "detecter_cles_reutilisees"
+        },
+        {
+          "name": "pqc:reutilise_avec",
+          "value": "['payroll-seal.key']"
+        },
+        {
+          "name": "pqc:empreinte",
+          "value": "621043daaf7cdc0f"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "clé réutilisée",
+      "bom-ref": "crypto-038",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:emplacement",
+          "value": "data/si_payroll_B/pki/payroll-seal.key"
+        },
+        {
+          "name": "pqc:outil",
+          "value": "detecter_cles_reutilisees"
+        },
+        {
+          "name": "pqc:reutilise_avec",
+          "value": "['dsn-client.key']"
+        },
+        {
+          "name": "pqc:empreinte",
+          "value": "621043daaf7cdc0f"
+        }
+      ]
+    }
+  ]
+}
