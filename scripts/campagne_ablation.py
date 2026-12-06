@@ -1,0 +1,462 @@
+#!/usr/bin/env python3
+"""Étude d'ablation : trois configurations, N répétitions, une seule grille.
+
+Exigence §6.2 du sujet : « Trois configurations sont comparées : (a) une
+référence sans modèle de langage (outils et heuristique codée en dur) ; (b) le
+système avec un modèle exécutable sur 8 Go de mémoire ; (c) le système avec un
+second modèle de taille différente. La conclusion porte explicitement sur
+l'apport mesuré des agents. »
+
+Les trois configurations produisent le même artefact — un plan de migration en
+vagues — et sont notées par la **même** grille, dont les critères sont tirés des
+mots du sujet (§5.4 : priorités, effort estimé, dépendances ; rôle de
+l'Architecte : plan priorisé appuyé sur les standards indexés). C'est cette
+symétrie qui permet de conclure sur l'apport des agents : la référence (a) ne
+bénéficie d'aucune indulgence.
+
+La campagne est **reprenable** : une exécution dont le fichier de résultat
+existe déjà est sautée. Sur plusieurs heures de calcul, c'est ce qui permet de
+relancer après une interruption sans tout refaire.
+
+Usage :
+    uv run python scripts/campagne_ablation.py
+    uv run python scripts/campagne_ablation.py --repetitions 3 --configs a,b,c
+    nohup uv run python scripts/campagne_ablation.py > /tmp/ablation.log 2>&1 &
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import statistics
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+from pqc_copilot.agents.base import CONFIG_DEFAUT, charger_config
+from pqc_copilot.cbom import construire_cbom, inventorier_si, valider_schema
+from pqc_copilot.etat import PlanMigration, Vague
+from pqc_copilot.score_mosca import score_mosca
+
+SI_DEFAUT = "data/si_billing_A"
+DOSSIER_DEFAUT = "results/ablation"
+TRACES_DEFAUT = "traces/ablation"
+SORTIE_DEFAUT = "results/raw/ablation.json"
+STANDARDS = Path("data/standards")
+TIMEOUT_EXEC = 5400  # s : une exécution avec modèle dure ~30 min, on borne large
+
+RANG_PRIORITE = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
+
+CRITERES = {
+    "trois_vagues": "Trois vagues présentes et renseignées",
+    "priorites_coherentes": "Vagues ordonnées de la priorité la plus urgente à la moins urgente",
+    "effort_renseigne": "Effort estimé strictement positif sur chaque vague",
+    "dependances_explicites": "Dépendances renseignées sur les vagues 2 et suivantes",
+    "standard_renseigne": "Champ « standard » rempli sur chaque vague",
+    "standard_verifiable": "La référence citée désigne un document et une page réels",
+    "couverture_p0_p1": "Part des actifs P0 et P1 placés dans une vague",
+}
+
+
+# ===========================================================================
+# Lecture tolérante des structures produites par les outils
+# ===========================================================================
+
+def actifs_evalues(risque: dict | None) -> list[dict]:
+    """Extrait la liste par actif du retour de score_mosca, sans figer sa clé."""
+    if not isinstance(risque, dict):
+        return []
+    for cle in ("actifs", "details", "par_actif", "resultats", "evaluations"):
+        v = risque.get(cle)
+        if isinstance(v, list) and v and isinstance(v[0], dict):
+            return v
+    for v in risque.values():
+        if isinstance(v, list) and v and isinstance(v[0], dict) and "priorite" in v[0]:
+            return v
+    return []
+
+
+def emplacement_de(actif: dict) -> str:
+    for cle in ("emplacement", "ressource", "chemin", "fichier"):
+        if isinstance(actif.get(cle), str):
+            return actif[cle]
+    return ""
+
+
+def normaliser(texte: str) -> str:
+    return " ".join(str(texte).lower().split())
+
+
+# ===========================================================================
+# Grille de notation, commune aux trois configurations
+# ===========================================================================
+
+_PAGES_CACHE: dict[str, int | None] = {}
+
+
+def nombre_de_pages(nom_pdf: str) -> int | None:
+    """Nombre de pages d'un standard du corpus, ou None s'il est indisponible."""
+    if nom_pdf in _PAGES_CACHE:
+        return _PAGES_CACHE[nom_pdf]
+    chemin = STANDARDS / nom_pdf
+    n: int | None = None
+    if chemin.is_file():
+        try:
+            from pypdf import PdfReader
+            n = len(PdfReader(str(chemin)).pages)
+        except Exception:
+            n = None
+    _PAGES_CACHE[nom_pdf] = n
+    return n
+
+
+def reference_verifiable(reference: str) -> bool | None:
+    """La référence « source p.N » désigne-t-elle un document et une page réels ?
+
+    Renvoie None quand le corpus n'est pas disponible localement : on ne peut
+    alors ni confirmer ni infirmer, et le critère est écarté du calcul.
+    """
+    m = re.search(r"([\w\-.]+\.pdf)\s*p\.?\s*(\d+)", reference or "", re.IGNORECASE)
+    if not m:
+        return False
+    nom, page = m.group(1), int(m.group(2))
+    if not STANDARDS.is_dir():
+        return None
+    reels = {p.name.lower(): p.name for p in STANDARDS.glob("*.pdf")}
+    if nom.lower() not in reels:
+        return False
+    total = nombre_de_pages(reels[nom.lower()])
+    if total is None:
+        return None
+    return 1 <= page <= total
+
+
+def noter_plan(plan: PlanMigration | None, risque: dict | None) -> dict:
+    """Note un plan de migration selon la grille, indépendamment de son auteur."""
+    notes: dict[str, float | None] = {}
+    vagues = sorted(plan.vagues, key=lambda v: v.numero) if plan and plan.vagues else []
+
+    # 1. Trois vagues présentes et renseignées
+    completes = [v for v in vagues if (v.intitule or "").strip() and (v.action or "").strip()]
+    notes["trois_vagues"] = 1.0 if len(completes) == 3 else (
+        len(completes) / 3 if completes else 0.0)
+
+    if not vagues:
+        for cle in CRITERES:
+            notes.setdefault(cle, 0.0)
+        return {"criteres": notes, "score_pct": 0.0, "vagues": 0}
+
+    # 2. Priorités ordonnées de la plus urgente à la moins urgente
+    rangs = [RANG_PRIORITE.get(str(v.priorite).upper().strip(), 9) for v in vagues]
+    notes["priorites_coherentes"] = 1.0 if all(
+        a <= b for a, b in zip(rangs, rangs[1:])) and 9 not in rangs else 0.0
+
+    # 3. Effort estimé
+    notes["effort_renseigne"] = sum(1 for v in vagues if v.effort_jours > 0) / len(vagues)
+
+    # 4. Dépendances, attendues à partir de la deuxième vague
+    suivantes = [v for v in vagues if v.numero > 1]
+    notes["dependances_explicites"] = (
+        sum(1 for v in suivantes if v.dependances) / len(suivantes) if suivantes else 0.0)
+
+    # 5. Champ standard rempli
+    sourcees = [v for v in vagues if (v.standard or "").strip()]
+    notes["standard_renseigne"] = len(sourcees) / len(vagues)
+
+    # 6. Référence réellement vérifiable
+    if not sourcees:
+        notes["standard_verifiable"] = 0.0
+    else:
+        verdicts = [reference_verifiable(v.standard or "") for v in sourcees]
+        evaluables = [v for v in verdicts if v is not None]
+        notes["standard_verifiable"] = (
+            sum(1 for v in evaluables if v) / len(evaluables) if evaluables else None)
+
+    # 7. Couverture des actifs P0 et P1
+    urgents = [a for a in actifs_evalues(risque)
+               if str(a.get("priorite", "")).upper() in ("P0", "P1")]
+    if not urgents:
+        notes["couverture_p0_p1"] = None
+    else:
+        cites = [normaliser(x) for v in vagues for x in (v.actifs or [])]
+        texte_cites = " | ".join(cites)
+        couverts = 0
+        for a in urgents:
+            e = normaliser(emplacement_de(a))
+            if not e:
+                continue
+            fichier = e.split(" ")[0]
+            if e in texte_cites or (len(fichier) > 4 and fichier in texte_cites):
+                couverts += 1
+        notes["couverture_p0_p1"] = couverts / len(urgents)
+
+    retenues = [v for v in notes.values() if v is not None]
+    return {
+        "criteres": notes,
+        "score_pct": round(100 * sum(retenues) / len(retenues), 1) if retenues else 0.0,
+        "vagues": len(vagues),
+    }
+
+
+# ===========================================================================
+# Configuration (a) : aucun modèle de langage
+# ===========================================================================
+
+COEF_EFFORT = {1: 2.0, 2: 1.0, 3: 0.5}  # jours-homme par actif, déclaré et fixe
+
+
+def plan_heuristique(risque: dict) -> PlanMigration:
+    """Plan construit par une règle fixe à partir des priorités Mosca.
+
+    Aucune intelligence : P0 en vague 1, P1 en vague 2, P2 et P3 en vague 3 ;
+    l'effort est proportionnel au nombre d'actifs selon un coefficient déclaré ;
+    les dépendances enchaînent les vagues. Le champ « standard » reste vide :
+    sourcer une recommandation sur un passage de standard suppose une recherche
+    sémantique, donc un modèle — c'est précisément ce que la référence n'a pas.
+    """
+    groupes = {1: [], 2: [], 3: []}
+    for a in actifs_evalues(risque):
+        p = str(a.get("priorite", "")).upper()
+        cible = 1 if p == "P0" else 2 if p == "P1" else 3
+        groupes[cible].append(emplacement_de(a))
+
+    libelles = {
+        1: ("Retrait des primitives cassées", "P0",
+            "Remplacer les primitives classiquement cassées ou les secrets exposés."),
+        2: ("Migration post-quantique des asymétriques", "P1",
+            "Basculer les échanges vers ML-KEM-768 et les signatures vers ML-DSA-65."),
+        3: ("Modernisation et surveillance", "P2",
+            "Moderniser les primitives dépréciées et surveiller les actifs robustes."),
+    }
+
+    vagues = []
+    for n in (1, 2, 3):
+        actifs = [x for x in groupes[n] if x]
+        intitule, priorite, action = libelles[n]
+        vagues.append(Vague(
+            numero=n,
+            intitule=intitule,
+            priorite=priorite,
+            actifs=actifs,
+            action=action,
+            justification=f"Règle fixe : {len(actifs)} actif(s) de priorité {priorite}.",
+            standard=None,
+            effort_jours=max(1, math.ceil(len(actifs) * COEF_EFFORT[n])) if actifs else 0,
+            dependances=[] if n == 1 else [f"Vague {n - 1}"],
+        ))
+
+    total = sum(len(g) for g in groupes.values())
+    return PlanMigration(
+        synthese=(f"Plan produit sans modèle de langage : {total} actifs répartis en trois "
+                  "vagues selon leur priorité Mosca, effort proportionnel au volume."),
+        vagues=vagues,
+    )
+
+
+def executer_sans_llm(si: str) -> dict:
+    """Pipeline déterministe complet, sans le moindre appel à un modèle."""
+    depart = time.perf_counter()
+    findings = inventorier_si(si)
+    cbom = construire_cbom(findings, nom_si=f"SI {Path(si).name}")
+    try:
+        valide, _ = valider_schema(cbom)
+    except ModuleNotFoundError:
+        valide = None
+    risque = score_mosca(findings)
+    plan = plan_heuristique(risque)
+    return {
+        "duree_s": round(time.perf_counter() - depart, 2),
+        "trouvailles": len(findings),
+        "cbom_valide": valide,
+        "risque": risque,
+        "plan": plan,
+        "verdict_realisable": None,  # le Démonstrateur est un agent : la référence n'en a pas
+        "iterations": 0,
+        "echec": None,
+    }
+
+
+# ===========================================================================
+# Configurations (b) et (c) : le copilote, modèle surchargé
+# ===========================================================================
+
+def executer_avec_llm(si: str, modele: str, sortie: Path, traces: Path) -> dict:
+    """Lance une exécution unitaire du copilote dans un sous-processus."""
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    traces.parent.mkdir(parents=True, exist_ok=True)
+    commande = [sys.executable, "scripts/run_audit.py", "--auto",
+                "--si", si, "--modele", modele,
+                "--sortie", str(sortie), "--traces", str(traces)]
+    depart = time.perf_counter()
+    try:
+        proc = subprocess.run(commande, capture_output=True, text=True, timeout=TIMEOUT_EXEC)
+        echec = None if proc.returncode == 0 else (
+            (proc.stderr or proc.stdout or "").strip().splitlines()[-1:] or ["code non nul"])[0]
+    except subprocess.TimeoutExpired:
+        echec = f"dépassement de {TIMEOUT_EXEC} s"
+    duree = round(time.perf_counter() - depart, 1)
+
+    if not sortie.is_file():
+        return {"duree_s": duree, "trouvailles": 0, "cbom_valide": None, "risque": None,
+                "plan": None, "verdict_realisable": None, "iterations": 0,
+                "echec": echec or "aucun fichier de résultat produit"}
+
+    brut = json.loads(sortie.read_text(encoding="utf-8"))
+    etat = brut.get("resultat", brut)
+    plan_brut = etat.get("plan")
+    plan = PlanMigration(**plan_brut) if isinstance(plan_brut, dict) else None
+    verdict = etat.get("verdict") or {}
+    return {
+        "duree_s": brut.get("execution", {}).get("duree_s", duree),
+        "trouvailles": len(etat.get("findings") or []),
+        "cbom_valide": etat.get("cbom_valide"),
+        "risque": etat.get("analyse_risque"),
+        "plan": plan,
+        "verdict_realisable": verdict.get("plan_realisable") if isinstance(verdict, dict) else None,
+        "iterations": etat.get("iterations", 0),
+        "echec": echec,
+    }
+
+
+# ===========================================================================
+# Agrégation
+# ===========================================================================
+
+def agreger(valeurs: list[float | None]) -> dict | None:
+    retenues = [v for v in valeurs if isinstance(v, (int, float))]
+    if not retenues:
+        return None
+    moyenne = statistics.fmean(retenues)
+    return {
+        "moyenne": round(moyenne, 2),
+        "ecart_type": round(statistics.stdev(retenues), 2) if len(retenues) > 1 else 0.0,
+        "min": round(min(retenues), 2),
+        "max": round(max(retenues), 2),
+        "n": len(retenues),
+    }
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description="Étude d'ablation sur trois configurations.")
+    p.add_argument("--si", default=SI_DEFAUT, help=f"SI audité (défaut: {SI_DEFAUT})")
+    p.add_argument("--repetitions", type=int, default=3,
+                   help="répétitions par configuration (défaut: 3, minimum exigé)")
+    p.add_argument("--configs", default="a,b,c",
+                   help="configurations à exécuter (défaut: a,b,c)")
+    p.add_argument("--dossier", default=DOSSIER_DEFAUT,
+                   help=f"dossier des exécutions (défaut: {DOSSIER_DEFAUT})")
+    p.add_argument("--traces", default=TRACES_DEFAUT,
+                   help=f"dossier des journaux (défaut: {TRACES_DEFAUT})")
+    p.add_argument("--sortie", default=SORTIE_DEFAUT,
+                   help=f"résultat agrégé (défaut: {SORTIE_DEFAUT})")
+    p.add_argument("--config-yaml", default=CONFIG_DEFAUT, help="fichier de configuration")
+    p.add_argument("--refaire", action="store_true",
+                   help="réexécuter même si le fichier de résultat existe déjà")
+    args = p.parse_args()
+
+    conf = charger_config(args.config_yaml)
+    principal = conf["modele_principal"]
+    petit = conf["modeles_ablation"]["petit_8go"]
+
+    configurations = {
+        "a_sans_llm": {
+            "libelle": "(a) référence sans modèle de langage",
+            "modele": None, "digest": None,
+        },
+        "b_8go": {
+            "libelle": f"(b) copilote avec {petit['etiquette']} (machine 8 Go)",
+            "modele": petit["etiquette"], "digest": petit.get("digest"),
+        },
+        "c_16go": {
+            "libelle": f"(c) copilote avec {principal['etiquette']} (second modèle)",
+            "modele": principal["etiquette"], "digest": principal.get("digest"),
+        },
+    }
+    demandees = {f"{c.strip()}_" for c in args.configs.split(",") if c.strip()}
+    retenues = {k: v for k, v in configurations.items()
+                if any(k.startswith(d) for d in demandees)}
+    if not retenues:
+        print(f"Aucune configuration reconnue dans « {args.configs} ».")
+        return 2
+
+    dossier, dossier_traces = Path(args.dossier), Path(args.traces)
+    resultats: dict = {}
+    debut_campagne = time.perf_counter()
+
+    for cle, meta in retenues.items():
+        print(f"\n===== {meta['libelle']} =====", flush=True)
+        executions = []
+        for rep in range(1, args.repetitions + 1):
+            sortie = dossier / f"{cle}_rep{rep}.json"
+            traces = dossier_traces / f"{cle}_rep{rep}.jsonl"
+            etiquette = f"{cle} répétition {rep}/{args.repetitions}"
+
+            if meta["modele"] is None:
+                print(f"-- {etiquette} (déterministe)", flush=True)
+                brut = executer_sans_llm(args.si)
+            elif sortie.is_file() and not args.refaire:
+                print(f"-- {etiquette} : déjà fait, repris depuis {sortie}", flush=True)
+                brut = executer_avec_llm(args.si, meta["modele"], sortie, traces)
+                brut["repris"] = True
+            else:
+                print(f"-- {etiquette} : exécution ({meta['modele']})…", flush=True)
+                brut = executer_avec_llm(args.si, meta["modele"], sortie, traces)
+
+            note = noter_plan(brut["plan"], brut["risque"])
+            executions.append({
+                "repetition": rep,
+                "duree_s": brut["duree_s"],
+                "trouvailles": brut["trouvailles"],
+                "cbom_valide": brut["cbom_valide"],
+                "verdict_realisable": brut["verdict_realisable"],
+                "iterations": brut["iterations"],
+                "echec": brut["echec"],
+                "repris": brut.get("repris", False),
+                "note_plan": note,
+            })
+            etat = "ÉCHEC" if brut["echec"] else "ok"
+            print(f"   {etat} — {brut['duree_s']} s, {brut['trouvailles']} trouvaille(s), "
+                  f"plan noté {note['score_pct']} %", flush=True)
+
+        agr = {
+            "duree_s": agreger([e["duree_s"] for e in executions]),
+            "trouvailles": agreger([e["trouvailles"] for e in executions]),
+            "score_plan_pct": agreger([e["note_plan"]["score_pct"] for e in executions]),
+            "vagues": agreger([e["note_plan"]["vagues"] for e in executions]),
+            "echecs": sum(1 for e in executions if e["echec"]),
+            "criteres": {
+                c: agreger([e["note_plan"]["criteres"].get(c) for e in executions])
+                for c in CRITERES
+            },
+        }
+        resultats[cle] = {**meta, "executions": executions, "agrege": agr}
+
+    sortie_finale = Path(args.sortie)
+    sortie_finale.parent.mkdir(parents=True, exist_ok=True)
+    sortie_finale.write_text(json.dumps({
+        "campagne_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "si": args.si,
+        "repetitions": args.repetitions,
+        "duree_campagne_s": round(time.perf_counter() - debut_campagne, 1),
+        "criteres": CRITERES,
+        "configurations": resultats,
+    }, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+
+    # --- Compte rendu ---------------------------------------------------
+    print("\n===== RÉSULTAT DE L'ABLATION =====")
+    print(f"{'configuration':<22}{'durée (s)':>14}{'plan (%)':>12}{'vagues':>9}{'échecs':>8}")
+    for cle, r in resultats.items():
+        a = r["agrege"]
+        d = a["duree_s"]["moyenne"] if a["duree_s"] else 0
+        s = a["score_plan_pct"]["moyenne"] if a["score_plan_pct"] else 0
+        v = a["vagues"]["moyenne"] if a["vagues"] else 0
+        print(f"{cle:<22}{d:>14.1f}{s:>12.1f}{v:>9.1f}{a['echecs']:>8}")
+    print(f"\nAgrégé dans {sortie_finale}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

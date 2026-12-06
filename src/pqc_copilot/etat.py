@@ -21,6 +21,10 @@ class Vague(BaseModel):
     actifs: list[str] = Field(default_factory=list, description="emplacements des actifs concernés")
     action: str = Field(description="action de migration recommandée")
     justification: str = Field(description="pourquoi cette vague, à ce rang")
+    effort_jours: int = Field(default=0, description="effort estimé en jours-homme (0 = non estimé)")
+    dependances: list[str] = Field(
+        default_factory=list,
+        description="prérequis ou vagues dont celle-ci dépend (vide pour la première)")
     standard: str | None = Field(default=None, description="référence normative (FIPS/ANSSI/NIST)")
 
 
