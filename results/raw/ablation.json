@@ -1,0 +1,737 @@
+{
+  "campagne_le": "2026-12-07T11:40:33+00:00",
+  "si": "data/si_billing_A",
+  "repetitions": 3,
+  "duree_campagne_s": 6425.4,
+  "criteres": {
+    "trois_vagues": "Trois vagues présentes et renseignées",
+    "priorites_coherentes": "Vagues ordonnées de la priorité la plus urgente à la moins urgente",
+    "effort_renseigne": "Effort estimé strictement positif sur chaque vague",
+    "dependances_explicites": "Dépendances renseignées sur les vagues 2 et suivantes",
+    "standard_renseigne": "Champ « standard » rempli sur chaque vague",
+    "standard_verifiable": "La référence citée désigne un document et une page réels",
+    "couverture_p0_p1": "Part des actifs P0 et P1 placés dans une vague"
+  },
+  "configurations": {
+    "a_sans_llm": {
+      "libelle": "(a) référence sans modèle de langage",
+      "modele": null,
+      "digest": null,
+      "executions": [
+        {
+          "repetition": 1,
+          "duree_s": 0.86,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": null,
+          "iterations": 0,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 1.0,
+              "standard_renseigne": 0.0,
+              "standard_verifiable": 0.0,
+              "couverture_p0_p1": 1.0
+            },
+            "score_pct": 71.4,
+            "score_forme_pct": 80.0,
+            "score_fond_pct": 50.0,
+            "vagues": 3
+          }
+        },
+        {
+          "repetition": 2,
+          "duree_s": 0.84,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": null,
+          "iterations": 0,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 1.0,
+              "standard_renseigne": 0.0,
+              "standard_verifiable": 0.0,
+              "couverture_p0_p1": 1.0
+            },
+            "score_pct": 71.4,
+            "score_forme_pct": 80.0,
+            "score_fond_pct": 50.0,
+            "vagues": 3
+          }
+        },
+        {
+          "repetition": 3,
+          "duree_s": 0.9,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": null,
+          "iterations": 0,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 1.0,
+              "standard_renseigne": 0.0,
+              "standard_verifiable": 0.0,
+              "couverture_p0_p1": 1.0
+            },
+            "score_pct": 71.4,
+            "score_forme_pct": 80.0,
+            "score_fond_pct": 50.0,
+            "vagues": 3
+          }
+        }
+      ],
+      "agrege": {
+        "duree_s": {
+          "moyenne": 0.87,
+          "ecart_type": 0.03,
+          "min": 0.84,
+          "max": 0.9,
+          "n": 3
+        },
+        "trouvailles": {
+          "moyenne": 57.0,
+          "ecart_type": 0.0,
+          "min": 57,
+          "max": 57,
+          "n": 3
+        },
+        "score_plan_pct": {
+          "moyenne": 71.4,
+          "ecart_type": 0.0,
+          "min": 71.4,
+          "max": 71.4,
+          "n": 3
+        },
+        "score_forme_pct": {
+          "moyenne": 80.0,
+          "ecart_type": 0.0,
+          "min": 80.0,
+          "max": 80.0,
+          "n": 3
+        },
+        "score_fond_pct": {
+          "moyenne": 50.0,
+          "ecart_type": 0.0,
+          "min": 50.0,
+          "max": 50.0,
+          "n": 3
+        },
+        "vagues": {
+          "moyenne": 3.0,
+          "ecart_type": 0.0,
+          "min": 3,
+          "max": 3,
+          "n": 3
+        },
+        "executions": 3,
+        "retenues": 3,
+        "echecs": 0,
+        "criteres": {
+          "trois_vagues": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "priorites_coherentes": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "effort_renseigne": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "dependances_explicites": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "standard_renseigne": {
+            "moyenne": 0.0,
+            "ecart_type": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 3
+          },
+          "standard_verifiable": {
+            "moyenne": 0.0,
+            "ecart_type": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 3
+          },
+          "couverture_p0_p1": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          }
+        }
+      }
+    },
+    "b_8go": {
+      "libelle": "(b) copilote avec qwen3:4b (machine 8 Go)",
+      "modele": "qwen3:4b",
+      "digest": "359d7dd4bcda",
+      "executions": [
+        {
+          "repetition": 1,
+          "duree_s": 1572.4,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": true,
+          "iterations": 1,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 1.0,
+              "standard_renseigne": 1.0,
+              "standard_verifiable": 1.0,
+              "couverture_p0_p1": 0.868421052631579
+            },
+            "score_pct": 98.1,
+            "score_forme_pct": 100.0,
+            "score_fond_pct": 93.4,
+            "vagues": 3
+          }
+        },
+        {
+          "repetition": 2,
+          "duree_s": 1193.0,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": true,
+          "iterations": 1,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 1.0,
+              "standard_renseigne": 1.0,
+              "standard_verifiable": 1.0,
+              "couverture_p0_p1": 0.868421052631579
+            },
+            "score_pct": 98.1,
+            "score_forme_pct": 100.0,
+            "score_fond_pct": 93.4,
+            "vagues": 3
+          }
+        },
+        {
+          "repetition": 3,
+          "duree_s": 1371.4,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": true,
+          "iterations": 1,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 1.0,
+              "standard_renseigne": 1.0,
+              "standard_verifiable": 1.0,
+              "couverture_p0_p1": 0.868421052631579
+            },
+            "score_pct": 98.1,
+            "score_forme_pct": 100.0,
+            "score_fond_pct": 93.4,
+            "vagues": 3
+          }
+        }
+      ],
+      "agrege": {
+        "duree_s": {
+          "moyenne": 1378.93,
+          "ecart_type": 189.81,
+          "min": 1193.0,
+          "max": 1572.4,
+          "n": 3
+        },
+        "trouvailles": {
+          "moyenne": 57.0,
+          "ecart_type": 0.0,
+          "min": 57,
+          "max": 57,
+          "n": 3
+        },
+        "score_plan_pct": {
+          "moyenne": 98.1,
+          "ecart_type": 0.0,
+          "min": 98.1,
+          "max": 98.1,
+          "n": 3
+        },
+        "score_forme_pct": {
+          "moyenne": 100.0,
+          "ecart_type": 0.0,
+          "min": 100.0,
+          "max": 100.0,
+          "n": 3
+        },
+        "score_fond_pct": {
+          "moyenne": 93.4,
+          "ecart_type": 0.0,
+          "min": 93.4,
+          "max": 93.4,
+          "n": 3
+        },
+        "vagues": {
+          "moyenne": 3.0,
+          "ecart_type": 0.0,
+          "min": 3,
+          "max": 3,
+          "n": 3
+        },
+        "executions": 3,
+        "retenues": 3,
+        "echecs": 0,
+        "criteres": {
+          "trois_vagues": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "priorites_coherentes": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "effort_renseigne": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "dependances_explicites": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "standard_renseigne": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "standard_verifiable": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "couverture_p0_p1": {
+            "moyenne": 0.87,
+            "ecart_type": 0.0,
+            "min": 0.87,
+            "max": 0.87,
+            "n": 3
+          }
+        }
+      }
+    },
+    "c_16go": {
+      "libelle": "(c) copilote avec qwen3:8b (second modèle, taille différente)",
+      "modele": "qwen3:8b",
+      "digest": "500a1f067a9f",
+      "executions": [
+        {
+          "repetition": 1,
+          "duree_s": 782.7,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": true,
+          "iterations": 1,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 1.0,
+              "standard_renseigne": 1.0,
+              "standard_verifiable": 1.0,
+              "couverture_p0_p1": 0.7631578947368421
+            },
+            "score_pct": 96.6,
+            "score_forme_pct": 100.0,
+            "score_fond_pct": 88.2,
+            "vagues": 3
+          }
+        },
+        {
+          "repetition": 2,
+          "duree_s": 542.9,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": true,
+          "iterations": 1,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 1.0,
+              "standard_renseigne": 1.0,
+              "standard_verifiable": 1.0,
+              "couverture_p0_p1": 0.7368421052631579
+            },
+            "score_pct": 96.2,
+            "score_forme_pct": 100.0,
+            "score_fond_pct": 86.8,
+            "vagues": 3
+          }
+        },
+        {
+          "repetition": 3,
+          "duree_s": 554.3,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": true,
+          "iterations": 1,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 1.0,
+              "standard_renseigne": 1.0,
+              "standard_verifiable": 1.0,
+              "couverture_p0_p1": 0.7368421052631579
+            },
+            "score_pct": 96.2,
+            "score_forme_pct": 100.0,
+            "score_fond_pct": 86.8,
+            "vagues": 3
+          }
+        }
+      ],
+      "agrege": {
+        "duree_s": {
+          "moyenne": 626.63,
+          "ecart_type": 135.28,
+          "min": 542.9,
+          "max": 782.7,
+          "n": 3
+        },
+        "trouvailles": {
+          "moyenne": 57.0,
+          "ecart_type": 0.0,
+          "min": 57,
+          "max": 57,
+          "n": 3
+        },
+        "score_plan_pct": {
+          "moyenne": 96.33,
+          "ecart_type": 0.23,
+          "min": 96.2,
+          "max": 96.6,
+          "n": 3
+        },
+        "score_forme_pct": {
+          "moyenne": 100.0,
+          "ecart_type": 0.0,
+          "min": 100.0,
+          "max": 100.0,
+          "n": 3
+        },
+        "score_fond_pct": {
+          "moyenne": 87.27,
+          "ecart_type": 0.81,
+          "min": 86.8,
+          "max": 88.2,
+          "n": 3
+        },
+        "vagues": {
+          "moyenne": 3.0,
+          "ecart_type": 0.0,
+          "min": 3,
+          "max": 3,
+          "n": 3
+        },
+        "executions": 3,
+        "retenues": 3,
+        "echecs": 0,
+        "criteres": {
+          "trois_vagues": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "priorites_coherentes": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "effort_renseigne": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "dependances_explicites": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "standard_renseigne": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "standard_verifiable": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "couverture_p0_p1": {
+            "moyenne": 0.75,
+            "ecart_type": 0.02,
+            "min": 0.74,
+            "max": 0.76,
+            "n": 3
+          }
+        }
+      }
+    },
+    "d_tres_petit": {
+      "libelle": "(d) copilote avec qwen3:0.6b (configuration supplémentaire)",
+      "modele": "qwen3:0.6b",
+      "digest": "7df6b6e09427",
+      "executions": [
+        {
+          "repetition": 1,
+          "duree_s": 126.8,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": true,
+          "iterations": 1,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 0.0,
+              "standard_renseigne": 1.0,
+              "standard_verifiable": 1.0,
+              "couverture_p0_p1": 0.07894736842105263
+            },
+            "score_pct": 72.6,
+            "score_forme_pct": 80.0,
+            "score_fond_pct": 53.9,
+            "vagues": 3
+          }
+        },
+        {
+          "repetition": 2,
+          "duree_s": 115.1,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": true,
+          "iterations": 1,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 0.0,
+              "standard_renseigne": 1.0,
+              "standard_verifiable": 1.0,
+              "couverture_p0_p1": 0.07894736842105263
+            },
+            "score_pct": 72.6,
+            "score_forme_pct": 80.0,
+            "score_fond_pct": 53.9,
+            "vagues": 3
+          }
+        },
+        {
+          "repetition": 3,
+          "duree_s": 110.5,
+          "trouvailles": 57,
+          "cbom_valide": true,
+          "verdict_realisable": true,
+          "iterations": 1,
+          "echec": null,
+          "repris": false,
+          "note_plan": {
+            "criteres": {
+              "trois_vagues": 1.0,
+              "priorites_coherentes": 1.0,
+              "effort_renseigne": 1.0,
+              "dependances_explicites": 0.0,
+              "standard_renseigne": 1.0,
+              "standard_verifiable": 1.0,
+              "couverture_p0_p1": 0.07894736842105263
+            },
+            "score_pct": 72.6,
+            "score_forme_pct": 80.0,
+            "score_fond_pct": 53.9,
+            "vagues": 3
+          }
+        }
+      ],
+      "agrege": {
+        "duree_s": {
+          "moyenne": 117.47,
+          "ecart_type": 8.4,
+          "min": 110.5,
+          "max": 126.8,
+          "n": 3
+        },
+        "trouvailles": {
+          "moyenne": 57.0,
+          "ecart_type": 0.0,
+          "min": 57,
+          "max": 57,
+          "n": 3
+        },
+        "score_plan_pct": {
+          "moyenne": 72.6,
+          "ecart_type": 0.0,
+          "min": 72.6,
+          "max": 72.6,
+          "n": 3
+        },
+        "score_forme_pct": {
+          "moyenne": 80.0,
+          "ecart_type": 0.0,
+          "min": 80.0,
+          "max": 80.0,
+          "n": 3
+        },
+        "score_fond_pct": {
+          "moyenne": 53.9,
+          "ecart_type": 0.0,
+          "min": 53.9,
+          "max": 53.9,
+          "n": 3
+        },
+        "vagues": {
+          "moyenne": 3.0,
+          "ecart_type": 0.0,
+          "min": 3,
+          "max": 3,
+          "n": 3
+        },
+        "executions": 3,
+        "retenues": 3,
+        "echecs": 0,
+        "criteres": {
+          "trois_vagues": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "priorites_coherentes": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "effort_renseigne": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "dependances_explicites": {
+            "moyenne": 0.0,
+            "ecart_type": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 3
+          },
+          "standard_renseigne": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "standard_verifiable": {
+            "moyenne": 1.0,
+            "ecart_type": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 3
+          },
+          "couverture_p0_p1": {
+            "moyenne": 0.08,
+            "ecart_type": 0.0,
+            "min": 0.08,
+            "max": 0.08,
+            "n": 3
+          }
+        }
+      }
+    }
+  }
+}
