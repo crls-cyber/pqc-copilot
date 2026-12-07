@@ -59,7 +59,9 @@ cd pqc-copilot && git checkout v1.0.0
 
 ```bash
 # Depuis l'archive Zenodo, qui porte le DOI
-# DOI : <!-- À COMPLÉTER : 10.5281/zenodo.XXXXXXX -->
+# DOI : celui de la version v1.0.0, porté par la fiche de dépôt et par
+# l'enregistrement Zenodo. Un fichier archivé ne peut pas contenir l'identifiant
+# attribué à l'archive qui le contient.
 unzip pqc-copilot-v1.0.0.zip && cd pqc-copilot-v1.0.0
 ```
 
@@ -85,7 +87,18 @@ minisign -Vm SHA256SUMS -p minisign.pub
 
 Attendu : `Signature and comment signature verified`.
 
-Empreinte de la clé publique : <!-- À COMPLÉTER : empreinte minisign -->
+Clé publique, à comparer à l'œil avec `minisign.pub` :
+
+```
+RWQavveGfO3+Wp9qirUIov1LysCWK4jzbMeTGOfgv3JAkkjXyQldWMrK
+```
+
+Identifiant de clé : `5AFEED7C86F7BE1A`. La vérification peut aussi se faire
+sans le fichier :
+
+```bash
+minisign -Vm SHA256SUMS -P RWQavveGfO3+Wp9qirUIov1LysCWK4jzbMeTGOfgv3JAkkjXyQldWMrK
+```
 
 Si `minisign` n'est pas disponible : `apt install minisign` (Debian ≥ 12) ou
 [jedisct1/minisign](https://github.com/jedisct1/minisign). La clé publique est
@@ -97,7 +110,10 @@ ci-dessus se fait à l'œil, ce document faisant partie de l'archive signée.
 sha256sum pqc-copilot-v1.0.0.zip
 ```
 
-Attendu : <!-- À COMPLÉTER : SHA-256 de l'archive Zenodo -->
+L'empreinte attendue figure sur l'enregistrement Zenodo lui-même, qui la publie
+pour chaque fichier déposé. Elle ne peut pas figurer ici : ce document fait
+partie de l'archive dont il donnerait l'empreinte. La garantie d'intégrité
+interne est assurée par `SHA256SUMS` et sa signature, vérifiables hors ligne.
 
 ---
 
@@ -439,7 +455,11 @@ Un appel hors liste est refusé par le code et journalisé avec la mention
 
 ### 8.4 Intégration continue sur le tag
 
-<!-- À COMPLÉTER : https://github.com/crls-cyber/pqc-copilot/actions/runs/XXXXX -->
+L'adresse de l'exécution déclenchée par le tag `v1.0.0` figure sur la fiche de
+dépôt : elle n'existe qu'une fois le tag poussé, donc après la constitution de
+cette archive. Elle se retrouve aussi par
+`gh run list --workflow=ci.yml --branch=v1.0.0`, ou dans l'onglet *Actions* du
+dépôt, filtré sur le tag.
 
 Trois travaux : tests et couverture (seuil 70 % verrouillé), `gitleaks` sur
 l'historique complet, évaluation réduite avec publication des métriques en
