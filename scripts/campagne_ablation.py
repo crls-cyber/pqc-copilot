@@ -400,7 +400,13 @@ def lire_resultat(sortie: Path, duree: float | None, echec: str | None) -> dict:
     brut = json.loads(sortie.read_text(encoding="utf-8"))
     etat = brut.get("resultat", brut)
     plan_brut = etat.get("plan")
-    plan = PlanMigration(**plan_brut) if isinstance(plan_brut, dict) else None
+    # Un plan de repli porte zero vague, ce que le schema interdit depuis le
+    # 2026-12-07. Une relecture qui echoue signale donc un plan inexploitable, et
+    # non une erreur de lecture : le controle ci-dessous le comptera comme echec.
+    try:
+        plan = PlanMigration(**plan_brut) if isinstance(plan_brut, dict) else None
+    except Exception:
+        plan = None
     # Un sous-processus peut sortir avec le code 0 tout en ayant produit le plan de
     # repli de l'Architecte (zero vague). Mesure du 2026-12-06 : une telle
     # execution etait comptee « ok », et son 0,0 % serait entre dans la moyenne --

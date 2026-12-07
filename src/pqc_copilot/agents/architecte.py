@@ -89,7 +89,10 @@ async def architecturer(etat, outils_tous: dict, llm, journal) -> PlanMigration:
     except Exception as e:  # repli : plan minimal valide, le pipeline continue
         journal.message("Architecte", "systeme",
                         f"Generation du plan echouee ({type(e).__name__}: {e}) ; plan de repli.")
-        plan = PlanMigration(
+        # `model_construct` contourne la validation : le plan de repli porte zero
+        # vague, ce que le schema interdit desormais. Il n'est pas destine a etre
+        # valide, mais a etre reconnu comme inexploitable par le garde-fou.
+        plan = PlanMigration.model_construct(
             synthese=f"Plan indisponible (echec generation : {type(e).__name__}).",
             vagues=[])
     journal.message("Architecte", "assistant",

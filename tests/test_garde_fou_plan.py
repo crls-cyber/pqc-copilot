@@ -48,7 +48,9 @@ def _vague(numero: int) -> Vague:
 
 def _plan_de_repli() -> PlanMigration:
     """Exactement ce que produit l'Architecte quand sa generation echoue."""
-    return PlanMigration(
+    # model_construct : un plan sans vague ne valide plus le schema, et c'est
+    # precisement ce que le garde-fou doit savoir reconnaitre.
+    return PlanMigration.model_construct(
         synthese="Plan indisponible (echec generation : TimeoutError).",
         vagues=[],
     )

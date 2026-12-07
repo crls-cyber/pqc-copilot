@@ -34,7 +34,7 @@ def test_validation_refusee_arrete_l_audit():
 
 def test_validation_accordee_mais_plan_vide_arrete_l_audit():
     """Le garde-fou prime sur la validation : rien a demontrer, on sort."""
-    vide = PlanMigration(synthese="Plan indisponible.", vagues=[])
+    vide = PlanMigration.model_construct(synthese="Plan indisponible.", vagues=[])
     assert _router_validation(_etat(plan=vide, validation_humaine=True)) == "fin"
 
 

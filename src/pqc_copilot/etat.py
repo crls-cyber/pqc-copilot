@@ -33,9 +33,11 @@ class Vague(BaseModel):
     justification: str = Field(description="pourquoi cette vague, à ce rang")
     effort_jours: int = Field(
         description="effort estimé en jours-homme, entier strictement positif")
+    # Requis : la grille d'ablation note `dependances_explicites`, le schema
+    # doit donc l'exiger. Une liste vide reste legitime pour la premiere vague.
     dependances: list[str] = Field(
-        default_factory=list,
-        description="prérequis ou vagues dont celle-ci dépend (vide pour la première)")
+        description="vagues préalables, désignées par leur numéro "
+                    "(ex. [\"Vague 1\"]) ; liste vide pour la première vague")
     standard: str | None = Field(default=None, description="référence normative (FIPS/ANSSI/NIST)")
 
 
@@ -46,7 +48,19 @@ class PlanMigration(BaseModel):
     synthese: str = Field(
         description="synthèse du plan en deux phrases au plus ; ne jamais y "
                     "recopier le contexte ni les chiffres du résumé de risque")
-    vagues: list[Vague] = Field(default_factory=list)
+    # Requis, et non vide. Mesure du 2026-12-07 : `actifs` et `effort_jours`
+    # etant devenus obligatoires dans Vague, produire une vague est devenu
+    # couteux, tandis que n'en produire AUCUNE restait legal -- cette liste
+    # portait une valeur par defaut. qwen3:4b a pris cette sortie trois fois sur
+    # trois, emettant une synthese et zero vague, sans la moindre erreur.
+    #
+    # Le nombre n'est deliberement PAS fige a trois : le critere `trois_vagues`
+    # de la grille deviendrait vrai par construction, et l'ablation perdrait l'un
+    # de ses sept criteres. Le prompt demande trois vagues ; le schema exige
+    # seulement qu'il y en ait.
+    vagues: list[Vague] = Field(
+        min_length=1,
+        description="les vagues du plan, dans l'ordre ; le prompt en demande trois")
 
 
 class VerdictDemo(BaseModel):

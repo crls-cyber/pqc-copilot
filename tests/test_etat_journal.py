@@ -31,7 +31,7 @@ def test_plan_migration_valide():
         vagues=[Vague(numero=1, intitule="Signatures", priorite="P1",
                       actifs=["pki/root-ca.crt"], action="passer à ML-DSA-65",
                       justification="cassé par Shor", effort_jours=5,
-                      standard="FIPS 204")],
+                      dependances=[], standard="FIPS 204")],
     )
     assert plan.vagues[0].priorite == "P1"
     assert plan.vagues[0].standard == "FIPS 204"
