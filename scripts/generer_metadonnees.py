@@ -238,7 +238,7 @@ def description_html(licence_code: str, licence_docs: str | None) -> str:
         "systeme et une declaration d'usage de l'assistance par intelligence "
         "artificielle. L'evaluation porte sur deux systemes d'information "
         "synthetiques dotes d'une verite terrain, completee par une campagne "
-        "d'ablation comparant trois configurations.</p>"
+        "d'ablation comparant quatre configurations.</p>"
         f"<p>{phrase_licences}</p>"
         "<hr>"
         "<p><strong>Abstract.</strong> A multi-agent copilot for planning the "

@@ -74,7 +74,7 @@ laissés passer, et qui figurent au rapport :
 - La **liste des répertoires analysés** était figée, rendant invisible un
   module métier entier.
 - Les prédictions chiffrées de l'assistant se sont révélées **fausses à
-  plusieurs reprises** — rappel attendu à 56 % contre 52,9 % mesurés, durée
+  plusieurs reprises** — rappel attendu à 56 % contre 48,6 % mesurés, durée
   d'exécution annoncée à 18 minutes contre 28 à 36 réelles. Les chiffres
   publiés sont les chiffres mesurés.
 

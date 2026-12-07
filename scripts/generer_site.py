@@ -39,6 +39,61 @@ ETAT = {"critical": "#dc3c3d", "serious": "#f18a59",
 VAGUE_CLAIR = ["#1b64be", "#338ced", "#84b9f3"]
 VAGUE_SOMBRE = ["#84b9f3", "#338ced", "#1757ac"]
 
+# --- Figures publiees comme fichiers autonomes -----------------------------
+#
+# Le sujet exige des « figures regenerees par script » et l'annexe B prevoit
+# `results/figures/`. Les fragments ci-dessous sont incorpores dans le HTML ;
+# ils sont EN OUTRE ecrits en fichiers `.svg` autonomes. Deux ajouts sont
+# necessaires pour qu'ils s'affichent hors de la page : l'espace de noms XML,
+# inutile en HTML mais exige dans un fichier, et une feuille de style minimale,
+# les fragments s'appuyant sur les classes et les variables de la page.
+
+FIGURES: list[tuple[str, str]] = []
+
+
+def retenir(nom: str, fragment: str) -> str:
+    """Conserve une figure en vue de son ecriture, et la renvoie inchangee."""
+    if fragment.lstrip().startswith("<svg"):
+        FIGURES.append((nom, fragment))
+    return fragment
+
+
+def style_figure() -> str:
+    """Feuille de style minimale, batie sur les memes palettes que la page.
+
+    Les couleurs ne sont pas recopiees : elles sont lues dans les constantes
+    ci-dessus, de sorte qu'une figure autonome ne puisse pas diverger de son
+    equivalent incorpore. Le mode sombre est volontairement omis -- un fichier
+    publie doit s'afficher de la meme facon pour tout le monde.
+    """
+    s, v = SERIE_CLAIR, VAGUE_CLAIR
+    return (
+        "<style>\n"
+        "svg{background:#ffffff;"
+        "--texte:#191919;--texte-doux:#666666;--bord:#e4e4e4;"
+        f"--serie-1:{s[0]};--serie-2:{s[1]};--serie-3:{s[2]};--serie-4:{s[3]};"
+        f"--critical:{ETAT['critical']};--serious:{ETAT['serious']};"
+        f"--warning:{ETAT['warning']};--good:{ETAT['good']};"
+        f"--vague-1:{v[0]};--vague-2:{v[1]};--vague-3:{v[2]};"
+        "font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}\n"
+        ".graphe .lib{font-size:13px;fill:var(--texte);}\n"
+        ".graphe .val{font-size:13px;font-weight:600;fill:var(--texte);"
+        "dominant-baseline:middle;}\n"
+        ".graphe .dans{font-size:12px;fill:#ffffff;dominant-baseline:middle;}\n"
+        ".graphe .dans-sombre{font-size:12px;fill:#0e3d7e;dominant-baseline:middle;}\n"
+        ".graphe .axe{font-size:11px;fill:var(--texte-doux);}\n"
+        ".graphe .grille{stroke:var(--bord);stroke-width:1;}\n"
+        "</style>"
+    )
+
+
+def figure_autonome(fragment: str) -> str:
+    """Rend un fragment SVG affichable seul : espace de noms et styles inclus."""
+    svg = fragment.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+    fin_balise = svg.index(">") + 1
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            + svg[:fin_balise] + "\n" + style_figure() + svg[fin_balise:] + "\n")
+
 PRIORITES = [
     ("P0", "critical", "À retirer sans délai"),
     ("P1", "serious", "À migrer vers le post-quantique"),
@@ -484,7 +539,8 @@ def page_tableau_de_bord(cbom, detail_si, plan, origine_plan, genere_le: str) ->
         par_type[t] = par_type.get(t, 0) + 1
     donnees = [(TYPES_LISIBLES.get(t, t), n, f"serie-{i + 1}")
                for i, (t, n) in enumerate(sorted(par_type.items(), key=lambda x: -x[1]))]
-    c.append(barres_horizontales(donnees, SERIE_CLAIR, "Actifs par type"))
+    c.append(retenir("actifs-par-type.svg",
+                     barres_horizontales(donnees, SERIE_CLAIR, "Actifs par type")))
     c.append(tableau(["Type", "Actifs", "Part"],
                      [[e(lib), f'<span class="n">{n}</span>',
                        f'<span class="n">{round(100 * n / total)} %</span>' if total else "—"]
@@ -497,7 +553,9 @@ def page_tableau_de_bord(cbom, detail_si, plan, origine_plan, genere_le: str) ->
                  "données, durée de migration et horizon de la menace.</p>")
         donnees = [(f"{p} — {libelle}", int(compte_priorite.get(p, 0) or 0), role)
                    for p, role, libelle in PRIORITES]
-        c.append(barres_horizontales(donnees, list(ETAT.values()), "Actifs par priorité"))
+        c.append(retenir("actifs-par-priorite.svg",
+                         barres_horizontales(donnees, list(ETAT.values()),
+                                             "Actifs par priorité")))
         c.append(tableau(["Priorité", "Signification", "Actifs"],
                          [[f'<span class="pastille" style="background:var(--{role})"></span>{e(p)}',
                            e(libelle), f'<span class="n">{int(compte_priorite.get(p, 0) or 0)}</span>']
@@ -510,7 +568,7 @@ def page_tableau_de_bord(cbom, detail_si, plan, origine_plan, genere_le: str) ->
     if plan and plan.get("vagues"):
         c.append(f'<p>{e(plan.get("synthese", ""))}</p>')
         c.append(f'<p class="chapeau">Source : {e(origine_plan)}.</p>')
-        c.append(gantt(plan["vagues"]))
+        c.append(retenir("gantt-vagues.svg", gantt(plan["vagues"])))
         rangees = []
         for v in plan["vagues"]:
             if not isinstance(v, dict):
@@ -569,10 +627,22 @@ def main() -> int:
         page_tableau_de_bord(cbom, detail, plan, origine or "—", genere_le), encoding="utf-8")
     (args.sortie / ".nojekyll").write_text("", encoding="utf-8")
 
+    # Les figures sont ecrites APRES le tableau de bord, qui est ce qui les
+    # produit. Un `.svg` par figure, regenere a chaque execution.
+    dossier_figures = racine / "results" / "figures"
+    dossier_figures.mkdir(parents=True, exist_ok=True)
+    for nom, fragment in FIGURES:
+        (dossier_figures / nom).write_text(figure_autonome(fragment), encoding="utf-8")
+
     print(f"Site écrit dans {args.sortie}/")
     print(f"  index.html            page de résultats (§6.7)")
     print(f"  tableau-de-bord.html  tableau de bord et Gantt (§5.5, §5.4)")
     print(f"  plan : {origine or 'aucun'}")
+    if FIGURES:
+        print(f"Figures écrites dans {dossier_figures}/ : "
+              + ", ".join(nom for nom, _ in FIGURES))
+    else:
+        print("Aucune figure produite : le tableau de bord n'a pas de données.")
     if not cbom:
         print(f"  ⚠ CBOM introuvable (out/cbom_{args.si}.json) : tableau de bord incomplet")
     if not ablation:

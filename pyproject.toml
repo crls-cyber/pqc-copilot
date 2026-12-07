@@ -12,7 +12,6 @@ requires-python = ">=3.12"
 dependencies = [
     "cryptography>=50.0.2",
     "cyclonedx-python-lib[json-validation]>=11.13.0",
-    "fonttools>=4.69.1",
     "langchain-mcp-adapters>=0.3.2",
     "langchain-ollama>=1.2.0",
     "langgraph>=1.2.24",
