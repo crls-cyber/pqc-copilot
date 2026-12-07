@@ -45,7 +45,7 @@ regénéré.
 La campagne d'ablation, plus longue, se lance à part :
 
 ```bash
-make ablation          # quatre configurations × trois répétitions (plusieurs heures)
+make ablation          # quatre configurations × trois répétitions (1 h 47 mesurées)
 ```
 
 ### Prérequis
@@ -54,6 +54,10 @@ Python 3.12 (installé par `uv`), Docker, OpenSSL ≥ 3.5 pour le démonstrateur
 OpenSSH ≥ 9.9 pour la démonstration d'échange de clés hybride. Aucune API
 distante, aucun abonnement : les quatre modèles sont locaux et servis par
 Ollama.
+
+`make rapport`, qui rend le rapport technique en PDF, demande en plus `pandoc`
+et `weasyprint`. Cette cible **ne fait pas partie de `make reproduce`** :
+auditer le projet n'exige ni l'un ni l'autre.
 
 ---
 
@@ -141,7 +145,8 @@ uv run pytest --cov=pqc_copilot --cov-report=term          # 71 %
 | [`docs/MODELE_DE_MENACE.md`](docs/MODELE_DE_MENACE.md) | Analyse STRIDE du copilote lui-même |
 | [`AUDIT.md`](AUDIT.md) | Procédure de vérification et tolérances |
 | [`AI_USAGE.md`](AI_USAGE.md) | Déclaration d'usage d'outils d'IA générative |
-| [`docs/rapport.pdf`](docs/rapport.pdf) | Rapport technique |
+| [`docs/rapport.pdf`](docs/rapport.pdf) | Rapport technique, 20 pages |
+| [`SHA256SUMS`](SHA256SUMS) · [`.minisig`](SHA256SUMS.minisig) · [`minisign.pub`](minisign.pub) | Empreintes de tous les fichiers suivis, leur signature et la clé publique |
 
 ---
 

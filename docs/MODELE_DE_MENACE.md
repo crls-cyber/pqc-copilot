@@ -114,8 +114,8 @@ exception levée par un outil est journalisée et convertie en un message
 
 **Évaluation.** `tests/test_robustesse.py` contient cinq tests d'injection de
 fautes, dont un qui fait lever une exception à un outil et vérifie que
-`boucle_outils` poursuit son exécution. Les quatre-vingt-douze tests de la
-suite passent en intégration continue.
+`boucle_outils` poursuit son exécution. Les cent vingt-huit tests de la suite
+passent en intégration continue.
 
 **Risque résiduel.** Un outil qui renverrait un résultat **plausible mais
 faux** — et non malformé — ne serait pas détecté par ces mécanismes. C'est
@@ -229,9 +229,10 @@ Couvert par T-01 et T-03. Un point d'infrastructure s'y ajoute :
 | Journal JSONL horodaté, un par exécution | T-08 | `--afficher-traces` |
 | `.gitignore` orienté secrets | T-09, T-10 | Aucun secret dans l'historique |
 
-**Quatre tests de la suite** couvrent directement des contre-mesures de ce
-modèle : échec d'outil, dépassement de délai, et repli des deux agents à
-sortie structurée.
+**Cinq tests de la suite** couvrent directement des contre-mesures de ce
+modèle : dépassement de délai, appel borné qui aboutit, échec d'outil, et repli
+de chacun des deux agents à sortie structurée. Ils sont réunis dans
+`tests/test_robustesse.py` et n'exigent aucun modèle de langage.
 
 ---
 
@@ -244,8 +245,6 @@ principale contre T-01 est une propriété de conception, lisible dans le code e
 dans les traces, mais elle n'a pas été éprouvée par un jeu de SI piégés. C'est
 la limite la plus sérieuse de ce modèle de menaces, et le sujet n° 9 du recueil
 est précisément consacré à cet exercice.
-
-**gitleaks n'est pas en intégration continue**, alors que le §7 l'exige.
 
 **Le journal n'est pas signé.** Il établit ce qui s'est passé, il ne prouve pas
 qu'il n'a pas été réécrit.
