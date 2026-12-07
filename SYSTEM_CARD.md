@@ -97,19 +97,19 @@ régénérées localement et ne sont jamais versionnées.
 | | Variante A (développement) | Variante B (non vue) |
 |---|---|---|
 | Actifs plantés | 54, dont 14 cachés | 70, dont 15 cachés |
-| Trouvailles | 57 | 38 |
-| Rappel | 100 % | 52,9 % |
+| Trouvailles | 57 | 35 |
+| Rappel | 100 % | 48,6 % |
 | Rappel sur actifs cachés | 100 % | 40,0 % |
-| Précision | 94,7 % | 97,4 % |
+| Précision | 94,7 % | 97,1 % |
 | CBOM validé au schéma 1.6 | oui | oui |
 
 ### Coût du post-quantique
 
 | Grandeur | Classique | Post-quantique | Rapport |
 |---|---|---|---|
-| Signature | ECDSA P-256 : 71 o | ML-DSA-65 : 3 309 o | ×46,6 |
+| Signature | ECDSA P-256 : 71 o | ML-DSA-65 : 3 309 o | ×46,8 |
 | Clé d'échange | X25519 : 44 o | ML-KEM-768 : 1 206 o | ×27,4 |
-| Certificat | ECDSA : 395 o | ML-DSA-65 : 5 520 o | ×14,0 |
+| Certificat | ECDSA : 396 o | ML-DSA-65 : 5 520 o | ×13,9 |
 | Message `Certificate` | — | chaîne à trois niveaux : 11 144 o | ×2,0 |
 | Débit de poignée de main | — | — | −23,6 % ± 1,7 |
 
@@ -120,7 +120,7 @@ Toutes les mesures variables sont répétées trois fois et publiées avec leur
 
 ### Étude d'ablation
 
-> **Section à compléter** : la campagne des trois configurations tourne au
+> **Section à compléter** : la campagne des quatre configurations tourne au
 > moment de la rédaction. Les résultats seront repris de
 > `results/raw/ablation.json`.
 
@@ -136,8 +136,8 @@ barre que les agents doivent franchir.
 ## 5. Limites connues
 
 **L'inventaire généralise mal.** Sur un système d'information non vu pendant le
-développement, le rappel tombe de 100 % à 52,9 %, tandis que la précision se
-maintient à 97,4 %. Autrement dit : ce que l'outil reconnaît, il le qualifie
+développement, le rappel tombe de 100 % à 48,6 %, tandis que la précision se
+maintient à 97,1 %. Autrement dit : ce que l'outil reconnaît, il le qualifie
 correctement ; ce qu'il ne connaît pas, il l'ignore **en silence**. C'est le
 comportement le plus dangereux des deux, car il produit un CBOM d'apparence
 propre sur un périmètre amputé.
@@ -202,7 +202,7 @@ Validé le 1er décembre depuis un `git clone` dans un répertoire neuf.
 
 | | Valeur |
 |---|---|
-| Durée, partie déterministe | 7 min 54 |
+| Durée | <!-- À COMPLÉTER : mesure sous `/usr/bin/time -v make reproduce`, l'ancienne valeur ne couvrant que la partie déterministe. --> |
 | Machine de référence | Debian 13.7, 4 vCPU, 15,6 Go de mémoire |
 | OpenSSL | 3.5.7 sur l'hôte, 3.5.9 dans le conteneur |
 

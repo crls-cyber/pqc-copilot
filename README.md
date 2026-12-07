@@ -37,14 +37,14 @@ regénéré.
 
 | | Valeur observée |
 |---|---|
-| Durée, partie déterministe | **7 min 54** |
+| Durée | <!-- À COMPLÉTER : mesure sous `/usr/bin/time -v make reproduce`. L'ancienne valeur de 7 min 54 ne couvrait que la partie déterministe et précède l'ajout de l'audit du copilote à cette cible. --> |
 | Mémoire requise | 8 Go au minimum, 16 Go recommandés |
 | Machine de référence | Debian 13.7, 4 vCPU, 15,6 Go |
 
 La campagne d'ablation, plus longue, se lance à part :
 
 ```bash
-make ablation          # trois configurations × trois répétitions (plusieurs heures)
+make ablation          # quatre configurations × trois répétitions (plusieurs heures)
 ```
 
 ### Prérequis
@@ -79,8 +79,8 @@ cryptographique, aucun score, aucune métrique n'est confié au modèle.
 | | Variante A (développement) | Variante B (non vue) |
 |---|---|---|
 | Actifs plantés | 54, dont 14 cachés | 70, dont 15 cachés |
-| Rappel | 100 % | **52,9 %** |
-| Précision | 94,7 % | **97,4 %** |
+| Rappel | 100 % | **48,6 %** |
+| Précision | 94,7 % | **97,1 %** |
 
 Le copilote conserve sa justesse sur un système d'information qu'il n'a jamais
 vu, mais perd la moitié de son rappel. L'analyse des causes figure dans
@@ -88,7 +88,7 @@ vu, mais perd la moitié de son rappel. L'analyse des causes figure dans
 
 | Grandeur | Classique | Post-quantique | Rapport |
 |---|---|---|---|
-| Signature | ECDSA P-256 : 71 o | ML-DSA-65 : 3 309 o | ×46,6 |
+| Signature | ECDSA P-256 : 71 o | ML-DSA-65 : 3 309 o | ×46,8 |
 | Clé d'échange | X25519 : 44 o | ML-KEM-768 : 1 206 o | ×27,4 |
 | Débit de poignée de main | — | — | −23,6 % ± 1,7 |
 

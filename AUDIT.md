@@ -158,14 +158,14 @@ sont entièrement déterministes. **Tout écart est une anomalie**, pas une vari
 | Rappel global, A | `resume.si_billing_A.rappel_pct` | 100,0 |
 | Rappel sur actifs cachés, A | `resume.si_billing_A.rappel_caches_pct` | 100,0 |
 | Précision, A | `resume.si_billing_A.precision_pct` | 94,7 |
-| Trouvailles, variante B | `resume.si_payroll_B.trouvailles` | 38 |
-| Composants du CBOM, B | `resume.si_payroll_B.cbom_composants` | 38 |
+| Trouvailles, variante B | `resume.si_payroll_B.trouvailles` | 35 |
+| Composants du CBOM, B | `resume.si_payroll_B.cbom_composants` | 35 |
 | CBOM valide au schéma 1.6, B | `resume.si_payroll_B.cbom_valide` | `true` |
-| Rappel global, B | `resume.si_payroll_B.rappel_pct` | 52,9 |
+| Rappel global, B | `resume.si_payroll_B.rappel_pct` | 48,6 |
 | Rappel sur actifs cachés, B | `resume.si_payroll_B.rappel_caches_pct` | 40,0 |
-| Précision, B | `resume.si_payroll_B.precision_pct` | 97,4 |
+| Précision, B | `resume.si_payroll_B.precision_pct` | 97,1 |
 
-> **La variante B n'a pas été vue pendant le développement.** Ses 52,9 % de rappel
+> **La variante B n'a pas été vue pendant le développement.** Ses 48,6 % de rappel
 > sont le résultat honnête d'un inventaire confronté à un système inconnu, et non
 > un échec de reproduction. La typologie des actifs manqués figure au §9 et dans
 > le rapport technique.
@@ -221,11 +221,11 @@ valeurs ne sont pas citées comme résultats principaux.
 
 ### 6.4 Apport des agents — dépendant du modèle
 
-<!-- À COMPLÉTER après la campagne d'ablation : tableau des trois configurations,
+<!-- À COMPLÉTER après la campagne d'ablation : tableau des quatre configurations,
      moyenne et écart-type du score de plan, nombre d'exécutions retenues et
      d'échecs, tolérance à deux écarts-types. -->
 
-Conditions expérimentales déclarées, identiques pour les trois configurations et
+Conditions expérimentales déclarées, identiques pour les quatre configurations et
 figées dans `config/experiment.yaml` : température 0, graine 42, fenêtre de
 contexte 8 192 jetons, **mode raisonnement désactivé** (`raisonnement: false`).
 
@@ -332,8 +332,8 @@ artefact.
 Ces points sont déclarés ici plutôt que découverts par l'auditeur. Le sujet
 demande que les résultats négatifs soient publiés au même titre que les succès.
 
-**Rappel de 52,9 % sur la variante non vue.** L'inventaire est *précis mais pas
-exhaustif* — 97,4 % de précision pour 52,9 % de rappel. C'est le mode de
+**Rappel de 48,6 % sur la variante non vue.** L'inventaire est *précis mais pas
+exhaustif* — 97,1 % de précision pour 48,6 % de rappel. C'est le mode de
 défaillance le plus dangereux, puisqu'il produit un CBOM d'apparence propre sur un
 périmètre amputé. Les causes sont établies une par une dans le rapport : catalogue
 fermé de primitives, formats de configuration non reconnus, et lecture partielle
