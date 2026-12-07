@@ -123,7 +123,22 @@ li { margin-bottom: 0.08em; }
 
 a { color: #1b64be; text-decoration: none; }
 
-img, svg { max-width: 100%; break-inside: avoid; }
+img, svg {
+  display: block;
+  max-width: 94%;
+  margin: 0.5em auto 0.2em;
+  break-inside: avoid;
+}
+
+/* Legende de figure : le paragraphe en italique qui suit une image. */
+p > em:only-child {
+  display: block;
+  font-size: 8.5pt;
+  color: #444444;
+  text-align: center;
+  margin: 0 auto 0.6em;
+  max-width: 88%;
+}
 
 hr {
   border: none;

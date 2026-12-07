@@ -3,7 +3,10 @@
 **Carlos FERREIRA** — Sup de Vinci — ORCID [0009-0008-7258-7185](https://orcid.org/0009-0008-7258-7185)
 
 Projet individuel n° 7 « Quantum-Ready », *Cryptographie appliquée et IA agentique*, édition 2026.
-Version v1.0.0 — dépôt `github.com/crls-cyber/…` — DOI Zenodo : *à compléter*.
+Version v1.0.0 — dépôt `github.com/crls-cyber/pqc-copilot` — DOI Zenodo de
+cette version : porté par la fiche de dépôt et par l'enregistrement Zenodo,
+un document archivé ne pouvant contenir l'identifiant attribué à l'archive qui
+le contient.
 
 Code sous licence Apache-2.0 ; documentation et données sous CC BY 4.0.
 
@@ -282,7 +285,7 @@ Les vingt-huit actifs cassés par Shor sont exposés aux deux horizons, ce qui e
 le message pédagogique central du scénario.
 
 Sur la variante B : 38 actifs, dont **8 en P0**, 18 en P1, 1 en P2 et 11 en P3 ;
-19 actifs cassés par Shor, exposés aux deux horizons également.
+20 actifs cassés par Shor, exposés aux deux horizons également.
 
 #### Crypto-agilité
 
@@ -633,9 +636,15 @@ les trois champs qui alimentent le diagramme, et dont le §8.4 raconte pourquoi
 ils étaient restés vides jusqu'au 6 décembre. Le diagramme est publié en
 `results/figures/gantt-vagues.svg`, régénéré par `make site` depuis le plan du
 passage de production, celui de `qwen3:4b` et non d'une configuration
-d'ablation. Il montre les trois vagues à l'échelle de leur effort : cinq
-jours-homme, douze, puis trois, soit vingt au total, en dépendances strictement
-séquentielles.
+d'ablation.
+
+![Feuille de route en trois vagues, engendrée depuis le plan du copilote](figures/gantt-vagues.png)
+
+*Figure 1 — Feuille de route produite par le copilote, rendue à l'échelle de
+l'effort. Les vagues s'enchaînent sans recouvrement : la deuxième démarre au
+cinquième jour-homme, la troisième au dix-septième, pour vingt jours-homme au
+total. Le diagramme est engendré depuis le plan, non dessiné à la main : les
+largeurs sont les valeurs du champ `effort_jours`.*
 
 **5. Tableau de bord HTML engendré depuis le CBOM, publié sur GitHub Pages.**
 À l'adresse `crls-cyber.github.io/pqc-copilot`. Il est *engendré*, non écrit :
@@ -808,15 +817,10 @@ l'on ne juge que sur le code de retour. C'est précisément l'erreur que nous
 avons commise, et corrigée.
 
 Cinq tests d'injection de fautes, réunis dans `tests/test_robustesse.py`,
-couvrent ces mécanismes un à un :
-
-| Test | Ce qu'il établit |
-|---|---|
-| `test_borne_leve_timeout` | un appel qui dépasse son délai devient une erreur explicite |
-| `test_borne_laisse_passer_resultat` | la borne n'altère pas un appel qui aboutit |
-| `test_boucle_outils_resiste_outil_en_echec` | un outil en échec n'interrompt pas l'agent |
-| `test_architecte_repli_sur_echec` | une génération structurée en échec produit un plan de repli |
-| `test_demonstrateur_repli_conserve_mesures` | un verdict indisponible conserve les mesures déjà prises |
+couvrent ces mécanismes un à un : un appel qui dépasse son délai devient une
+erreur explicite ; un appel qui aboutit n'est pas altéré par la borne ; un outil
+en échec n'interrompt pas l'agent ; une génération structurée en échec produit
+un plan de repli ; un verdict indisponible conserve les mesures déjà prises.
 
 Aucun ne requiert de modèle de langage : les bornes, les replis et la tolérance
 aux pannes se testent sans rien générer.
@@ -869,7 +873,7 @@ identiques sur une même machine — ce qui se vérifie dans les résultats, où
 l'écart-type est nul. Il faut en tirer la bonne conclusion : **cela ne mesure
 pas la stabilité du modèle, cela vérifie le déterminisme du dispositif.** Trois
 répétitions identiques n'établissent pas qu'un quatrième tirage donnerait le
-même score sur une autre machine ; le §7.6 montre d'ailleurs le contraire.
+même score sur une autre machine ; le §7.5 montre d'ailleurs le contraire.
 
 **Traitement des échecs.** Une exécution qui ne produit pas de plan exploitable
 est un **échec de mesure**, exclu des moyennes et compté séparément. Moyenner un
@@ -1040,7 +1044,7 @@ passage, un actif inventé fait perdre du temps et de la crédibilité.
 
 ### 6.4 Ce que la reproductibilité permet d'affirmer
 
-Le §7.6 distingue deux natures de résultat ; voici ce que cette distinction
+Le §7.5 distingue deux natures de résultat ; voici ce que cette distinction
 autorise à écrire.
 
 Les valeurs de l'inventaire, du CBOM, du score de risque et du démonstrateur
@@ -1080,21 +1084,14 @@ aux scores.
 
 ## 7. Science ouverte : reproductibilité, auditabilité et qualité logicielle
 
-### 7.1 Le principe, et ce qu'il coûte
+### 7.1 Une installation en cinq commandes, une exécution en une
 
 Le sujet pose une règle sans appel : un résultat qu'un tiers ne peut pas
-vérifier n'est pas considéré comme établi, et tout projet non reproductible
-depuis sa version archivée voit sa note plafonnée. L'auditeur doit pouvoir
-obtenir l'archive, lancer une commande, et retrouver les valeurs annoncées —
-sans échanger un mot avec l'auteur.
-
-Cette contrainte a façonné le projet davantage qu'aucune autre. Elle explique
-des choix qui, isolément, paraîtraient excessifs : la graine fixée à 42, la
-température nulle, l'omission délibérée de l'horodatage et du numéro de série
-dans le CBOM — qui le feraient changer à chaque exécution —, et la régénération
-de la PKI à graine fixe plutôt que le versionnement de clés.
-
-### 7.2 Une installation en cinq commandes, une exécution en une
+vérifier n'est pas établi. Cette contrainte a façonné le projet plus qu'aucune
+autre, et explique des choix qui paraîtraient isolément excessifs — graine fixée
+à 42, température nulle, omission délibérée de l'horodatage et du numéro de
+série dans le CBOM, régénération de la PKI à graine fixe plutôt que
+versionnement de clés.
 
 Depuis un clone vierge : cloner, installer `uv`, installer Ollama, `make
 install`, `make reproduce`. Le sujet en autorise cinq au plus ; il en faut
@@ -1131,7 +1128,7 @@ machine virtuelle, `/proc/cpuinfo` annonce la **même** fréquence dans les deux
 Reproduire les rapports ne demande rien de particulier ; reproduire les temps
 suppose de brancher la machine.
 
-### 7.3 Environnement figé
+### 7.2 Environnement figé
 
 Trois niveaux de verrouillage, du plus léger au plus strict.
 
@@ -1153,7 +1150,7 @@ pas épinglé par empreinte. Et les cibles qui bâtissent le conteneur du
 démonstrateur ne peuvent pas s'exécuter *dans* cette image, faute de Docker
 imbriqué : elles supposent Docker sur la machine hôte.
 
-### 7.4 Intégration continue
+### 7.3 Intégration continue
 
 Trois tâches indépendantes à chaque poussée.
 
@@ -1176,7 +1173,7 @@ La troisième tâche est la plus intéressante : elle rejoue une version réduit
 `make reproduce` sur une machine qui n'est pas la nôtre, et publie ses métriques.
 C'est une vérification de reproductibilité externe, exécutée à chaque poussée.
 
-### 7.5 Auditabilité
+### 7.4 Auditabilité
 
 `AUDIT.md` décrit la procédure qu'un tiers doit suivre, avec les valeurs
 attendues et leurs tolérances. `results/metrics.json` porte chaque valeur citée
@@ -1191,7 +1188,7 @@ sont portés par la fiche de dépôt et par l'enregistrement Zenodo de la versio
 `v1.0.0`, et non par ce document, qui est archivé *dans* cette version — un
 fichier ne peut pas contenir l'empreinte de l'archive qui le contient.
 
-### 7.6 Ce que la reproductibilité ne couvre pas
+### 7.5 Ce que la reproductibilité ne couvre pas
 
 Il faut distinguer deux natures de résultat, et le rapport serait malhonnête de
 les présenter sous la même garantie.
@@ -1212,7 +1209,7 @@ seulement de dire quelles valeurs sont rejouables au bit près et lesquelles ne
 le sont qu'en distribution. `AUDIT.md` déclare les secondes avec leurs
 tolérances, mesurées sur trois répétitions.
 
-### 7.7 Licences et publication
+### 7.6 Licences et publication
 
 Le code est sous **Apache-2.0**, la documentation et les données sous **CC BY
 4.0**, conformément au sujet. Les deux fichiers de licence accompagnent l'archive,
@@ -1425,7 +1422,7 @@ ce qu'il coûterait ailleurs.
 
 ### 9.4 Limites de la reproductibilité
 
-Le §7.6 les détaille : la chaîne déterministe se rejoue à l'identique sur une
+Le §7.5 les détaille : la chaîne déterministe se rejoue à l'identique sur une
 machine étrangère, la sortie du modèle non, malgré graine fixe et température
 nulle. S'y ajoute une limite d'empaquetage : le tag de l'image de base du
 conteneur n'est pas épinglé par empreinte, et les cibles qui bâtissent le

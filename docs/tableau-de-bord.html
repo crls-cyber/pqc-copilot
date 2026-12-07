@@ -98,28 +98,26 @@ code { background: var(--carte); padding: .1rem .3rem; border-radius: 3px; font-
 <h2>Feuille de route</h2>
 <p>La migration post-quantique doit prioriser l&#x27;élimination des actifs cassés par Shor et à bannir, en commençant par les plus critiques (P0) pour éviter les failles de sécurité. L&#x27;hybridation avec des algorithmes classiques (RSA, ECDSA) reste essentielle pour la transition sécurisée, conformément aux recommandations ANSSI et FIPS-204-ML-DSA.</p>
 <p class="chapeau">Source : plan produit par le copilote (qwen3:4b, passage du produit).</p>
-<svg class="graphe" viewBox="0 0 720 186" role="img" aria-label="Feuille de route en trois vagues">
-<line class="grille" x1="150" y1="18" x2="150" y2="180"/>
-<text class="axe" x="150" y="12" text-anchor="middle">0 j</text>
-<line class="grille" x1="270.0" y1="18" x2="270.0" y2="180"/>
-<text class="axe" x="270.0" y="12" text-anchor="middle">5 j</text>
-<line class="grille" x1="390.0" y1="18" x2="390.0" y2="180"/>
-<text class="axe" x="390.0" y="12" text-anchor="middle">10 j</text>
-<line class="grille" x1="510.0" y1="18" x2="510.0" y2="180"/>
-<text class="axe" x="510.0" y="12" text-anchor="middle">15 j</text>
-<line class="grille" x1="630.0" y1="18" x2="630.0" y2="180"/>
-<text class="axe" x="630.0" y="12" text-anchor="middle">20 j</text>
-<text class="lib" x="140" y="48.1" text-anchor="end">Vague 1</text>
-<rect x="151.0" y="26" width="118.0" height="34" rx="4" fill="var(--vague-1)"><title>Élimination des actifs à bannir — 5 jours-homme</title></rect>
-<text class="val" x="280.0" y="48.1">5 j</text>
-<text class="dans" x="160.0" y="48.1">Élimination </text>
-<text class="lib" x="140" y="98.1" text-anchor="end">Vague 2</text>
-<rect x="271.0" y="76" width="286.0" height="34" rx="4" fill="var(--vague-2)"><title>Transition vers l&#x27;hybridation post-quantique — 12 jours-homme</title></rect>
-<text class="val" x="568.0" y="98.1">12 j</text>
-<text class="dans" x="280.0" y="98.1">Transition vers l&#x27;hybridation post-q</text>
-<text class="lib" x="140" y="148.1" text-anchor="end">Vague 3</text>
-<rect x="559.0" y="126" width="70.0" height="34" rx="4" fill="var(--vague-3)"><title>Validation des mécanismes post-quantiques — 3 jours-homme</title></rect>
-<text class="val" x="640.0" y="148.1">3 j</text>
+<svg class="graphe" viewBox="0 0 734 223" role="img" aria-label="Feuille de route en trois vagues, à l'échelle de l'effort en jours-homme">
+<line class="grille" x1="16.0" y1="22" x2="16.0" y2="215"/>
+<text class="axe" x="16.0" y="16" text-anchor="middle">0 j</text>
+<line class="grille" x1="181.0" y1="22" x2="181.0" y2="215"/>
+<text class="axe" x="181.0" y="16" text-anchor="middle">5 j</text>
+<line class="grille" x1="346.0" y1="22" x2="346.0" y2="215"/>
+<text class="axe" x="346.0" y="16" text-anchor="middle">10 j</text>
+<line class="grille" x1="511.0" y1="22" x2="511.0" y2="215"/>
+<text class="axe" x="511.0" y="16" text-anchor="middle">15 j</text>
+<line class="grille" x1="676.0" y1="22" x2="676.0" y2="215"/>
+<text class="axe" x="676.0" y="16" text-anchor="middle">20 j</text>
+<text class="lib" x="16" y="47">Vague 1 — Élimination des actifs à bannir (P0)</text>
+<rect x="17.0" y="51" width="163.0" height="26" rx="4" fill="var(--vague-1)"><title>Élimination des actifs à bannir — 5 jours-homme</title></rect>
+<text class="val" x="191.0" y="66.6">5 j</text>
+<text class="lib" x="16" y="110">Vague 2 — Transition vers l&#x27;hybridation post-quantique (P1)</text>
+<rect x="182.0" y="114" width="394.0" height="26" rx="4" fill="var(--vague-2)"><title>Transition vers l&#x27;hybridation post-quantique — 12 jours-homme</title></rect>
+<text class="val" x="587.0" y="129.6">12 j</text>
+<text class="lib" x="16" y="173">Vague 3 — Validation des mécanismes post-quantiques (P2)</text>
+<rect x="578.0" y="177" width="97.0" height="26" rx="4" fill="var(--vague-3)"><title>Validation des mécanismes post-quantiques — 3 jours-homme</title></rect>
+<text class="val" x="686.0" y="192.6">3 j</text>
 </svg>
 <table class=""><thead><tr><th>Vague</th><th>Intitulé</th><th>Priorité</th><th>Effort estimé</th><th>Dépendances</th><th>Actifs</th><th>Référence normative</th></tr></thead><tbody><tr><td><span class="pastille" style="background:var(--vague-1)"></span>1</td><td>Élimination des actifs à bannir</td><td>P0</td><td><span class="n">5 j</span></td><td>—</td><td><span class="n">13</span></td><td>ANSSI-avis-migration-2023.pdf p.7</td></tr><tr><td><span class="pastille" style="background:var(--vague-2)"></span>2</td><td>Transition vers l&#x27;hybridation post-quantique</td><td>P1</td><td><span class="n">12 j</span></td><td>Vague 1</td><td><span class="n">17</span></td><td>ANSSI-avis-migration-2023.pdf p.3</td></tr><tr><td><span class="pastille" style="background:var(--vague-3)"></span>3</td><td>Validation des mécanismes post-quantiques</td><td>P2</td><td><span class="n">3 j</span></td><td>Vague 2</td><td><span class="n">3</span></td><td>FIPS-204-ML-DSA.pdf p.36</td></tr></tbody></table>
 <h3>Actions recommandées</h3>
@@ -128,7 +126,7 @@ code { background: var(--carte); padding: .1rem .3rem; border-radius: 3px; font-
 <p><strong>Vague 3 — Validation des mécanismes post-quantiques.</strong> Valider la sécurité des mécanismes post-quantiques en testant l&#x27;interopérabilité avec les standards ML-KEM-768 et ML-DSA-65. <span class="quoi">Les mécanismes post-quantiques doivent être vérifiés pour garantir leur résistance à Shor et Grover, conformément aux exigences de FIPS-204-ML-DSA et des références ANSSI pour la transition sécurisée.</span></p>
 <footer>
 Page générée automatiquement par <code>scripts/generer_site.py</code> à partir de
-<code>results/metrics.json</code> et du CBOM — 07/12/2026 20:53 UTC.<br>
+<code>results/metrics.json</code> et du CBOM — 07/12/2026 22:51 UTC.<br>
 Projet individuel n° 7 « Quantum-Ready ». Code sous Apache-2.0, documentation et données sous CC BY 4.0.
 </footer>
 </main>

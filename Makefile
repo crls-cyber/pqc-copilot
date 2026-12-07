@@ -30,7 +30,7 @@ MODELES := qwen3:8b qwen3:4b qwen3:0.6b nomic-embed-text:latest
 
 .PHONY: audit ablation ablation-propre help install test cov corpus modeles pki index inventaire \
         demo-build demo-certs demo-chain demo-ssh bench env metrics \
-        site audit-small reproduce reproduce-small clean
+        site rapport rapport-docx audit-small reproduce reproduce-small clean
 
 help:
 	@echo "Cibles principales :"
@@ -127,6 +127,34 @@ metrics: | $(RAW)
 site:
 	$(PY) scripts/generer_site.py --sortie docs
 
+# --- Figure du rapport : SVG engendre -> PNG, pour Word et l'impression ----
+# Le SVG de results/figures/ est l'artefact engendre ; le PNG en est le rendu,
+# car Word n'affiche pas un SVG insere par pandoc. La conversion est faite ici
+# plutot qu'a la main, pour que la figure publiee ne puisse pas diverger des
+# donnees. Sans rsvg-convert, le PNG deja versionne est conserve tel quel.
+docs/figures/gantt-vagues.png: results/figures/gantt-vagues.svg
+	@if command -v rsvg-convert >/dev/null ; then \
+	  mkdir -p docs/figures ; \
+	  rsvg-convert -w 1800 -b white -o $@ $< ; \
+	  echo ">>> $@ regenere depuis $<" ; \
+	else \
+	  echo "!! rsvg-convert absent (apt install librsvg2-bin) : $@ conserve" ; \
+	fi
+
+# --- Rapport au format Word, pour relecture et export PDF manuels ----------
+# Les styles sont ceux de Word par defaut : le document y sera plus long qu'en
+# PDF engendre, et demandera un reglage des marges et du corps.
+rapport-docx: docs/figures/gantt-vagues.png
+	@command -v pandoc >/dev/null || { echo "!! pandoc absent" ; exit 1 ; }
+	pandoc docs/rapport.md \
+	  --from=gfm --to=docx \
+	  --resource-path=docs \
+	  --metadata title="Copilote multi-agents de migration post-quantique" \
+	  --metadata lang=fr \
+	  --table-of-contents --toc-depth=2 \
+	  -o docs/rapport.docx
+	@echo ">>> docs/rapport.docx ecrit ($$(du -h docs/rapport.docx | cut -f1))"
+
 # --- Rapport technique : docs/rapport.md -> docs/rapport.pdf ---------------
 # Le sujet exige le rapport a l'adresse docs/rapport.pdf. Il est PRODUIT sur la
 # machine, et non depose a la main : la commande ci-dessous est la seule source
@@ -137,7 +165,7 @@ site:
 # PDF. Aucun moteur TeX, aucune ressource distante.
 #
 # Prerequis, une seule fois :  sudo apt-get install -y pandoc weasyprint
-rapport:
+rapport: docs/figures/gantt-vagues.png
 	@command -v pandoc     >/dev/null || { echo "!! pandoc absent : sudo apt-get install -y pandoc" ; exit 1 ; }
 	@command -v weasyprint >/dev/null || { echo "!! weasyprint absent : sudo apt-get install -y weasyprint" ; exit 1 ; }
 	pandoc docs/rapport.md \

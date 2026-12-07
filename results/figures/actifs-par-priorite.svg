@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" class="graphe" viewBox="0 0 758 152" role="img" aria-label="Actifs par priorité">
 <style>
-svg{background:#ffffff;--texte:#191919;--texte-doux:#666666;--bord:#e4e4e4;--serie-1:#257de0;--serie-2:#f47230;--serie-3:#00b894;--serie-4:#f2a600;--critical:#dc3c3d;--serious:#f18a59;--warning:#fbb315;--good:#0aac23;--vague-1:#1b64be;--vague-2:#338ced;--vague-3:#84b9f3;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
-.graphe .lib{font-size:13px;fill:var(--texte);}
-.graphe .val{font-size:13px;font-weight:600;fill:var(--texte);dominant-baseline:middle;}
+svg{background:#ffffff;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+.graphe .lib{font-size:13px;fill:#191919;}
+.graphe .val{font-size:13px;font-weight:600;fill:#191919;dominant-baseline:middle;}
 .graphe .dans{font-size:12px;fill:#ffffff;dominant-baseline:middle;}
 .graphe .dans-sombre{font-size:12px;fill:#0e3d7e;dominant-baseline:middle;}
-.graphe .axe{font-size:11px;fill:var(--texte-doux);}
-.graphe .grille{stroke:var(--bord);stroke-width:1;}
+.graphe .axe{font-size:11px;fill:#666666;}
+.graphe .grille{stroke:#e4e4e4;stroke-width:1;}
 </style>
 <text class="lib" x="258" y="26.2" text-anchor="end">P0 — À retirer sans délai</text>
-<path d="M268,8 H537.9130434782609 A4,4 0 0 1 541.9130434782609,12 V30 A4,4 0 0 1 537.9130434782609,34 H268 Z" fill="var(--critical)"><title>P0 — À retirer sans délai : 15</title></path>
+<path d="M268,8 H537.9130434782609 A4,4 0 0 1 541.9130434782609,12 V30 A4,4 0 0 1 537.9130434782609,34 H268 Z" fill="#dc3c3d"><title>P0 — À retirer sans délai : 15</title></path>
 <text class="val" x="549.9130434782609" y="26.2">15</text>
 <text class="lib" x="258" y="62.2" text-anchor="end">P1 — À migrer vers le post-quantique</text>
-<path d="M268,44 H684.0 A4,4 0 0 1 688.0,48 V66 A4,4 0 0 1 684.0,70 H268 Z" fill="var(--serious)"><title>P1 — À migrer vers le post-quantique : 23</title></path>
+<path d="M268,44 H684.0 A4,4 0 0 1 688.0,48 V66 A4,4 0 0 1 684.0,70 H268 Z" fill="#f18a59"><title>P1 — À migrer vers le post-quantique : 23</title></path>
 <text class="val" x="696.0" y="62.2">23</text>
 <text class="lib" x="258" y="98.2" text-anchor="end">P2 — À moderniser</text>
-<path d="M268,80 H300.52173913043475 A4,4 0 0 1 304.52173913043475,84 V102 A4,4 0 0 1 300.52173913043475,106 H268 Z" fill="var(--warning)"><title>P2 — À moderniser : 2</title></path>
+<path d="M268,80 H300.52173913043475 A4,4 0 0 1 304.52173913043475,84 V102 A4,4 0 0 1 300.52173913043475,106 H268 Z" fill="#fbb315"><title>P2 — À moderniser : 2</title></path>
 <text class="val" x="312.52173913043475" y="98.2">2</text>
 <text class="lib" x="258" y="134.2" text-anchor="end">P3 — Robuste, à surveiller</text>
-<path d="M268,116 H574.4347826086956 A4,4 0 0 1 578.4347826086956,120 V138 A4,4 0 0 1 574.4347826086956,142 H268 Z" fill="var(--good)"><title>P3 — Robuste, à surveiller : 17</title></path>
+<path d="M268,116 H574.4347826086956 A4,4 0 0 1 578.4347826086956,120 V138 A4,4 0 0 1 574.4347826086956,142 H268 Z" fill="#0aac23"><title>P3 — Robuste, à surveiller : 17</title></path>
 <text class="val" x="586.4347826086956" y="134.2">17</text>
 </svg>

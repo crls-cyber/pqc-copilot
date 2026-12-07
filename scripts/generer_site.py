@@ -58,41 +58,58 @@ def retenir(nom: str, fragment: str) -> str:
     return fragment
 
 
-def style_figure() -> str:
-    """Feuille de style minimale, batie sur les memes palettes que la page.
-
-    Les couleurs ne sont pas recopiees : elles sont lues dans les constantes
-    ci-dessus, de sorte qu'une figure autonome ne puisse pas diverger de son
-    equivalent incorpore. Le mode sombre est volontairement omis -- un fichier
-    publie doit s'afficher de la meme facon pour tout le monde.
-    """
+def _couleurs_litterales() -> dict[str, str]:
+    """Correspondance nom de variable CSS -> couleur litterale."""
     s, v = SERIE_CLAIR, VAGUE_CLAIR
+    c = {f"serie-{i + 1}": s[i] for i in range(4)}
+    c.update({f"vague-{i + 1}": v[i] for i in range(3)})
+    c.update(ETAT)
+    c.update({"texte": "#191919", "texte-doux": "#666666", "bord": "#e4e4e4"})
+    return c
+
+
+def style_figure() -> str:
+    """Feuille de style minimale d'une figure autonome.
+
+    Les couleurs y sont ecrites EN TOUTES LETTRES, et non en variables CSS.
+    Un navigateur resout `var(--vague-1)` ; rsvg-convert, Word et la plupart
+    des moteurs d'impression ne le font pas, et retombent sur du noir. Une
+    figure publiee doit garder ses couleurs partout, pas seulement dans un
+    navigateur. Les valeurs restent lues dans les constantes du module, de
+    sorte qu'une figure autonome ne puisse pas diverger de son equivalent
+    incorpore. Le mode sombre est volontairement omis : un fichier publie
+    s'affiche de la meme facon pour tout le monde.
+    """
+    c = _couleurs_litterales()
     return (
         "<style>\n"
-        "svg{background:#ffffff;"
-        "--texte:#191919;--texte-doux:#666666;--bord:#e4e4e4;"
-        f"--serie-1:{s[0]};--serie-2:{s[1]};--serie-3:{s[2]};--serie-4:{s[3]};"
-        f"--critical:{ETAT['critical']};--serious:{ETAT['serious']};"
-        f"--warning:{ETAT['warning']};--good:{ETAT['good']};"
-        f"--vague-1:{v[0]};--vague-2:{v[1]};--vague-3:{v[2]};"
+        f"svg{{background:#ffffff;"
         "font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}\n"
-        ".graphe .lib{font-size:13px;fill:var(--texte);}\n"
-        ".graphe .val{font-size:13px;font-weight:600;fill:var(--texte);"
+        f".graphe .lib{{font-size:13px;fill:{c['texte']};}}\n"
+        f".graphe .val{{font-size:13px;font-weight:600;fill:{c['texte']};"
         "dominant-baseline:middle;}\n"
         ".graphe .dans{font-size:12px;fill:#ffffff;dominant-baseline:middle;}\n"
         ".graphe .dans-sombre{font-size:12px;fill:#0e3d7e;dominant-baseline:middle;}\n"
-        ".graphe .axe{font-size:11px;fill:var(--texte-doux);}\n"
-        ".graphe .grille{stroke:var(--bord);stroke-width:1;}\n"
+        f".graphe .axe{{font-size:11px;fill:{c['texte-doux']};}}\n"
+        f".graphe .grille{{stroke:{c['bord']};stroke-width:1;}}\n"
         "</style>"
     )
 
 
 def figure_autonome(fragment: str) -> str:
-    """Rend un fragment SVG affichable seul : espace de noms et styles inclus."""
+    """Rend un fragment SVG affichable seul : espace de noms, styles, couleurs.
+
+    Les `var(--nom)` du fragment sont remplaces par leur valeur litterale : ils
+    ne sont resolus que par un navigateur, et une figure exportee doit garder
+    ses couleurs dans un PDF, un document Word ou une impression.
+    """
     svg = fragment.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+    for nom, valeur in _couleurs_litterales().items():
+        svg = svg.replace(f"var(--{nom})", valeur)
     fin_balise = svg.index(">") + 1
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             + svg[:fin_balise] + "\n" + style_figure() + svg[fin_balise:] + "\n")
+
 
 PRIORITES = [
     ("P0", "critical", "À retirer sans délai"),
@@ -257,7 +274,15 @@ def barres_horizontales(donnees, couleurs_role, titre_axe="actifs") -> str:
 
 
 def gantt(vagues) -> str:
-    """Diagramme de Gantt : les vagues s'enchaînent, largeur = effort estimé."""
+    """Diagramme de Gantt : les vagues s'enchaînent, largeur = effort estimé.
+
+    L'intitulé de chaque vague est écrit **au-dessus** de sa barre, et non à
+    l'intérieur. Une barre étroite — la troisième vague n'occupe que trois
+    jours-homme sur vingt — ne peut pas contenir un intitulé de quarante
+    caractères ; le placer dessus lui donne toute la largeur de la figure et
+    supprime toute troncature. C'est ce qui rend le diagramme lisible imprimé,
+    là où une infobulle ne sert à rien.
+    """
     utiles = [v for v in vagues if isinstance(v, dict)]
     if not utiles:
         return '<p class="vide">Aucune vague exploitable.</p>'
@@ -268,51 +293,58 @@ def gantt(vagues) -> str:
                 '<code>effort_jours</code>, et une vague sans durée ne peut être '
                 'représentée sur un diagramme de Gantt.</p>')
 
-    hauteur_barre, ecart, marge_haut = 34, 16, 26
-    largeur_libelle, largeur_piste = 150, 480
-    hauteur = marge_haut + len(utiles) * (hauteur_barre + ecart) + 10
-    lignes = [f'<svg class="graphe" viewBox="0 0 {largeur_libelle + largeur_piste + 90} {hauteur}" '
-              'role="img" aria-label="Feuille de route en trois vagues">']
+    largeur_piste = 660          # la piste occupe toute la largeur utile
+    marge_gauche = 16
+    marge_haut = 34              # place pour la graduation
+    h_titre, h_barre, ecart = 17, 26, 20
+    pas = h_titre + h_barre + ecart
+    hauteur = marge_haut + len(utiles) * pas
+    largeur = marge_gauche + largeur_piste + 58   # 58 : la valeur « 12 j »
 
-    # Graduation : jours cumulés
+    lignes = [f'<svg class="graphe" viewBox="0 0 {largeur} {hauteur}" '
+              'role="img" aria-label="Feuille de route en trois vagues, '
+              'à l\'échelle de l\'effort en jours-homme">']
+
+    # Graduation : jours cumulés, du début à la fin du projet.
     for part in (0, 0.25, 0.5, 0.75, 1.0):
-        x = largeur_libelle + part * largeur_piste
-        lignes.append(f'<line class="grille" x1="{x}" y1="{marge_haut - 8}" '
-                      f'x2="{x}" y2="{hauteur - 6}"/>')
-        lignes.append(f'<text class="axe" x="{x}" y="{marge_haut - 14}" '
+        x = marge_gauche + part * largeur_piste
+        lignes.append(f'<line class="grille" x1="{x:.1f}" y1="{marge_haut - 12}" '
+                      f'x2="{x:.1f}" y2="{hauteur - 8}"/>')
+        lignes.append(f'<text class="axe" x="{x:.1f}" y="{marge_haut - 18}" '
                       f'text-anchor="middle">{round(part * total)} j</text>')
 
     debut = 0
-    y = marge_haut
     for i, (v, eff) in enumerate(zip(utiles, efforts)):
-        x = largeur_libelle + (debut / total) * largeur_piste
-        largeur = (eff / total) * largeur_piste
+        y = marge_haut + i * pas
+        x = marge_gauche + (debut / total) * largeur_piste
+        larg = (eff / total) * largeur_piste
         role = f"vague-{min(i + 1, 3)}"
         numero = v.get("numero", i + 1)
         intitule = v.get("intitule") or f"Vague {numero}"
+        priorite = v.get("priorite")
+
+        # L'intitule complet, au-dessus de sa barre, et toujours aligne au
+        # meme fer a gauche : c'est la barre qui porte le calendrier, pas le
+        # texte. L'aligner sur le depart de la barre ferait deborder la
+        # derniere vague hors de la figure, pour aucun gain de lecture.
+        etiquette = f"Vague {numero} — {intitule}"
+        if priorite:
+            etiquette += f" ({priorite})"
         lignes.append(
-            f'<text class="lib" x="{largeur_libelle - 10}" y="{y + hauteur_barre * 0.65}" '
-            f'text-anchor="end">Vague {e(numero)}</text>')
-        if largeur > 2:
+            f'<text class="lib" x="{marge_gauche}" '
+            f'y="{y + h_titre - 4}">{e(etiquette)}</text>')
+
+        y_barre = y + h_titre
+        if larg > 2:
             lignes.append(
-                f'<rect x="{x + 1}" y="{y}" width="{max(2, largeur - 2)}" height="{hauteur_barre}" '
-                f'rx="4" fill="var(--{role})"><title>{e(intitule)} — {eff} jours-homme'
-                f'</title></rect>')
+                f'<rect x="{x + 1:.1f}" y="{y_barre}" width="{max(2, larg - 2):.1f}" '
+                f'height="{h_barre}" rx="4" fill="var(--{role})">'
+                f'<title>{e(intitule)} — {eff} jours-homme</title></rect>')
         lignes.append(
-            f'<text class="val" x="{x + largeur + 10}" y="{y + hauteur_barre * 0.65}">'
-            f'{eff} j</text>')
-        # Le texte n'entre dans la barre que s'il y tient : sinon il deborde
-        # sur la valeur voisine. En dessous, l'intitule passe dans le tableau.
-        tient = int((largeur - 28) / 7.2)
-        if tient >= 8:
-            # Le troisieme pas de la rampe est clair : une encre sombre y tient
-            # le contraste, la blanche non. L'encre suit le fond, pas la serie.
-            encre = "dans-sombre" if min(i + 1, 3) == 3 else "dans"
-            lignes.append(
-                f'<text class="{encre}" x="{x + 10}" y="{y + hauteur_barre * 0.65}">'
-                f'{e(intitule[:tient])}</text>')
+            f'<text class="val" x="{x + larg + 10:.1f}" '
+            f'y="{y_barre + h_barre * 0.6:.1f}">{eff} j</text>')
         debut += eff
-        y += hauteur_barre + ecart
+
     lignes.append('</svg>')
     return "\n".join(lignes)
 

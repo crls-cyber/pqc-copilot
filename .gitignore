@@ -77,3 +77,6 @@ data/standards/index/
 
 # Intermediaire de production du rapport (pandoc -> weasyprint)
 docs/rapport.html
+
+# Intermediaire de fabrication du rapport, non livrable.
+docs/rapport.docx
