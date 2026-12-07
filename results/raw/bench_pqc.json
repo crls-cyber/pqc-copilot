@@ -1,8 +1,8 @@
 {
-  "mesure_le": "2026-12-01T20:06:33+00:00",
+  "mesure_le": "2026-12-07T20:53:01+00:00",
   "repetitions": 3,
-  "duree_s_par_configuration": 10,
-  "duree_totale_s": 191.6,
+  "duree_s_par_configuration": 20,
+  "duree_totale_s": 342.6,
   "agrege": {
     "tailles_octets": {
       "signature": {
@@ -10,12 +10,12 @@
         "SLH-DSA-192f": 35664,
         "SLH-DSA-192s": 16224,
         "ECDSA-P256": {
-          "moyenne": 70.667,
-          "ecart_type": 0.577,
+          "moyenne": 71.0,
+          "ecart_type": 1.0,
           "min": 70,
-          "max": 71,
+          "max": 72,
           "n": 3,
-          "amplitude_pct": 1.4
+          "amplitude_pct": 2.8
         },
         "RSA-2048": 256
       },
@@ -36,85 +36,88 @@
       "kem_pubkey": {
         "ML-KEM-768": 1206,
         "X25519": 44
+      },
+      "kem_chiffre": {
+        "ML-KEM-768": 1088
       }
     },
     "temps_op_us": {
       "ML-DSA-65": {
         "keygen": {
-          "moyenne": 3739.667,
-          "ecart_type": 70.238,
-          "min": 3673,
-          "max": 3813,
+          "moyenne": 4247.333,
+          "ecart_type": 379.666,
+          "min": 3961,
+          "max": 4678,
           "n": 3,
-          "amplitude_pct": 3.7
+          "amplitude_pct": 16.9
         },
         "sign": {
-          "moyenne": 4393.0,
-          "ecart_type": 149.83,
-          "min": 4233,
-          "max": 4530,
+          "moyenne": 4505.333,
+          "ecart_type": 332.401,
+          "min": 4304,
+          "max": 4889,
           "n": 3,
-          "amplitude_pct": 6.8
+          "amplitude_pct": 13.0
         },
         "verify": {
-          "moyenne": 3780.0,
-          "ecart_type": 353.586,
-          "min": 3379,
-          "max": 4047,
+          "moyenne": 3999.0,
+          "ecart_type": 319.118,
+          "min": 3675,
+          "max": 4313,
           "n": 3,
-          "amplitude_pct": 17.7
+          "amplitude_pct": 16.0
         }
       },
       "SLH-DSA-192f": {
         "keygen": {
-          "moyenne": 4542.0,
-          "ecart_type": 106.099,
-          "min": 4443,
-          "max": 4654,
+          "moyenne": 4737.667,
+          "ecart_type": 405.5,
+          "min": 4332,
+          "max": 5143,
           "n": 3,
-          "amplitude_pct": 4.6
+          "amplitude_pct": 17.1
         },
         "sign": {
-          "moyenne": 26795.0,
-          "ecart_type": 605.357,
-          "min": 26107,
-          "max": 27246,
+          "moyenne": 26170.0,
+          "ecart_type": 1410.426,
+          "min": 24731,
+          "max": 27550,
           "n": 3,
-          "amplitude_pct": 4.3
+          "amplitude_pct": 10.8
         },
         "verify": {
-          "moyenne": 4709.667,
-          "ecart_type": 305.4,
-          "min": 4363,
-          "max": 4939,
+          "moyenne": 4760.333,
+          "ecart_type": 733.259,
+          "min": 4331,
+          "max": 5607,
           "n": 3,
-          "amplitude_pct": 12.2
+          "amplitude_pct": 26.8
         }
       },
       "SLH-DSA-192s": {
         "keygen": {
-          "moyenne": 52053.0,
-          "ecart_type": 797.649,
-          "min": 51341,
-          "max": 52915,
+          "moyenne": 52232.333,
+          "ecart_type": 1540.768,
+          "min": 51308,
+          "max": 54011,
           "n": 3,
-          "amplitude_pct": 3.0
+          "amplitude_pct": 5.2
         },
         "sign": {
-          "moyenne": 514313.0,
-          "ecart_type": 3792.165,
-          "min": 510891,
-          "max": 518390,
+          "moyenne": 533740.333,
+          "ecart_type": 28104.317,
+          "min": 511535,
+          "max": 565338,
           "n": 3,
-          "amplitude_pct": 1.5
+          "amplitude_pct": 10.1
         },
         "verify": {
-          "moyenne": 4241.0,
-          "ecart_type": 568.219,
-          "min": 3833,
-          "max": 4890,
+          "moyenne": 3820.667,
+          "ecart_type": 157.176,
+          "min": 3644,
+          "max": 3945,
           "n": 3,
-          "amplitude_pct": 24.9
+          "amplitude_pct": 7.9
         }
       }
     },
@@ -126,83 +129,126 @@
     },
     "handshake_cps": {
       "ECDSA-P256_X25519": {
-        "moyenne": 2396.667,
-        "ecart_type": 53.877,
-        "min": 2347.5,
-        "max": 2454.26,
+        "moyenne": 2312.007,
+        "ecart_type": 92.615,
+        "min": 2222.9,
+        "max": 2407.77,
         "n": 3,
-        "amplitude_pct": 4.5
+        "amplitude_pct": 8.0
       },
       "ECDSA-P256_X25519MLKEM768": {
-        "moyenne": 2185.28,
-        "ecart_type": 29.174,
-        "min": 2154.51,
-        "max": 2212.54,
+        "moyenne": 2066.173,
+        "ecart_type": 76.428,
+        "min": 2006.61,
+        "max": 2152.35,
         "n": 3,
-        "amplitude_pct": 2.7
+        "amplitude_pct": 7.1
       },
       "RSA-2048_X25519": {
-        "moyenne": 2604.737,
-        "ecart_type": 24.136,
-        "min": 2576.9,
-        "max": 2619.83,
+        "moyenne": 2579.297,
+        "ecart_type": 47.727,
+        "min": 2545.48,
+        "max": 2633.89,
         "n": 3,
-        "amplitude_pct": 1.6
+        "amplitude_pct": 3.4
       },
       "ML-DSA-65_X25519": {
-        "moyenne": 1958.16,
-        "ecart_type": 34.286,
-        "min": 1925.0,
-        "max": 1993.47,
+        "moyenne": 1944.163,
+        "ecart_type": 43.188,
+        "min": 1911.62,
+        "max": 1993.16,
         "n": 3,
-        "amplitude_pct": 3.5
+        "amplitude_pct": 4.2
       },
       "ML-DSA-65_X25519MLKEM768": {
-        "moyenne": 1829.85,
-        "ecart_type": 20.648,
-        "min": 1806.23,
-        "max": 1844.47,
+        "moyenne": 1828.293,
+        "ecart_type": 22.046,
+        "min": 1803.01,
+        "max": 1843.5,
         "n": 3,
-        "amplitude_pct": 2.1
+        "amplitude_pct": 2.2
+      }
+    },
+    "handshake_latence_ms": {
+      "ECDSA-P256_X25519": {
+        "moyenne": 0.433,
+        "ecart_type": 0.018,
+        "min": 0.415,
+        "max": 0.45,
+        "n": 3,
+        "amplitude_pct": 8.1
+      },
+      "ECDSA-P256_X25519MLKEM768": {
+        "moyenne": 0.484,
+        "ecart_type": 0.017,
+        "min": 0.465,
+        "max": 0.498,
+        "n": 3,
+        "amplitude_pct": 6.8
+      },
+      "RSA-2048_X25519": {
+        "moyenne": 0.388,
+        "ecart_type": 0.007,
+        "min": 0.38,
+        "max": 0.393,
+        "n": 3,
+        "amplitude_pct": 3.4
+      },
+      "ML-DSA-65_X25519": {
+        "moyenne": 0.515,
+        "ecart_type": 0.011,
+        "min": 0.502,
+        "max": 0.523,
+        "n": 3,
+        "amplitude_pct": 4.1
+      },
+      "ML-DSA-65_X25519MLKEM768": {
+        "moyenne": 0.547,
+        "ecart_type": 0.007,
+        "min": 0.542,
+        "max": 0.555,
+        "n": 3,
+        "amplitude_pct": 2.4
       }
     },
     "surcouts": {
       "signature_mldsa65_vs_ecdsa_p256": {
-        "moyenne": 46.833,
-        "ecart_type": 0.404,
-        "min": 46.6,
+        "moyenne": 46.633,
+        "ecart_type": 0.651,
+        "min": 46.0,
         "max": 47.3,
         "n": 3,
-        "amplitude_pct": 1.5
+        "amplitude_pct": 2.8
       },
       "certificat_mldsa65_vs_ecdsa_p256": 13.9,
       "kem_mlkem768_vs_x25519": 27.4,
+      "kem_chiffre_mlkem768_vs_x25519": 24.7,
       "signature_slhdsa192f_vs_mldsa65": 10.8,
       "signature_slhdsa192s_vs_mldsa65": 4.9,
       "sign_temps_slhdsa192f_vs_mldsa65": {
-        "moyenne": 6.1,
+        "moyenne": 5.8,
         "ecart_type": 0.265,
-        "min": 5.9,
-        "max": 6.4,
+        "min": 5.6,
+        "max": 6.1,
         "n": 3,
-        "amplitude_pct": 8.2
+        "amplitude_pct": 8.6
       },
       "sign_temps_slhdsa192s_vs_mldsa65": {
-        "moyenne": 117.2,
-        "ecart_type": 4.912,
-        "min": 112.8,
-        "max": 122.5,
+        "moyenne": 119.1,
+        "ecart_type": 13.535,
+        "min": 104.6,
+        "max": 131.4,
         "n": 3,
-        "amplitude_pct": 8.3
+        "amplitude_pct": 22.5
       },
       "handshake_chaine_vs_cert_unique": 2.0,
       "handshake_debit_tout_pqc_vs_classique_pct": {
-        "moyenne": -23.633,
-        "ecart_type": 1.686,
-        "min": -24.8,
-        "max": -21.7,
+        "moyenne": -20.833,
+        "ecart_type": 3.356,
+        "min": -23.6,
+        "max": -17.1,
         "n": 3,
-        "amplitude_pct": 13.1
+        "amplitude_pct": 31.2
       }
     },
     "environnement": {

@@ -45,6 +45,16 @@ openssl genpkey -algorithm X25519     -out /tmp/x25519.key 2>/dev/null
 echo "taille.kem_pubkey.ML-KEM-768=$(openssl pkey -in /tmp/mlkem.key -pubout -outform DER 2>/dev/null | wc -c)"
 echo "taille.kem_pubkey.X25519=$(openssl pkey -in /tmp/x25519.key -pubout -outform DER 2>/dev/null | wc -c)"
 
+# Chiffre d'encapsulation : ce que le serveur renvoie reellement dans l'echange
+# hybride, et la grandeur qui grossit le plus dans un ClientHello/ServerHello.
+# X25519 n'a pas d'equivalent : ce n'est pas un KEM mais un echange Diffie-Hellman,
+# ou le pair renvoie une cle publique ephemere (deja mesuree ci-dessus).
+# Le « if » couvre une base OpenSSL sans -encap : la mesure manque alors, mais
+# le banc continue (analyser() tolere une famille absente).
+if openssl pkeyutl -encap -inkey /tmp/mlkem.key -secret /tmp/kem.sec -out /tmp/kem.ct 2>/dev/null; then
+    echo "taille.kem_chiffre.ML-KEM-768=$(wc -c < /tmp/kem.ct)"
+fi
+
 # Chaîne de certificats ML-DSA (racine -> intermediaire -> feuille), si generee
 # par gen_chain.sh. Le message Certificate du handshake = feuille + intermediaire
 # (la racine est l'ancre de confiance, non envoyee).

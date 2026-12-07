@@ -12,6 +12,8 @@ L'appariement est glouton par similarité décroissante. On en déduit :
 
 - rappel = actifs détectés / total (et rappel sur les seuls actifs cachés) ;
 - précision = trouvailles correctes / total trouvailles ;
+- les mêmes deux taux **ventilés par type d'actif** (le sujet les exige
+  « global et par type d'actif ») ;
 - la liste nominative des faux négatifs (actifs ratés) et des faux positifs.
 """
 from __future__ import annotations
@@ -124,6 +126,27 @@ def evaluer_inventaire(findings: list[CryptoFinding], verite: str | Path | list[
     def pct(num, den):
         return round(100 * num / den, 1) if den else 0.0
 
+    # Ventilation par type d'actif. L'appariement n'associe que des types
+    # identiques, donc un actif détecté et la trouvaille qui le couvre tombent
+    # toujours dans la même ligne : les deux taux restent cohérents entre eux.
+    # Les types sont pris des deux côtés, pour qu'un type entièrement manqué
+    # (rappel nul) ou entièrement inventé (précision nulle) apparaisse quand
+    # même — ce sont les deux cas qu'on veut justement voir.
+    par_type: dict[str, dict] = {}
+    for t in sorted({a["type"] for a in actifs} | {f.type for f in findings}):
+        rangs_actifs = [j for j, a in enumerate(actifs) if a["type"] == t]
+        rangs_finds = [i for i, f in enumerate(findings) if f.type == t]
+        detectes_t = sum(1 for j in rangs_actifs if j in actif_vers_finding)
+        corrects_t = sum(1 for i in rangs_finds if i in finding_vers_actif)
+        par_type[t] = {
+            "actifs_plantes": len(rangs_actifs),
+            "detectes": detectes_t,
+            "rappel_pct": pct(detectes_t, len(rangs_actifs)),
+            "trouvailles": len(rangs_finds),
+            "trouvailles_correctes": corrects_t,
+            "precision_pct": pct(corrects_t, len(rangs_finds)),
+        }
+
     return {
         "total_verite": n_verite,
         "total_caches": len(caches),
@@ -134,6 +157,7 @@ def evaluer_inventaire(findings: list[CryptoFinding], verite: str | Path | list[
         "rappel_caches_pct": pct(caches_detectes, len(caches)),
         "findings_corrects": n_corrects,
         "precision_pct": pct(n_corrects, n_find),
+        "par_type": par_type,
         "faux_negatifs": faux_negatifs,
         "faux_positifs": faux_positifs,
     }

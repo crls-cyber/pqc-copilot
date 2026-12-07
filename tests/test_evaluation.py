@@ -90,6 +90,65 @@ def test_similarite_desambigue_deux_actifs_meme_fichier():
     assert r["precision_pct"] == 100.0
 
 
+# --- ventilation par type d'actif (exigence du sujet) ----------------------
+def test_par_type_separe_les_deux_taux():
+    actifs = [
+        _vt("A1", "algorithm", "RSA-2048", "api/a.py — x"),
+        _vt("A2", "algorithm", "MD5", "api/b.py — y"),          # jamais détecté
+        _vt("C1", "certificate", "ECDSA P-256", "pki/s.crt — z"),
+    ]
+    findings = [
+        _f("algorithm", "RSA-2048", "/x/si_billing_A/api/a.py:1"),
+        _f("certificate", "ECDSA P-256", "/x/si_billing_A/pki/s.crt"),
+        _f("certificate", "RSA-4096", "/x/si_billing_A/pki/inconnu.crt"),  # bruit
+    ]
+    pt = evaluer_inventaire(findings, actifs)["par_type"]
+
+    assert pt["algorithm"]["actifs_plantes"] == 2
+    assert pt["algorithm"]["detectes"] == 1
+    assert pt["algorithm"]["rappel_pct"] == 50.0
+    assert pt["algorithm"]["precision_pct"] == 100.0      # 1 trouvaille, correcte
+
+    assert pt["certificate"]["rappel_pct"] == 100.0       # le seul certificat est vu
+    assert pt["certificate"]["trouvailles"] == 2
+    assert pt["certificate"]["precision_pct"] == 50.0     # dont une inventée
+
+
+def test_par_type_couvre_un_type_entierement_manque():
+    # un type présent dans la vérité mais dans aucune trouvaille doit apparaître
+    actifs = [_vt("P1", "protocol", "TLS 1.0", "nginx/a.conf — x")]
+    findings = [_f("algorithm", "AES-256-GCM", "/x/si_billing_A/api/z.py:1")]
+    pt = evaluer_inventaire(findings, actifs)["par_type"]
+    assert pt["protocol"]["rappel_pct"] == 0.0
+    assert pt["protocol"]["trouvailles"] == 0
+    assert pt["protocol"]["precision_pct"] == 0.0
+    # et un type inventé de toutes pièces apparaît aussi, à précision nulle
+    assert pt["algorithm"]["actifs_plantes"] == 0
+    assert pt["algorithm"]["precision_pct"] == 0.0
+
+
+def test_par_type_se_recompose_en_global():
+    actifs = [
+        _vt("A1", "algorithm", "RSA-2048", "api/a.py — x"),
+        _vt("A2", "algorithm", "MD5", "api/b.py — y"),
+        _vt("C1", "certificate", "ECDSA P-256", "pki/s.crt — z"),
+        _vt("K1", "related-crypto-material", "clé SSH", "ssh/id — w"),
+    ]
+    findings = [
+        _f("algorithm", "RSA-2048", "/x/si_billing_A/api/a.py:1"),
+        _f("certificate", "ECDSA P-256", "/x/si_billing_A/pki/s.crt"),
+        _f("protocol", "TLS 1.3", "/x/si_billing_A/nginx/t.conf:4"),
+    ]
+    r = evaluer_inventaire(findings, actifs)
+    pt = r["par_type"]
+    # Les lignes doivent sommer aux totaux globaux : c'est le garde-fou qui
+    # garantit qu'aucun actif ni aucune trouvaille n'est compté deux fois.
+    assert sum(v["actifs_plantes"] for v in pt.values()) == r["total_verite"]
+    assert sum(v["trouvailles"] for v in pt.values()) == r["total_findings"]
+    assert sum(v["detectes"] for v in pt.values()) == r["detectes"]
+    assert sum(v["trouvailles_correctes"] for v in pt.values()) == r["findings_corrects"]
+
+
 def test_rappel_caches():
     actifs = [
         _vt("H1", "algorithm", "3DES", "api/legacy/x.py — mort", vis="cache", masquage="code-mort"),

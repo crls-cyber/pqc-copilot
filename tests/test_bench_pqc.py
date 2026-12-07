@@ -18,6 +18,7 @@ taille.cert.ECDSA-P256=396
 taille.cert.RSA-2048=791
 taille.kem_pubkey.ML-KEM-768=1206
 taille.kem_pubkey.X25519=44
+taille.kem_chiffre.ML-KEM-768=1088
 taille.chaine.cert_root=5540
 taille.chaine.cert_inter=5551
 taille.chaine.cert_leaf=5593
@@ -97,12 +98,38 @@ def test_analyser_chaine_mldsa():
     assert m["surcouts"]["handshake_chaine_vs_cert_unique"] == round(11144 / 5520, 1)
 
 
+def test_analyser_taille_du_chiffre_kem():
+    m = analyser(parser_mesures(SORTIE))
+    assert m["tailles_octets"]["kem_chiffre"]["ML-KEM-768"] == 1088
+    # X25519 n'est pas un KEM : le chiffre se compare a sa cle publique ephemere
+    assert m["surcouts"]["kem_chiffre_mlkem768_vs_x25519"] == round(1088 / 44, 1)
+
+
+def test_analyser_latence_derivee_du_debit():
+    m = analyser(parser_mesures(SORTIE))
+    lat = m["handshake_latence_ms"]
+    assert lat["ECDSA-P256_X25519"] == round(1000 / 2500.0, 3)          # 0.4 ms
+    assert lat["ML-DSA-65_X25519MLKEM768"] == round(1000 / 2000.0, 3)   # 0.5 ms
+    # une latence par configuration de debit, pas une de plus
+    assert set(lat) == set(m["handshake_cps"])
+
+
+def test_analyser_latence_ignore_un_debit_nul():
+    # mesure_hs ecrit 0 quand s_time echoue : une division par zero serait fatale
+    m = analyser(parser_mesures("temps.handshake_cps.RATEE=0\n"
+                                "temps.handshake_cps.OK=500.0\n"))
+    assert m["handshake_latence_ms"] == {"OK": 2.0}
+
+
 def test_analyser_tolere_mesures_manquantes():
     # un sous-ensemble sans certains algos ne doit pas lever
     m = analyser(parser_mesures("taille.signature.ML-DSA-65=3309\n"))
     assert m["surcouts"]["signature_mldsa65_vs_ecdsa_p256"] is None
     assert m["surcouts"]["signature_slhdsa192f_vs_mldsa65"] is None
     assert m["surcouts"]["handshake_chaine_vs_cert_unique"] is None
+    assert m["surcouts"]["kem_chiffre_mlkem768_vs_x25519"] is None
     assert m["handshake_cps"] == {}
+    assert m["handshake_latence_ms"] == {}
     assert m["temps_op_us"] == {}
     assert m["chaine_octets"] == {}
+    assert m["tailles_octets"]["kem_chiffre"] == {}

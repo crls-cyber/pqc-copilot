@@ -5,10 +5,12 @@ lui-même : il pilote OpenSSL 3.5 dans le conteneur `pqc-demo` (via `mesurer.sh`
 puis parse et analyse les mesures. Trois familles :
 
 - **tailles** (déterministes, en DER) : signatures, clés publiques, certificats,
-  clés d'échange KEM — ML-DSA-65 et SLH-DSA-SHA2-192f/192s face à X25519 / ECDSA / RSA ;
+  clés d'échange KEM et **chiffrés d'encapsulation** — ML-DSA-65 et
+  SLH-DSA-SHA2-192f/192s face à X25519 / ECDSA / RSA ;
 - **temps par opération** (µs/op) : keygen, signature, vérification des schémas
   post-quantiques de signature (SLH-DSA signe bien plus lentement que ML-DSA) ;
-- **temps de handshake** (avec variance) : débit de handshake TLS 1.3 (`s_time`).
+- **temps de handshake** (avec variance) : débit de handshake TLS 1.3 (`s_time`),
+  et la **latence** qui s'en déduit.
 
 La logique de parsing et d'analyse est pure et testée ; seule la collecte
 (`collecter`) lance le conteneur.
@@ -71,12 +73,14 @@ def analyser(plat: dict) -> dict:
         "pubkey_signature": _sous_dict(plat, "taille.pubkey_sig."),
         "certificat": _sous_dict(plat, "taille.cert."),
         "kem_pubkey": _sous_dict(plat, "taille.kem_pubkey."),
+        "kem_chiffre": _sous_dict(plat, "taille.kem_chiffre."),
     }
     handshake = _sous_dict(plat, "temps.handshake_cps.")
     ops = _ops(plat)
     chaine = _sous_dict(plat, "taille.chaine.")
 
     sig, cert, kem = tailles["signature"], tailles["certificat"], tailles["kem_pubkey"]
+    chiffre = tailles["kem_chiffre"]
 
     def _op_ratio(alg_num, alg_den, op):
         return _ratio(ops.get(alg_num, {}).get(op), ops.get(alg_den, {}).get(op))
@@ -85,6 +89,10 @@ def analyser(plat: dict) -> dict:
         "signature_mldsa65_vs_ecdsa_p256": _ratio(sig.get("ML-DSA-65"), sig.get("ECDSA-P256")),
         "certificat_mldsa65_vs_ecdsa_p256": _ratio(cert.get("ML-DSA-65"), cert.get("ECDSA-P256")),
         "kem_mlkem768_vs_x25519": _ratio(kem.get("ML-KEM-768"), kem.get("X25519")),
+        # X25519 n'est pas un KEM : ce que le pair renvoie est sa cle publique
+        # ephemere. Le chiffre ML-KEM se compare donc a cette cle publique,
+        # c'est le meme role dans l'echange.
+        "kem_chiffre_mlkem768_vs_x25519": _ratio(chiffre.get("ML-KEM-768"), kem.get("X25519")),
         # SLH-DSA (hash-based) vs ML-DSA (reseau euclidien) : taille et temps de signature
         "signature_slhdsa192f_vs_mldsa65": _ratio(sig.get("SLH-DSA-192f"), sig.get("ML-DSA-65")),
         "signature_slhdsa192s_vs_mldsa65": _ratio(sig.get("SLH-DSA-192s"), sig.get("ML-DSA-65")),
@@ -99,11 +107,22 @@ def analyser(plat: dict) -> dict:
     if isinstance(base, (int, float)) and isinstance(pqc, (int, float)) and base:
         surcouts["handshake_debit_tout_pqc_vs_classique_pct"] = round(100 * (pqc - base) / base, 1)
 
+    # Latence moyenne par poignee de main. Grandeur DERIVEE, non mesuree :
+    # s_time enchaine les connexions l'une apres l'autre, donc l'inverse du
+    # debit donne le temps moyen d'une poignee de main. Publiee a part pour
+    # qu'on ne la confonde jamais avec une mesure directe.
+    latence = {
+        cle: round(1000.0 / v, 3)
+        for cle, v in handshake.items()
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v
+    }
+
     resultat = {
         "tailles_octets": tailles,
         "temps_op_us": ops,
         "chaine_octets": chaine,
         "handshake_cps": handshake,
+        "handshake_latence_ms": latence,
         "surcouts": surcouts,
     }
     if "env.openssl" in plat:
@@ -149,6 +168,9 @@ if __name__ == "__main__":
         print(f"  {alg}: {d}")
     print("=== Handshakes/seconde ===")
     for k, v in m["handshake_cps"].items():
+        print(f"  {k}: {v}")
+    print("=== Latence par poignee de main (ms, derivee du debit) ===")
+    for k, v in m["handshake_latence_ms"].items():
         print(f"  {k}: {v}")
     print("=== Surcouts post-quantique ===")
     for k, v in m["surcouts"].items():

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" class="graphe" viewBox="0 0 640 152" role="img" aria-label="Actifs par type">
+<style>
+svg{background:#ffffff;--texte:#191919;--texte-doux:#666666;--bord:#e4e4e4;--serie-1:#257de0;--serie-2:#f47230;--serie-3:#00b894;--serie-4:#f2a600;--critical:#dc3c3d;--serious:#f18a59;--warning:#fbb315;--good:#0aac23;--vague-1:#1b64be;--vague-2:#338ced;--vague-3:#84b9f3;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+.graphe .lib{font-size:13px;fill:var(--texte);}
+.graphe .val{font-size:13px;font-weight:600;fill:var(--texte);dominant-baseline:middle;}
+.graphe .dans{font-size:12px;fill:#ffffff;dominant-baseline:middle;}
+.graphe .dans-sombre{font-size:12px;fill:#0e3d7e;dominant-baseline:middle;}
+.graphe .axe{font-size:11px;fill:var(--texte-doux);}
+.graphe .grille{stroke:var(--bord);stroke-width:1;}
+</style>
+<text class="lib" x="140" y="26.2" text-anchor="end">Algorithmes</text>
+<path d="M150,8 H566.0 A4,4 0 0 1 570.0,12 V30 A4,4 0 0 1 566.0,34 H150 Z" fill="var(--serie-1)"><title>Algorithmes : 27</title></path>
+<text class="val" x="578.0" y="26.2">27</text>
+<text class="lib" x="140" y="62.2" text-anchor="end">Matériel associé</text>
+<path d="M150,44 H332.66666666666663 A4,4 0 0 1 336.66666666666663,48 V66 A4,4 0 0 1 332.66666666666663,70 H150 Z" fill="var(--serie-2)"><title>Matériel associé : 12</title></path>
+<text class="val" x="344.66666666666663" y="62.2">12</text>
+<text class="lib" x="140" y="98.2" text-anchor="end">Certificats</text>
+<path d="M150,80 H301.55555555555554 A4,4 0 0 1 305.55555555555554,84 V102 A4,4 0 0 1 301.55555555555554,106 H150 Z" fill="var(--serie-3)"><title>Certificats : 10</title></path>
+<text class="val" x="313.55555555555554" y="98.2">10</text>
+<text class="lib" x="140" y="134.2" text-anchor="end">Protocoles</text>
+<path d="M150,116 H270.44444444444446 A4,4 0 0 1 274.44444444444446,120 V138 A4,4 0 0 1 270.44444444444446,142 H150 Z" fill="var(--serie-4)"><title>Protocoles : 8</title></path>
+<text class="val" x="282.44444444444446" y="134.2">8</text>
+</svg>

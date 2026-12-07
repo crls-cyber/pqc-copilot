@@ -152,19 +152,37 @@ def taux_agilite(risque) -> float | None:
 
 
 def trouver_plan(racine: Path):
-    """Cherche un plan produit par le copilote, du plus au moins souhaitable."""
-    candidats = [racine / "results" / "ablation" / f"{c}_rep{r}.json"
-                 for c in ("c_16go", "b_8go") for r in (1, 2, 3)]
-    candidats.append(racine / "results" / "audit_resultat.json")
+    """Cherche un plan produit par le copilote, du plus au moins souhaitable.
+
+    Le passage du produit vient d'abord : c'est la configuration documentée par
+    config/experiment.yaml, celle que décrivent le rapport et la carte du
+    système. Publier à sa place le plan d'une configuration d'ablation ferait
+    dire au tableau de bord autre chose que ce que le dossier affirme.
+
+    Les résultats d'ablation ne sont qu'un repli, pour qu'une page reste
+    consultable avant tout « make reproduce ». Ils sont découverts par motif et
+    non nommés un à un : les noms de fichiers de la campagne sont historiques,
+    et un tri alphabétique place de lui-même la configuration (b) avant (c)
+    puis (d) — soit du modèle du produit au plus petit.
+
+    La source retenue est annoncée sur la page : un lecteur doit pouvoir
+    distinguer le plan du produit d'un plan d'ablation.
+    """
+    candidats = [racine / "results" / "raw" / "audit.json"]
+    candidats += sorted((racine / "results" / "ablation").glob("*_rep*.json"))
     for chemin in candidats:
         brut = lire_json(chemin)
         if not isinstance(brut, dict):
             continue
         etat = brut.get("resultat", brut)
+        if not isinstance(etat, dict):
+            continue
         plan = etat.get("plan")
         if isinstance(plan, dict) and plan.get("vagues"):
-            origine = brut.get("execution", {}).get("modele") or "copilote"
-            return plan, f"plan produit par le copilote ({origine})"
+            modele = (brut.get("execution") or {}).get("modele") or "modèle non déclaré"
+            nature = ("passage du produit" if chemin.parent.name == "raw"
+                      else f"ablation {chemin.stem}")
+            return plan, f"plan produit par le copilote ({modele}, {nature})"
     return None, None
 
 
@@ -440,11 +458,40 @@ def page_resultats(metrics: dict, ablation, genere_le: str) -> str:
     c.append(tableau(["Variante", "Actifs plantés", "Trouvailles", "Rappel",
                       "Rappel actifs cachés", "Précision", "CBOM valide"], rangees))
 
+    # Ventilation par type d'actif : le sujet demande ces deux taux « global et
+    # par type d'actif ». Les lignes sont groupees par type, les deux variantes
+    # l'une sous l'autre, pour que la comparaison saute aux yeux.
+    sources = (("si_billing_A", "A — développement"), ("si_payroll_B", "B — non vue"))
+    ventilation = {cle: (((resultats.get(cle) or {}).get("evaluation") or {})
+                         .get("par_type") or {}) for cle, _ in sources}
+    types_vus = sorted({t for pt in ventilation.values() for t in pt})
+    if types_vus:
+        c.append("<h3>Rappel et précision par type d'actif</h3>")
+        c.append("<p>Un taux global agrège des comportements très différents. Le détail par "
+                 "type montre où l'inventaire généralise et où il décroche.</p>")
+        rangees = []
+        for t in types_vus:
+            for cle, titre in sources:
+                v = ventilation[cle].get(t)
+                if not isinstance(v, dict):
+                    continue
+                rangees.append([
+                    e(TYPES_LISIBLES.get(t, t)),
+                    e(titre),
+                    f'<span class="n">{e(v.get("actifs_plantes", "—"))}</span>',
+                    f'<span class="n">{e(v.get("trouvailles", "—"))}</span>',
+                    f'<span class="n">{e(v.get("rappel_pct", "—"))} %</span>',
+                    f'<span class="n">{e(v.get("precision_pct", "—"))} %</span>',
+                ])
+        c.append(tableau(["Type d'actif", "Variante", "Actifs plantés",
+                          "Trouvailles", "Rappel", "Précision"], rangees))
+
     # Coût du post-quantique
     c.append("<h2>Coût du post-quantique</h2>")
     tailles = bench.get("tailles_octets") or {}
     sig, cert, kem = (tailles.get("signature") or {}, tailles.get("certificat") or {},
                       tailles.get("kem_pubkey") or {})
+    chiffre = tailles.get("kem_chiffre") or {}
     rangees = []
     for lib, cl, pq, ratio in (
         ("Signature", sig.get("ECDSA-P256"), sig.get("ML-DSA-65"),
@@ -453,6 +500,8 @@ def page_resultats(metrics: dict, ablation, genere_le: str) -> str:
          surcouts.get("certificat_mldsa65_vs_ecdsa_p256")),
         ("Clé d'échange", kem.get("X25519"), kem.get("ML-KEM-768"),
          surcouts.get("kem_mlkem768_vs_x25519")),
+        ("Chiffré d'encapsulation", kem.get("X25519"), chiffre.get("ML-KEM-768"),
+         surcouts.get("kem_chiffre_mlkem768_vs_x25519")),
     ):
         r = valeur(ratio)
         rangees.append([e(lib),
@@ -460,6 +509,28 @@ def page_resultats(metrics: dict, ablation, genere_le: str) -> str:
                         f'<span class="n">{e(valeur(pq) or "—")} o</span>',
                         f'<span class="n">×{e(r) if r is not None else "—"}</span>'])
     c.append(tableau(["Grandeur", "Classique", "Post-quantique", "Rapport"], rangees))
+    if chiffre:
+        c.append("<p>X25519 n'est pas un mécanisme d'encapsulation mais un échange "
+                 "Diffie-Hellman : son équivalent du chiffré est la clé publique éphémère "
+                 "que renvoie le pair, d'où la même valeur de référence sur les deux "
+                 "dernières lignes.</p>")
+
+    # Latence et débit, côte à côte. La latence est dérivée, et c'est dit.
+    cps, lat = bench.get("handshake_cps") or {}, bench.get("handshake_latence_ms") or {}
+    if lat:
+        c.append("<h3>Latence et débit de poignée de main</h3>")
+        c.append("<p>La latence est <strong>dérivée</strong> du débit et non mesurée "
+                 "séparément : <code>s_time</code> enchaîne les connexions l'une après "
+                 "l'autre, donc l'inverse du débit donne le temps moyen d'une poignée de "
+                 "main. Les trois comparaisons demandées — classique, hybride et ML-DSA — "
+                 "figurent dans ce tableau.</p>")
+        c.append(tableau(
+            ["Signature et groupe", "Poignées/s", "Latence (ms)"],
+            [[e(k.replace("_", " + ")),
+              f'<span class="n">{e(valeur(cps.get(k)) if valeur(cps.get(k)) is not None else "—")}</span>',
+              f'<span class="n">{e(valeur(lat.get(k)) if valeur(lat.get(k)) is not None else "—")}</span>']
+             for k in sorted(lat)]))
+
     if isinstance(surcouts.get("handshake_debit_tout_pqc_vs_classique_pct"), dict):
         d = surcouts["handshake_debit_tout_pqc_vs_classique_pct"]
         c.append(f'<p>Débit de poignée de main, tout post-quantique contre tout classique : '
@@ -470,9 +541,11 @@ def page_resultats(metrics: dict, ablation, genere_le: str) -> str:
     # Ablation
     c.append("<h2>Étude d'ablation</h2>")
     if isinstance(ablation, dict) and ablation.get("configurations"):
-        c.append("<p>Les trois configurations produisent le même artefact — un plan de migration "
+        c.append("<p>Les quatre configurations produisent le même artefact — un plan de migration "
                  "en vagues — et sont notées par la même grille, dont les critères sont tirés "
-                 "des termes du sujet.</p>")
+                 "des termes du sujet. La configuration sans modèle de langage sert de "
+                 "référence déterministe : c'est l'écart avec elle qui mesure l'apport des "
+                 "agents.</p>")
         rangees = []
         for cle, r in ablation["configurations"].items():
             ag = r.get("agrege", {})

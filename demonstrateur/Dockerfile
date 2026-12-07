@@ -9,7 +9,15 @@ RUN apt-get update \
 
 WORKDIR /demo
 
-# Garde-fou de build : l'image DOIT fournir OpenSSL >= 3.5, sinon on veut le savoir ici.
-RUN openssl version
+# Garde-fou de build. On ne verifie pas un numero de version mais la PROPRIETE
+# qui compte : la presence des quatre primitives que le banc mesure vraiment.
+# « openssl version » seul ne gardait rien, puisqu'il reussit quelle que soit la
+# version. Ici un grep manquant fait echouer la construction.
+RUN openssl version \
+ && openssl list -kem-algorithms       | grep -q 'ML-KEM-768' \
+ && openssl list -signature-algorithms | grep -q 'ML-DSA-65' \
+ && openssl list -signature-algorithms | grep -q 'SLH-DSA-SHA2-192f' \
+ && openssl list -signature-algorithms | grep -q 'SLH-DSA-SHA2-192s' \
+ && echo "primitives post-quantiques presentes"
 
 CMD ["bash"]

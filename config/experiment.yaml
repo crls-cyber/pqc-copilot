@@ -7,13 +7,27 @@
 # raisonnement) s'appliquent à TOUTES les configurations de l'ablation, qui ne
 # surchargent que l'étiquette — c'est ce qui fait de l'étude une ablation.
 #
-# Mesure du 2026-12-06 : qwen3:8b tenait ce rôle, mais sur quatre cœurs sans
-# accélérateur il génère à 2,64 jetons/s et dépasse la borne de 1 800 s sur la
-# sortie structurée de l'Architecte. Un auditeur qui lance `make reproduce` en
-# héritait de 34 minutes pour un plan vide. qwen3:4b boucle un audit complet en
-# environ 31 minutes. qwen3:8b reste évalué par l'ablation (configuration c).
+# Historique de ce choix, en deux temps — le second annule la raison du premier.
+#
+# 2026-12-06. qwen3:8b tenait ce rôle et échouait : l'Architecte dépassait la
+# borne de 1 800 s sur sa sortie structurée, et un auditeur qui lançait
+# `make reproduce` héritait d'un plan vide. Bascule sur qwen3:4b pour contourner.
+#
+# 2026-12-07. Le diagnostic a montré que l'échec venait de NOTRE spécification
+# et non du modèle : champs facultatifs dans le schéma, synthèse non bornée,
+# nombre de vagues non exigé par le prompt. Après correction, qwen3:8b ne
+# défaille plus du tout (626,6 s en moyenne, zéro échec sur trois répétitions).
+# La raison initiale de la bascule a donc disparu.
+#
+# qwen3:4b reste néanmoins le modèle du produit, mais pour un motif mesuré et
+# non plus par défaut : il obtient la meilleure note de plan (98,1 contre 96,3),
+# la meilleure profondeur de fond (93,4 contre 87,3), la meilleure couverture
+# des actifs urgents (0,87 contre 0,75), et c'est le seul des deux dont les
+# trois répétitions sont identiques. qwen3:8b n'a qu'un avantage, la vitesse —
+# deux fois plus rapide. Le choix suit donc le résultat de l'ablation, et non
+# la taille du modèle : c'est précisément ce que cette étude établit.
 modele_principal:
-  etiquette: "qwen3:4b"       # tient sur 8 Go ; ~31 min par audit complet
+  etiquette: "qwen3:4b"       # tient sur 8 Go ; ~26 min par audit complet
   digest: "359d7dd4bcda"
   temperature: 0              # réponse la plus déterministe possible
   graine: 42                  # seed Ollama, pour la reproductibilité
@@ -36,7 +50,7 @@ modeles_ablation:             # étude d'ablation (§6.2)
     etiquette: "qwen3:4b"
     digest: "359d7dd4bcda"
   taille_differente:          # configuration (c) : « second modèle de taille différente »
-    etiquette: "qwen3:8b"     # 6,7 Go chargés ; ses échecs sont publiés, non écartés
+    etiquette: "qwen3:8b"     # 6,7 Go chargés ; plus rapide, mais moins bon sur le fond
     digest: "500a1f067a9f"
   tres_petit_ci:              # configuration (d) et `make reproduce-small`
     etiquette: "qwen3:0.6b"

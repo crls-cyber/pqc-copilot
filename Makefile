@@ -156,7 +156,8 @@ audit: index | $(RAW)
 	  --sortie $(RAW)/audit.json --traces traces/audit.jsonl
 
 # --- Etude d'ablation (exigence §6.2) --------------------------------------
-# Trois configurations x trois repetitions, seuil minimal du sujet. Hors de
+# Quatre configurations x trois repetitions (le seuil minimal du sujet est de
+# trois configurations ; la reference sans modele de langage s'y ajoute). Hors de
 # « reproduce » : la campagne dure plusieurs heures et sa duree est annoncee
 # dans AUDIT.md. La campagne est REPRENABLE — une repetition dont le fichier de
 # resultat existe deja est reprise au lieu d'etre rejouee.

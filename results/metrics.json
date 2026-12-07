@@ -1,6 +1,8 @@
 {
-  "genere_le": "2026-12-01T20:06:34+00:00",
+  "genere_le": "2026-12-07T20:53:01+00:00",
   "sources": [
+    "results/raw/ablation.json",
+    "results/raw/audit.json",
     "results/raw/bench_pqc.json",
     "results/raw/si_billing_A.json",
     "results/raw/si_payroll_B.json",
@@ -16,20 +18,4340 @@
       "precision_pct": 94.7
     },
     "si_payroll_B": {
-      "trouvailles": 35,
-      "cbom_composants": 35,
+      "trouvailles": 38,
+      "cbom_composants": 38,
       "cbom_valide": true,
-      "rappel_pct": 48.6,
+      "rappel_pct": 52.9,
       "rappel_caches_pct": 40.0,
-      "precision_pct": 97.1
+      "precision_pct": 97.4
     }
   },
   "resultats": {
-    "bench_pqc": {
-      "mesure_le": "2026-12-01T20:06:33+00:00",
+    "ablation": {
+      "campagne_le": "2026-12-07T11:40:33+00:00",
+      "si": "data/si_billing_A",
       "repetitions": 3,
-      "duree_s_par_configuration": 10,
-      "duree_totale_s": 191.6,
+      "duree_campagne_s": 6425.4,
+      "criteres": {
+        "trois_vagues": "Trois vagues présentes et renseignées",
+        "priorites_coherentes": "Vagues ordonnées de la priorité la plus urgente à la moins urgente",
+        "effort_renseigne": "Effort estimé strictement positif sur chaque vague",
+        "dependances_explicites": "Dépendances renseignées sur les vagues 2 et suivantes",
+        "standard_renseigne": "Champ « standard » rempli sur chaque vague",
+        "standard_verifiable": "La référence citée désigne un document et une page réels",
+        "couverture_p0_p1": "Part des actifs P0 et P1 placés dans une vague"
+      },
+      "configurations": {
+        "a_sans_llm": {
+          "libelle": "(a) référence sans modèle de langage",
+          "modele": null,
+          "digest": null,
+          "executions": [
+            {
+              "repetition": 1,
+              "duree_s": 0.86,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": null,
+              "iterations": 0,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 1.0,
+                  "standard_renseigne": 0.0,
+                  "standard_verifiable": 0.0,
+                  "couverture_p0_p1": 1.0
+                },
+                "score_pct": 71.4,
+                "score_forme_pct": 80.0,
+                "score_fond_pct": 50.0,
+                "vagues": 3
+              }
+            },
+            {
+              "repetition": 2,
+              "duree_s": 0.84,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": null,
+              "iterations": 0,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 1.0,
+                  "standard_renseigne": 0.0,
+                  "standard_verifiable": 0.0,
+                  "couverture_p0_p1": 1.0
+                },
+                "score_pct": 71.4,
+                "score_forme_pct": 80.0,
+                "score_fond_pct": 50.0,
+                "vagues": 3
+              }
+            },
+            {
+              "repetition": 3,
+              "duree_s": 0.9,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": null,
+              "iterations": 0,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 1.0,
+                  "standard_renseigne": 0.0,
+                  "standard_verifiable": 0.0,
+                  "couverture_p0_p1": 1.0
+                },
+                "score_pct": 71.4,
+                "score_forme_pct": 80.0,
+                "score_fond_pct": 50.0,
+                "vagues": 3
+              }
+            }
+          ],
+          "agrege": {
+            "duree_s": {
+              "moyenne": 0.87,
+              "ecart_type": 0.03,
+              "min": 0.84,
+              "max": 0.9,
+              "n": 3
+            },
+            "trouvailles": {
+              "moyenne": 57.0,
+              "ecart_type": 0.0,
+              "min": 57,
+              "max": 57,
+              "n": 3
+            },
+            "score_plan_pct": {
+              "moyenne": 71.4,
+              "ecart_type": 0.0,
+              "min": 71.4,
+              "max": 71.4,
+              "n": 3
+            },
+            "score_forme_pct": {
+              "moyenne": 80.0,
+              "ecart_type": 0.0,
+              "min": 80.0,
+              "max": 80.0,
+              "n": 3
+            },
+            "score_fond_pct": {
+              "moyenne": 50.0,
+              "ecart_type": 0.0,
+              "min": 50.0,
+              "max": 50.0,
+              "n": 3
+            },
+            "vagues": {
+              "moyenne": 3.0,
+              "ecart_type": 0.0,
+              "min": 3,
+              "max": 3,
+              "n": 3
+            },
+            "executions": 3,
+            "retenues": 3,
+            "echecs": 0,
+            "criteres": {
+              "trois_vagues": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "priorites_coherentes": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "effort_renseigne": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "dependances_explicites": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "standard_renseigne": {
+                "moyenne": 0.0,
+                "ecart_type": 0.0,
+                "min": 0.0,
+                "max": 0.0,
+                "n": 3
+              },
+              "standard_verifiable": {
+                "moyenne": 0.0,
+                "ecart_type": 0.0,
+                "min": 0.0,
+                "max": 0.0,
+                "n": 3
+              },
+              "couverture_p0_p1": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              }
+            }
+          }
+        },
+        "b_8go": {
+          "libelle": "(b) copilote avec qwen3:4b (machine 8 Go)",
+          "modele": "qwen3:4b",
+          "digest": "359d7dd4bcda",
+          "executions": [
+            {
+              "repetition": 1,
+              "duree_s": 1572.4,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": true,
+              "iterations": 1,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 1.0,
+                  "standard_renseigne": 1.0,
+                  "standard_verifiable": 1.0,
+                  "couverture_p0_p1": 0.868421052631579
+                },
+                "score_pct": 98.1,
+                "score_forme_pct": 100.0,
+                "score_fond_pct": 93.4,
+                "vagues": 3
+              }
+            },
+            {
+              "repetition": 2,
+              "duree_s": 1193.0,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": true,
+              "iterations": 1,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 1.0,
+                  "standard_renseigne": 1.0,
+                  "standard_verifiable": 1.0,
+                  "couverture_p0_p1": 0.868421052631579
+                },
+                "score_pct": 98.1,
+                "score_forme_pct": 100.0,
+                "score_fond_pct": 93.4,
+                "vagues": 3
+              }
+            },
+            {
+              "repetition": 3,
+              "duree_s": 1371.4,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": true,
+              "iterations": 1,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 1.0,
+                  "standard_renseigne": 1.0,
+                  "standard_verifiable": 1.0,
+                  "couverture_p0_p1": 0.868421052631579
+                },
+                "score_pct": 98.1,
+                "score_forme_pct": 100.0,
+                "score_fond_pct": 93.4,
+                "vagues": 3
+              }
+            }
+          ],
+          "agrege": {
+            "duree_s": {
+              "moyenne": 1378.93,
+              "ecart_type": 189.81,
+              "min": 1193.0,
+              "max": 1572.4,
+              "n": 3
+            },
+            "trouvailles": {
+              "moyenne": 57.0,
+              "ecart_type": 0.0,
+              "min": 57,
+              "max": 57,
+              "n": 3
+            },
+            "score_plan_pct": {
+              "moyenne": 98.1,
+              "ecart_type": 0.0,
+              "min": 98.1,
+              "max": 98.1,
+              "n": 3
+            },
+            "score_forme_pct": {
+              "moyenne": 100.0,
+              "ecart_type": 0.0,
+              "min": 100.0,
+              "max": 100.0,
+              "n": 3
+            },
+            "score_fond_pct": {
+              "moyenne": 93.4,
+              "ecart_type": 0.0,
+              "min": 93.4,
+              "max": 93.4,
+              "n": 3
+            },
+            "vagues": {
+              "moyenne": 3.0,
+              "ecart_type": 0.0,
+              "min": 3,
+              "max": 3,
+              "n": 3
+            },
+            "executions": 3,
+            "retenues": 3,
+            "echecs": 0,
+            "criteres": {
+              "trois_vagues": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "priorites_coherentes": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "effort_renseigne": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "dependances_explicites": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "standard_renseigne": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "standard_verifiable": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "couverture_p0_p1": {
+                "moyenne": 0.87,
+                "ecart_type": 0.0,
+                "min": 0.87,
+                "max": 0.87,
+                "n": 3
+              }
+            }
+          }
+        },
+        "c_16go": {
+          "libelle": "(c) copilote avec qwen3:8b (second modèle, taille différente)",
+          "modele": "qwen3:8b",
+          "digest": "500a1f067a9f",
+          "executions": [
+            {
+              "repetition": 1,
+              "duree_s": 782.7,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": true,
+              "iterations": 1,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 1.0,
+                  "standard_renseigne": 1.0,
+                  "standard_verifiable": 1.0,
+                  "couverture_p0_p1": 0.7631578947368421
+                },
+                "score_pct": 96.6,
+                "score_forme_pct": 100.0,
+                "score_fond_pct": 88.2,
+                "vagues": 3
+              }
+            },
+            {
+              "repetition": 2,
+              "duree_s": 542.9,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": true,
+              "iterations": 1,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 1.0,
+                  "standard_renseigne": 1.0,
+                  "standard_verifiable": 1.0,
+                  "couverture_p0_p1": 0.7368421052631579
+                },
+                "score_pct": 96.2,
+                "score_forme_pct": 100.0,
+                "score_fond_pct": 86.8,
+                "vagues": 3
+              }
+            },
+            {
+              "repetition": 3,
+              "duree_s": 554.3,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": true,
+              "iterations": 1,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 1.0,
+                  "standard_renseigne": 1.0,
+                  "standard_verifiable": 1.0,
+                  "couverture_p0_p1": 0.7368421052631579
+                },
+                "score_pct": 96.2,
+                "score_forme_pct": 100.0,
+                "score_fond_pct": 86.8,
+                "vagues": 3
+              }
+            }
+          ],
+          "agrege": {
+            "duree_s": {
+              "moyenne": 626.63,
+              "ecart_type": 135.28,
+              "min": 542.9,
+              "max": 782.7,
+              "n": 3
+            },
+            "trouvailles": {
+              "moyenne": 57.0,
+              "ecart_type": 0.0,
+              "min": 57,
+              "max": 57,
+              "n": 3
+            },
+            "score_plan_pct": {
+              "moyenne": 96.33,
+              "ecart_type": 0.23,
+              "min": 96.2,
+              "max": 96.6,
+              "n": 3
+            },
+            "score_forme_pct": {
+              "moyenne": 100.0,
+              "ecart_type": 0.0,
+              "min": 100.0,
+              "max": 100.0,
+              "n": 3
+            },
+            "score_fond_pct": {
+              "moyenne": 87.27,
+              "ecart_type": 0.81,
+              "min": 86.8,
+              "max": 88.2,
+              "n": 3
+            },
+            "vagues": {
+              "moyenne": 3.0,
+              "ecart_type": 0.0,
+              "min": 3,
+              "max": 3,
+              "n": 3
+            },
+            "executions": 3,
+            "retenues": 3,
+            "echecs": 0,
+            "criteres": {
+              "trois_vagues": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "priorites_coherentes": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "effort_renseigne": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "dependances_explicites": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "standard_renseigne": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "standard_verifiable": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "couverture_p0_p1": {
+                "moyenne": 0.75,
+                "ecart_type": 0.02,
+                "min": 0.74,
+                "max": 0.76,
+                "n": 3
+              }
+            }
+          }
+        },
+        "d_tres_petit": {
+          "libelle": "(d) copilote avec qwen3:0.6b (configuration supplémentaire)",
+          "modele": "qwen3:0.6b",
+          "digest": "7df6b6e09427",
+          "executions": [
+            {
+              "repetition": 1,
+              "duree_s": 126.8,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": true,
+              "iterations": 1,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 0.0,
+                  "standard_renseigne": 1.0,
+                  "standard_verifiable": 1.0,
+                  "couverture_p0_p1": 0.07894736842105263
+                },
+                "score_pct": 72.6,
+                "score_forme_pct": 80.0,
+                "score_fond_pct": 53.9,
+                "vagues": 3
+              }
+            },
+            {
+              "repetition": 2,
+              "duree_s": 115.1,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": true,
+              "iterations": 1,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 0.0,
+                  "standard_renseigne": 1.0,
+                  "standard_verifiable": 1.0,
+                  "couverture_p0_p1": 0.07894736842105263
+                },
+                "score_pct": 72.6,
+                "score_forme_pct": 80.0,
+                "score_fond_pct": 53.9,
+                "vagues": 3
+              }
+            },
+            {
+              "repetition": 3,
+              "duree_s": 110.5,
+              "trouvailles": 57,
+              "cbom_valide": true,
+              "verdict_realisable": true,
+              "iterations": 1,
+              "echec": null,
+              "repris": false,
+              "note_plan": {
+                "criteres": {
+                  "trois_vagues": 1.0,
+                  "priorites_coherentes": 1.0,
+                  "effort_renseigne": 1.0,
+                  "dependances_explicites": 0.0,
+                  "standard_renseigne": 1.0,
+                  "standard_verifiable": 1.0,
+                  "couverture_p0_p1": 0.07894736842105263
+                },
+                "score_pct": 72.6,
+                "score_forme_pct": 80.0,
+                "score_fond_pct": 53.9,
+                "vagues": 3
+              }
+            }
+          ],
+          "agrege": {
+            "duree_s": {
+              "moyenne": 117.47,
+              "ecart_type": 8.4,
+              "min": 110.5,
+              "max": 126.8,
+              "n": 3
+            },
+            "trouvailles": {
+              "moyenne": 57.0,
+              "ecart_type": 0.0,
+              "min": 57,
+              "max": 57,
+              "n": 3
+            },
+            "score_plan_pct": {
+              "moyenne": 72.6,
+              "ecart_type": 0.0,
+              "min": 72.6,
+              "max": 72.6,
+              "n": 3
+            },
+            "score_forme_pct": {
+              "moyenne": 80.0,
+              "ecart_type": 0.0,
+              "min": 80.0,
+              "max": 80.0,
+              "n": 3
+            },
+            "score_fond_pct": {
+              "moyenne": 53.9,
+              "ecart_type": 0.0,
+              "min": 53.9,
+              "max": 53.9,
+              "n": 3
+            },
+            "vagues": {
+              "moyenne": 3.0,
+              "ecart_type": 0.0,
+              "min": 3,
+              "max": 3,
+              "n": 3
+            },
+            "executions": 3,
+            "retenues": 3,
+            "echecs": 0,
+            "criteres": {
+              "trois_vagues": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "priorites_coherentes": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "effort_renseigne": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "dependances_explicites": {
+                "moyenne": 0.0,
+                "ecart_type": 0.0,
+                "min": 0.0,
+                "max": 0.0,
+                "n": 3
+              },
+              "standard_renseigne": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "standard_verifiable": {
+                "moyenne": 1.0,
+                "ecart_type": 0.0,
+                "min": 1.0,
+                "max": 1.0,
+                "n": 3
+              },
+              "couverture_p0_p1": {
+                "moyenne": 0.08,
+                "ecart_type": 0.0,
+                "min": 0.08,
+                "max": 0.08,
+                "n": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "audit": {
+      "execution": {
+        "si": "data/si_billing_A",
+        "modele": "qwen3:4b",
+        "modele_digest": "359d7dd4bcda",
+        "temperature": 0,
+        "graine": 42,
+        "num_ctx": 8192,
+        "config": "config/experiment.yaml",
+        "traces": "traces/audit.jsonl",
+        "validation": "auto",
+        "debut": "2026-12-07T14:53:25+00:00",
+        "duree_s": 1541.0
+      },
+      "resultat": {
+        "chemin_si": "data/si_billing_A",
+        "findings": [
+          {
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "emplacement": "data/si_billing_A/pki/backup/server-tls.crt.bak",
+            "outil": "analyser_x509",
+            "details": {
+              "key_size": 2048,
+              "public_exponent": 65537,
+              "signature_algorithm": "sha1",
+              "not_before": "2026-12-07",
+              "not_after": "2027-06-25",
+              "expired": false,
+              "self_signed": true,
+              "subject_cn": "legacy.billing.example",
+              "issuer_cn": "legacy.billing.example"
+            }
+          },
+          {
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "emplacement": "data/si_billing_A/pki/client-mtls.crt",
+            "outil": "analyser_x509",
+            "details": {
+              "key_size": 2048,
+              "public_exponent": 65537,
+              "signature_algorithm": "sha256",
+              "not_before": "2026-12-06",
+              "not_after": "2027-12-07",
+              "expired": false,
+              "self_signed": false,
+              "subject_cn": "mtls-client.billing.example",
+              "issuer_cn": "Billing Intermediate CA"
+            }
+          },
+          {
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "emplacement": "data/si_billing_A/pki/facture-signing.crt",
+            "outil": "analyser_x509",
+            "details": {
+              "key_size": 2048,
+              "public_exponent": 65537,
+              "signature_algorithm": "sha256",
+              "not_before": "2026-12-06",
+              "not_after": "2027-12-07",
+              "expired": false,
+              "self_signed": false,
+              "subject_cn": "facture-signer.billing.example",
+              "issuer_cn": "Billing Intermediate CA"
+            }
+          },
+          {
+            "type": "certificate",
+            "primitive": "ECDSA P-384",
+            "emplacement": "data/si_billing_A/pki/intermediate-ca.crt",
+            "outil": "analyser_x509",
+            "details": {
+              "curve": "secp384r1",
+              "signature_algorithm": "sha256",
+              "not_before": "2026-12-06",
+              "not_after": "2036-12-04",
+              "expired": false,
+              "self_signed": false,
+              "subject_cn": "Billing Intermediate CA",
+              "issuer_cn": "Billing Root CA"
+            }
+          },
+          {
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "emplacement": "data/si_billing_A/pki/monitoring-selfsigned.crt",
+            "outil": "analyser_x509",
+            "details": {
+              "key_size": 2048,
+              "public_exponent": 65537,
+              "signature_algorithm": "sha256",
+              "not_before": "2026-12-06",
+              "not_after": "2027-12-07",
+              "expired": false,
+              "self_signed": true,
+              "subject_cn": "monitoring.billing.example",
+              "issuer_cn": "monitoring.billing.example"
+            }
+          },
+          {
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "emplacement": "data/si_billing_A/pki/ocsp-responder.crt",
+            "outil": "analyser_x509",
+            "details": {
+              "key_size": 2048,
+              "public_exponent": 65537,
+              "signature_algorithm": "sha256",
+              "not_before": "2026-12-06",
+              "not_after": "2027-12-07",
+              "expired": false,
+              "self_signed": false,
+              "subject_cn": "ocsp.billing.example",
+              "issuer_cn": "Billing Intermediate CA"
+            }
+          },
+          {
+            "type": "certificate",
+            "primitive": "RSA-1024",
+            "emplacement": "data/si_billing_A/pki/old-server.crt",
+            "outil": "analyser_x509",
+            "details": {
+              "key_size": 1024,
+              "public_exponent": 65537,
+              "signature_algorithm": "sha1",
+              "not_before": "2023-01-01",
+              "not_after": "2024-01-01",
+              "expired": true,
+              "self_signed": true,
+              "subject_cn": "old.billing.example",
+              "issuer_cn": "old.billing.example"
+            }
+          },
+          {
+            "type": "certificate",
+            "primitive": "RSA-2048",
+            "emplacement": "data/si_billing_A/pki/partner-imported.crt",
+            "outil": "analyser_x509",
+            "details": {
+              "key_size": 2048,
+              "public_exponent": 3,
+              "signature_algorithm": "sha256",
+              "not_before": "2026-12-06",
+              "not_after": "2027-12-07",
+              "expired": false,
+              "self_signed": true,
+              "subject_cn": "partner.example",
+              "issuer_cn": "partner.example"
+            }
+          },
+          {
+            "type": "certificate",
+            "primitive": "RSA-4096",
+            "emplacement": "data/si_billing_A/pki/root-ca.crt",
+            "outil": "analyser_x509",
+            "details": {
+              "key_size": 4096,
+              "public_exponent": 65537,
+              "signature_algorithm": "sha256",
+              "not_before": "2026-12-06",
+              "not_after": "2041-12-03",
+              "expired": false,
+              "self_signed": true,
+              "subject_cn": "Billing Root CA",
+              "issuer_cn": "Billing Root CA"
+            }
+          },
+          {
+            "type": "certificate",
+            "primitive": "ECDSA P-256",
+            "emplacement": "data/si_billing_A/pki/server-tls.crt",
+            "outil": "analyser_x509",
+            "details": {
+              "curve": "secp256r1",
+              "signature_algorithm": "sha256",
+              "not_before": "2026-12-06",
+              "not_after": "2027-12-07",
+              "expired": false,
+              "self_signed": false,
+              "subject_cn": "api.billing.example",
+              "issuer_cn": "Billing Intermediate CA"
+            }
+          },
+          {
+            "type": "protocol",
+            "primitive": "curve25519-sha256",
+            "emplacement": "data/si_billing_A/ssh/sshd_config:12",
+            "outil": "scan_ssh",
+            "details": {
+              "directive": "KexAlgorithms",
+              "valeur": "curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "chacha20-poly1305@openssh.com",
+            "emplacement": "data/si_billing_A/ssh/sshd_config:13",
+            "outil": "scan_ssh",
+            "details": {
+              "directive": "Ciphers",
+              "valeur": "chacha20-poly1305@openssh.com,aes256-gcm@openssh.com"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "hmac-sha2-256",
+            "emplacement": "data/si_billing_A/ssh/sshd_config:14",
+            "outil": "scan_ssh",
+            "details": {
+              "directive": "MACs",
+              "valeur": "hmac-sha2-256,hmac-sha2-512"
+            }
+          },
+          {
+            "type": "protocol",
+            "primitive": "diffie-hellman-group14-sha1",
+            "emplacement": "data/si_billing_A/ssh/sshd_config:24",
+            "outil": "scan_ssh",
+            "details": {
+              "directive": "KexAlgorithms",
+              "valeur": "+diffie-hellman-group14-sha1"
+            }
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "ECDSA P-256",
+            "emplacement": "data/si_billing_A/ssh/ssh_host_ecdsa_key",
+            "outil": "scan_ssh",
+            "details": {
+              "curve": "secp256r1",
+              "usage": "cle-hote-ssh"
+            }
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "Ed25519",
+            "emplacement": "data/si_billing_A/ssh/ssh_host_ed25519_key",
+            "outil": "scan_ssh",
+            "details": {
+              "usage": "cle-hote-ssh"
+            }
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "RSA-2048",
+            "emplacement": "data/si_billing_A/ssh/ssh_host_rsa_key",
+            "outil": "scan_ssh",
+            "details": {
+              "key_size": 2048,
+              "usage": "cle-hote-ssh"
+            }
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "Ed25519",
+            "emplacement": "data/si_billing_A/ssh/authorized_keys:1",
+            "outil": "scan_ssh",
+            "details": {
+              "usage": "cle-autorisee"
+            }
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "DSA-1024",
+            "emplacement": "data/si_billing_A/ssh/authorized_keys.d/legacy:1",
+            "outil": "scan_ssh",
+            "details": {
+              "key_size": 1024,
+              "usage": "cle-autorisee"
+            }
+          },
+          {
+            "type": "protocol",
+            "primitive": "TLS 1.2",
+            "emplacement": "data/si_billing_A/nginx/conf.d/legacy-vhost.conf:9",
+            "outil": "scan_tls_lab",
+            "details": {}
+          },
+          {
+            "type": "algorithm",
+            "primitive": "AES256-GCM-SHA384",
+            "emplacement": "data/si_billing_A/nginx/conf.d/legacy-vhost.conf:10",
+            "outil": "scan_tls_lab",
+            "details": {
+              "suite_complete": "AES256-GCM-SHA384"
+            }
+          },
+          {
+            "type": "protocol",
+            "primitive": "TLS 1.2",
+            "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:10",
+            "outil": "scan_tls_lab",
+            "details": {}
+          },
+          {
+            "type": "protocol",
+            "primitive": "TLS 1.3",
+            "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:10",
+            "outil": "scan_tls_lab",
+            "details": {}
+          },
+          {
+            "type": "algorithm",
+            "primitive": "ECDHE-RSA-AES256-GCM-SHA384",
+            "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:11",
+            "outil": "scan_tls_lab",
+            "details": {
+              "suite_complete": "ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384"
+            }
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "X25519",
+            "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:14",
+            "outil": "scan_tls_lab",
+            "details": {}
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "DH",
+            "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:15",
+            "outil": "scan_tls_lab",
+            "details": {
+              "fichier": "/etc/nginx/pki/dhparam.pem"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "AES128-SHA",
+            "emplacement": "data/si_billing_A/nginx/snippets/legacy-ciphers.conf:2",
+            "outil": "scan_tls_lab",
+            "details": {
+              "suite_complete": "AES128-SHA"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "SHA-256",
+            "emplacement": "data/si_billing_A/api/auth/api_keys.py:7",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "hashlib.sha256"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "HMAC-SHA256",
+            "emplacement": "data/si_billing_A/api/auth/jwt.py:13",
+            "outil": "semgrep_crypto",
+            "details": {
+              "jwt_alg": "HS256"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "RSA-2048",
+            "emplacement": "data/si_billing_A/api/auth/jwt.py:18",
+            "outil": "semgrep_crypto",
+            "details": {
+              "jwt_alg": "RS256"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "JWT alg=none",
+            "emplacement": "data/si_billing_A/api/auth/jwt.py:23",
+            "outil": "semgrep_crypto",
+            "details": {
+              "algorithms": [
+                "HS256",
+                "RS256",
+                "none"
+              ],
+              "verify_signature_off": true
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "bcrypt",
+            "emplacement": "data/si_billing_A/api/auth/passwords.py:6",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "bcrypt.hashpw"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "HMAC-SHA1",
+            "emplacement": "data/si_billing_A/api/auth/sessions.py:9",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "hmac.new"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "PBKDF2-HMAC-SHA256",
+            "emplacement": "data/si_billing_A/api/core/crypto.py:13",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "PBKDF2HMAC"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "AES-256-GCM",
+            "emplacement": "data/si_billing_A/api/core/crypto.py:20",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "AESGCM"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "AES-CBC",
+            "emplacement": "data/si_billing_A/api/core/crypto.py:29",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "Cipher"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "AES-ECB",
+            "emplacement": "data/si_billing_A/api/core/crypto.py:36",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "Cipher"
+            }
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "CSPRNG",
+            "emplacement": "data/si_billing_A/api/core/random.py:8",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "secrets.token_urlsafe"
+            }
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "clé symétrique en dur",
+            "emplacement": "data/si_billing_A/api/core/settings.py:9",
+            "outil": "semgrep_crypto",
+            "details": {
+              "variable": "SECRET_KEY"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "RSA-OAEP",
+            "emplacement": "data/si_billing_A/api/invoices/encrypt.py:15",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "padding.OAEP"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "3DES-CBC",
+            "emplacement": "data/si_billing_A/api/legacy/crypto_utils.py:6",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "Cipher"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "MD5",
+            "emplacement": "data/si_billing_A/api/legacy/hashing.py:7",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "hashlib.md5"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "base64 (obfuscation)",
+            "emplacement": "data/si_billing_A/api/legacy/obfuscate.py:6",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "base64.b64encode"
+            }
+          },
+          {
+            "type": "protocol",
+            "primitive": "TLS",
+            "emplacement": "data/si_billing_A/api/payments/psp_client.py:10",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "ssl.create_default_context"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "HMAC-SHA256",
+            "emplacement": "data/si_billing_A/api/payments/webhooks.py:7",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "hmac.new"
+            }
+          },
+          {
+            "type": "protocol",
+            "primitive": "OpenPGP",
+            "emplacement": "data/si_billing_A/backups/backup.sh:12",
+            "outil": "semgrep_crypto",
+            "details": {}
+          },
+          {
+            "type": "algorithm",
+            "primitive": "AES-256",
+            "emplacement": "data/si_billing_A/backups/backup.sh:14",
+            "outil": "semgrep_crypto",
+            "details": {}
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "secret HMAC",
+            "emplacement": "data/si_billing_A/factures/.env.example:3",
+            "outil": "semgrep_crypto",
+            "details": {}
+          },
+          {
+            "type": "algorithm",
+            "primitive": "RSA PKCS#1 v1.5",
+            "emplacement": "data/si_billing_A/factures/signer.py:20",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "padding.PKCS1v15"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "SHA-256",
+            "emplacement": "data/si_billing_A/factures/signer.py:25",
+            "outil": "semgrep_crypto",
+            "details": {
+              "appel": "hashes.Hash"
+            }
+          },
+          {
+            "type": "protocol",
+            "primitive": "PAdES",
+            "emplacement": "data/si_billing_A/factures/signer.py:1",
+            "outil": "semgrep_crypto",
+            "details": {}
+          },
+          {
+            "type": "algorithm",
+            "primitive": "RC4",
+            "emplacement": "data/si_billing_A/legacy/notifier.conf:5",
+            "outil": "semgrep_crypto",
+            "details": {}
+          },
+          {
+            "type": "algorithm",
+            "primitive": "cryptography (AES/RSA)",
+            "emplacement": "data/si_billing_A/requirements.txt:3",
+            "outil": "semgrep_crypto",
+            "details": {
+              "dependance": "cryptography"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "pyjwt (HMAC/RSA)",
+            "emplacement": "data/si_billing_A/requirements.txt:4",
+            "outil": "semgrep_crypto",
+            "details": {
+              "dependance": "pyjwt"
+            }
+          },
+          {
+            "type": "algorithm",
+            "primitive": "bcrypt",
+            "emplacement": "data/si_billing_A/requirements.txt:5",
+            "outil": "semgrep_crypto",
+            "details": {
+              "dependance": "bcrypt"
+            }
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "clé réutilisée",
+            "emplacement": "data/si_billing_A/pki/client-mtls.key",
+            "outil": "detecter_cles_reutilisees",
+            "details": {
+              "reutilise_avec": [
+                "facture-signing.key"
+              ],
+              "empreinte": "cb27530a49285d6a"
+            }
+          },
+          {
+            "type": "related-crypto-material",
+            "primitive": "clé réutilisée",
+            "emplacement": "data/si_billing_A/pki/facture-signing.key",
+            "outil": "detecter_cles_reutilisees",
+            "details": {
+              "reutilise_avec": [
+                "client-mtls.key"
+              ],
+              "empreinte": "cb27530a49285d6a"
+            }
+          }
+        ],
+        "cbom": {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.6",
+          "version": 1,
+          "metadata": {
+            "component": {
+              "type": "application",
+              "name": "SI billing (variante A)",
+              "bom-ref": "si-root"
+            }
+          },
+          "components": [
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA-2048",
+              "bom-ref": "crypto-001",
+              "cryptoProperties": {
+                "assetType": "certificate"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/backup/server-tls.crt.bak"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "analyser_x509"
+                },
+                {
+                  "name": "pqc:key_size",
+                  "value": "2048"
+                },
+                {
+                  "name": "pqc:public_exponent",
+                  "value": "65537"
+                },
+                {
+                  "name": "pqc:signature_algorithm",
+                  "value": "sha1"
+                },
+                {
+                  "name": "pqc:not_before",
+                  "value": "2026-12-07"
+                },
+                {
+                  "name": "pqc:not_after",
+                  "value": "2027-06-25"
+                },
+                {
+                  "name": "pqc:expired",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:self_signed",
+                  "value": "True"
+                },
+                {
+                  "name": "pqc:subject_cn",
+                  "value": "legacy.billing.example"
+                },
+                {
+                  "name": "pqc:issuer_cn",
+                  "value": "legacy.billing.example"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA-2048",
+              "bom-ref": "crypto-002",
+              "cryptoProperties": {
+                "assetType": "certificate"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/client-mtls.crt"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "analyser_x509"
+                },
+                {
+                  "name": "pqc:key_size",
+                  "value": "2048"
+                },
+                {
+                  "name": "pqc:public_exponent",
+                  "value": "65537"
+                },
+                {
+                  "name": "pqc:signature_algorithm",
+                  "value": "sha256"
+                },
+                {
+                  "name": "pqc:not_before",
+                  "value": "2026-12-06"
+                },
+                {
+                  "name": "pqc:not_after",
+                  "value": "2027-12-07"
+                },
+                {
+                  "name": "pqc:expired",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:self_signed",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:subject_cn",
+                  "value": "mtls-client.billing.example"
+                },
+                {
+                  "name": "pqc:issuer_cn",
+                  "value": "Billing Intermediate CA"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA-2048",
+              "bom-ref": "crypto-003",
+              "cryptoProperties": {
+                "assetType": "certificate"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/facture-signing.crt"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "analyser_x509"
+                },
+                {
+                  "name": "pqc:key_size",
+                  "value": "2048"
+                },
+                {
+                  "name": "pqc:public_exponent",
+                  "value": "65537"
+                },
+                {
+                  "name": "pqc:signature_algorithm",
+                  "value": "sha256"
+                },
+                {
+                  "name": "pqc:not_before",
+                  "value": "2026-12-06"
+                },
+                {
+                  "name": "pqc:not_after",
+                  "value": "2027-12-07"
+                },
+                {
+                  "name": "pqc:expired",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:self_signed",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:subject_cn",
+                  "value": "facture-signer.billing.example"
+                },
+                {
+                  "name": "pqc:issuer_cn",
+                  "value": "Billing Intermediate CA"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "ECDSA P-384",
+              "bom-ref": "crypto-004",
+              "cryptoProperties": {
+                "assetType": "certificate"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/intermediate-ca.crt"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "analyser_x509"
+                },
+                {
+                  "name": "pqc:curve",
+                  "value": "secp384r1"
+                },
+                {
+                  "name": "pqc:signature_algorithm",
+                  "value": "sha256"
+                },
+                {
+                  "name": "pqc:not_before",
+                  "value": "2026-12-06"
+                },
+                {
+                  "name": "pqc:not_after",
+                  "value": "2036-12-04"
+                },
+                {
+                  "name": "pqc:expired",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:self_signed",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:subject_cn",
+                  "value": "Billing Intermediate CA"
+                },
+                {
+                  "name": "pqc:issuer_cn",
+                  "value": "Billing Root CA"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA-2048",
+              "bom-ref": "crypto-005",
+              "cryptoProperties": {
+                "assetType": "certificate"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/monitoring-selfsigned.crt"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "analyser_x509"
+                },
+                {
+                  "name": "pqc:key_size",
+                  "value": "2048"
+                },
+                {
+                  "name": "pqc:public_exponent",
+                  "value": "65537"
+                },
+                {
+                  "name": "pqc:signature_algorithm",
+                  "value": "sha256"
+                },
+                {
+                  "name": "pqc:not_before",
+                  "value": "2026-12-06"
+                },
+                {
+                  "name": "pqc:not_after",
+                  "value": "2027-12-07"
+                },
+                {
+                  "name": "pqc:expired",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:self_signed",
+                  "value": "True"
+                },
+                {
+                  "name": "pqc:subject_cn",
+                  "value": "monitoring.billing.example"
+                },
+                {
+                  "name": "pqc:issuer_cn",
+                  "value": "monitoring.billing.example"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA-2048",
+              "bom-ref": "crypto-006",
+              "cryptoProperties": {
+                "assetType": "certificate"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/ocsp-responder.crt"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "analyser_x509"
+                },
+                {
+                  "name": "pqc:key_size",
+                  "value": "2048"
+                },
+                {
+                  "name": "pqc:public_exponent",
+                  "value": "65537"
+                },
+                {
+                  "name": "pqc:signature_algorithm",
+                  "value": "sha256"
+                },
+                {
+                  "name": "pqc:not_before",
+                  "value": "2026-12-06"
+                },
+                {
+                  "name": "pqc:not_after",
+                  "value": "2027-12-07"
+                },
+                {
+                  "name": "pqc:expired",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:self_signed",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:subject_cn",
+                  "value": "ocsp.billing.example"
+                },
+                {
+                  "name": "pqc:issuer_cn",
+                  "value": "Billing Intermediate CA"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA-1024",
+              "bom-ref": "crypto-007",
+              "cryptoProperties": {
+                "assetType": "certificate"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/old-server.crt"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "analyser_x509"
+                },
+                {
+                  "name": "pqc:key_size",
+                  "value": "1024"
+                },
+                {
+                  "name": "pqc:public_exponent",
+                  "value": "65537"
+                },
+                {
+                  "name": "pqc:signature_algorithm",
+                  "value": "sha1"
+                },
+                {
+                  "name": "pqc:not_before",
+                  "value": "2023-01-01"
+                },
+                {
+                  "name": "pqc:not_after",
+                  "value": "2024-01-01"
+                },
+                {
+                  "name": "pqc:expired",
+                  "value": "True"
+                },
+                {
+                  "name": "pqc:self_signed",
+                  "value": "True"
+                },
+                {
+                  "name": "pqc:subject_cn",
+                  "value": "old.billing.example"
+                },
+                {
+                  "name": "pqc:issuer_cn",
+                  "value": "old.billing.example"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA-2048",
+              "bom-ref": "crypto-008",
+              "cryptoProperties": {
+                "assetType": "certificate"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/partner-imported.crt"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "analyser_x509"
+                },
+                {
+                  "name": "pqc:key_size",
+                  "value": "2048"
+                },
+                {
+                  "name": "pqc:public_exponent",
+                  "value": "3"
+                },
+                {
+                  "name": "pqc:signature_algorithm",
+                  "value": "sha256"
+                },
+                {
+                  "name": "pqc:not_before",
+                  "value": "2026-12-06"
+                },
+                {
+                  "name": "pqc:not_after",
+                  "value": "2027-12-07"
+                },
+                {
+                  "name": "pqc:expired",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:self_signed",
+                  "value": "True"
+                },
+                {
+                  "name": "pqc:subject_cn",
+                  "value": "partner.example"
+                },
+                {
+                  "name": "pqc:issuer_cn",
+                  "value": "partner.example"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA-4096",
+              "bom-ref": "crypto-009",
+              "cryptoProperties": {
+                "assetType": "certificate"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/root-ca.crt"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "analyser_x509"
+                },
+                {
+                  "name": "pqc:key_size",
+                  "value": "4096"
+                },
+                {
+                  "name": "pqc:public_exponent",
+                  "value": "65537"
+                },
+                {
+                  "name": "pqc:signature_algorithm",
+                  "value": "sha256"
+                },
+                {
+                  "name": "pqc:not_before",
+                  "value": "2026-12-06"
+                },
+                {
+                  "name": "pqc:not_after",
+                  "value": "2041-12-03"
+                },
+                {
+                  "name": "pqc:expired",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:self_signed",
+                  "value": "True"
+                },
+                {
+                  "name": "pqc:subject_cn",
+                  "value": "Billing Root CA"
+                },
+                {
+                  "name": "pqc:issuer_cn",
+                  "value": "Billing Root CA"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "ECDSA P-256",
+              "bom-ref": "crypto-010",
+              "cryptoProperties": {
+                "assetType": "certificate"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/server-tls.crt"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "analyser_x509"
+                },
+                {
+                  "name": "pqc:curve",
+                  "value": "secp256r1"
+                },
+                {
+                  "name": "pqc:signature_algorithm",
+                  "value": "sha256"
+                },
+                {
+                  "name": "pqc:not_before",
+                  "value": "2026-12-06"
+                },
+                {
+                  "name": "pqc:not_after",
+                  "value": "2027-12-07"
+                },
+                {
+                  "name": "pqc:expired",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:self_signed",
+                  "value": "False"
+                },
+                {
+                  "name": "pqc:subject_cn",
+                  "value": "api.billing.example"
+                },
+                {
+                  "name": "pqc:issuer_cn",
+                  "value": "Billing Intermediate CA"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "curve25519-sha256",
+              "bom-ref": "crypto-011",
+              "cryptoProperties": {
+                "assetType": "protocol"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/ssh/sshd_config:12"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_ssh"
+                },
+                {
+                  "name": "pqc:directive",
+                  "value": "KexAlgorithms"
+                },
+                {
+                  "name": "pqc:valeur",
+                  "value": "curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "chacha20-poly1305@openssh.com",
+              "bom-ref": "crypto-012",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/ssh/sshd_config:13"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_ssh"
+                },
+                {
+                  "name": "pqc:directive",
+                  "value": "Ciphers"
+                },
+                {
+                  "name": "pqc:valeur",
+                  "value": "chacha20-poly1305@openssh.com,aes256-gcm@openssh.com"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "hmac-sha2-256",
+              "bom-ref": "crypto-013",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/ssh/sshd_config:14"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_ssh"
+                },
+                {
+                  "name": "pqc:directive",
+                  "value": "MACs"
+                },
+                {
+                  "name": "pqc:valeur",
+                  "value": "hmac-sha2-256,hmac-sha2-512"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "diffie-hellman-group14-sha1",
+              "bom-ref": "crypto-014",
+              "cryptoProperties": {
+                "assetType": "protocol"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/ssh/sshd_config:24"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_ssh"
+                },
+                {
+                  "name": "pqc:directive",
+                  "value": "KexAlgorithms"
+                },
+                {
+                  "name": "pqc:valeur",
+                  "value": "+diffie-hellman-group14-sha1"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "ECDSA P-256",
+              "bom-ref": "crypto-015",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/ssh/ssh_host_ecdsa_key"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_ssh"
+                },
+                {
+                  "name": "pqc:curve",
+                  "value": "secp256r1"
+                },
+                {
+                  "name": "pqc:usage",
+                  "value": "cle-hote-ssh"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "Ed25519",
+              "bom-ref": "crypto-016",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/ssh/ssh_host_ed25519_key"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_ssh"
+                },
+                {
+                  "name": "pqc:usage",
+                  "value": "cle-hote-ssh"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA-2048",
+              "bom-ref": "crypto-017",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/ssh/ssh_host_rsa_key"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_ssh"
+                },
+                {
+                  "name": "pqc:key_size",
+                  "value": "2048"
+                },
+                {
+                  "name": "pqc:usage",
+                  "value": "cle-hote-ssh"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "Ed25519",
+              "bom-ref": "crypto-018",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/ssh/authorized_keys:1"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_ssh"
+                },
+                {
+                  "name": "pqc:usage",
+                  "value": "cle-autorisee"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "DSA-1024",
+              "bom-ref": "crypto-019",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/ssh/authorized_keys.d/legacy:1"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_ssh"
+                },
+                {
+                  "name": "pqc:key_size",
+                  "value": "1024"
+                },
+                {
+                  "name": "pqc:usage",
+                  "value": "cle-autorisee"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "TLS 1.2",
+              "bom-ref": "crypto-020",
+              "cryptoProperties": {
+                "assetType": "protocol"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/nginx/conf.d/legacy-vhost.conf:9"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_tls_lab"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "AES256-GCM-SHA384",
+              "bom-ref": "crypto-021",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/nginx/conf.d/legacy-vhost.conf:10"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_tls_lab"
+                },
+                {
+                  "name": "pqc:suite_complete",
+                  "value": "AES256-GCM-SHA384"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "TLS 1.2",
+              "bom-ref": "crypto-022",
+              "cryptoProperties": {
+                "assetType": "protocol"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/nginx/conf.d/tls.conf:10"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_tls_lab"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "TLS 1.3",
+              "bom-ref": "crypto-023",
+              "cryptoProperties": {
+                "assetType": "protocol"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/nginx/conf.d/tls.conf:10"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_tls_lab"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "ECDHE-RSA-AES256-GCM-SHA384",
+              "bom-ref": "crypto-024",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/nginx/conf.d/tls.conf:11"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_tls_lab"
+                },
+                {
+                  "name": "pqc:suite_complete",
+                  "value": "ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "X25519",
+              "bom-ref": "crypto-025",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/nginx/conf.d/tls.conf:14"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_tls_lab"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "DH",
+              "bom-ref": "crypto-026",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/nginx/conf.d/tls.conf:15"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_tls_lab"
+                },
+                {
+                  "name": "pqc:fichier",
+                  "value": "/etc/nginx/pki/dhparam.pem"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "AES128-SHA",
+              "bom-ref": "crypto-027",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/nginx/snippets/legacy-ciphers.conf:2"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "scan_tls_lab"
+                },
+                {
+                  "name": "pqc:suite_complete",
+                  "value": "AES128-SHA"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "SHA-256",
+              "bom-ref": "crypto-028",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/auth/api_keys.py:7"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "hashlib.sha256"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "HMAC-SHA256",
+              "bom-ref": "crypto-029",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/auth/jwt.py:13"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:jwt_alg",
+                  "value": "HS256"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA-2048",
+              "bom-ref": "crypto-030",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/auth/jwt.py:18"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:jwt_alg",
+                  "value": "RS256"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "JWT alg=none",
+              "bom-ref": "crypto-031",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/auth/jwt.py:23"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:algorithms",
+                  "value": "['HS256', 'RS256', 'none']"
+                },
+                {
+                  "name": "pqc:verify_signature_off",
+                  "value": "True"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "bcrypt",
+              "bom-ref": "crypto-032",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/auth/passwords.py:6"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "bcrypt.hashpw"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "HMAC-SHA1",
+              "bom-ref": "crypto-033",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/auth/sessions.py:9"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "hmac.new"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "PBKDF2-HMAC-SHA256",
+              "bom-ref": "crypto-034",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/core/crypto.py:13"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "PBKDF2HMAC"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "AES-256-GCM",
+              "bom-ref": "crypto-035",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/core/crypto.py:20"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "AESGCM"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "AES-CBC",
+              "bom-ref": "crypto-036",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/core/crypto.py:29"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "Cipher"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "AES-ECB",
+              "bom-ref": "crypto-037",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/core/crypto.py:36"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "Cipher"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "CSPRNG",
+              "bom-ref": "crypto-038",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/core/random.py:8"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "secrets.token_urlsafe"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "clé symétrique en dur",
+              "bom-ref": "crypto-039",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/core/settings.py:9"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:variable",
+                  "value": "SECRET_KEY"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA-OAEP",
+              "bom-ref": "crypto-040",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/invoices/encrypt.py:15"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "padding.OAEP"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "3DES-CBC",
+              "bom-ref": "crypto-041",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/legacy/crypto_utils.py:6"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "Cipher"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "MD5",
+              "bom-ref": "crypto-042",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/legacy/hashing.py:7"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "hashlib.md5"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "base64 (obfuscation)",
+              "bom-ref": "crypto-043",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/legacy/obfuscate.py:6"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "base64.b64encode"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "TLS",
+              "bom-ref": "crypto-044",
+              "cryptoProperties": {
+                "assetType": "protocol"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/payments/psp_client.py:10"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "ssl.create_default_context"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "HMAC-SHA256",
+              "bom-ref": "crypto-045",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/api/payments/webhooks.py:7"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "hmac.new"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "OpenPGP",
+              "bom-ref": "crypto-046",
+              "cryptoProperties": {
+                "assetType": "protocol"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/backups/backup.sh:12"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "AES-256",
+              "bom-ref": "crypto-047",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/backups/backup.sh:14"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "secret HMAC",
+              "bom-ref": "crypto-048",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/factures/.env.example:3"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RSA PKCS#1 v1.5",
+              "bom-ref": "crypto-049",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/factures/signer.py:20"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "padding.PKCS1v15"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "SHA-256",
+              "bom-ref": "crypto-050",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/factures/signer.py:25"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:appel",
+                  "value": "hashes.Hash"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "PAdES",
+              "bom-ref": "crypto-051",
+              "cryptoProperties": {
+                "assetType": "protocol"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/factures/signer.py:1"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "RC4",
+              "bom-ref": "crypto-052",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/legacy/notifier.conf:5"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "cryptography (AES/RSA)",
+              "bom-ref": "crypto-053",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/requirements.txt:3"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:dependance",
+                  "value": "cryptography"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "pyjwt (HMAC/RSA)",
+              "bom-ref": "crypto-054",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/requirements.txt:4"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:dependance",
+                  "value": "pyjwt"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "bcrypt",
+              "bom-ref": "crypto-055",
+              "cryptoProperties": {
+                "assetType": "algorithm"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/requirements.txt:5"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "semgrep_crypto"
+                },
+                {
+                  "name": "pqc:dependance",
+                  "value": "bcrypt"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "clé réutilisée",
+              "bom-ref": "crypto-056",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/client-mtls.key"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "detecter_cles_reutilisees"
+                },
+                {
+                  "name": "pqc:reutilise_avec",
+                  "value": "['facture-signing.key']"
+                },
+                {
+                  "name": "pqc:empreinte",
+                  "value": "cb27530a49285d6a"
+                }
+              ]
+            },
+            {
+              "type": "cryptographic-asset",
+              "name": "clé réutilisée",
+              "bom-ref": "crypto-057",
+              "cryptoProperties": {
+                "assetType": "related-crypto-material"
+              },
+              "properties": [
+                {
+                  "name": "pqc:emplacement",
+                  "value": "data/si_billing_A/pki/facture-signing.key"
+                },
+                {
+                  "name": "pqc:outil",
+                  "value": "detecter_cles_reutilisees"
+                },
+                {
+                  "name": "pqc:reutilise_avec",
+                  "value": "['client-mtls.key']"
+                },
+                {
+                  "name": "pqc:empreinte",
+                  "value": "cb27530a49285d6a"
+                }
+              ]
+            }
+          ]
+        },
+        "cbom_valide": true,
+        "analyse_risque": {
+          "parametres": {
+            "x_ans": 10,
+            "y_ans": 3,
+            "annee": 2026,
+            "horizons": {
+              "prudent": 2030,
+              "central": 2035
+            }
+          },
+          "actifs": [
+            {
+              "emplacement": "data/si_billing_A/pki/backup/server-tls.crt.bak",
+              "type": "certificate",
+              "primitive": "RSA-2048",
+              "outil": "analyser_x509",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P0",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/pki/client-mtls.crt",
+              "type": "certificate",
+              "primitive": "RSA-2048",
+              "outil": "analyser_x509",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/pki/facture-signing.crt",
+              "type": "certificate",
+              "primitive": "RSA-2048",
+              "outil": "analyser_x509",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/pki/intermediate-ca.crt",
+              "type": "certificate",
+              "primitive": "ECDSA P-384",
+              "outil": "analyser_x509",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/pki/monitoring-selfsigned.crt",
+              "type": "certificate",
+              "primitive": "RSA-2048",
+              "outil": "analyser_x509",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "déprécié_proche",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/pki/ocsp-responder.crt",
+              "type": "certificate",
+              "primitive": "RSA-2048",
+              "outil": "analyser_x509",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/pki/old-server.crt",
+              "type": "certificate",
+              "primitive": "RSA-1024",
+              "outil": "analyser_x509",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P0",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/pki/partner-imported.crt",
+              "type": "certificate",
+              "primitive": "RSA-2048",
+              "outil": "analyser_x509",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P0",
+              "agilite": "rigide"
+            },
+            {
+              "emplacement": "data/si_billing_A/pki/root-ca.crt",
+              "type": "certificate",
+              "primitive": "RSA-4096",
+              "outil": "analyser_x509",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "déprécié_proche",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/pki/server-tls.crt",
+              "type": "certificate",
+              "primitive": "ECDSA P-256",
+              "outil": "analyser_x509",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/ssh/sshd_config:12",
+              "type": "protocol",
+              "primitive": "curve25519-sha256",
+              "outil": "scan_ssh",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/ssh/sshd_config:13",
+              "type": "algorithm",
+              "primitive": "chacha20-poly1305@openssh.com",
+              "outil": "scan_ssh",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/ssh/sshd_config:14",
+              "type": "algorithm",
+              "primitive": "hmac-sha2-256",
+              "outil": "scan_ssh",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/ssh/sshd_config:24",
+              "type": "protocol",
+              "primitive": "diffie-hellman-group14-sha1",
+              "outil": "scan_ssh",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P0",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/ssh/ssh_host_ecdsa_key",
+              "type": "related-crypto-material",
+              "primitive": "ECDSA P-256",
+              "outil": "scan_ssh",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/ssh/ssh_host_ed25519_key",
+              "type": "related-crypto-material",
+              "primitive": "Ed25519",
+              "outil": "scan_ssh",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/ssh/ssh_host_rsa_key",
+              "type": "related-crypto-material",
+              "primitive": "RSA-2048",
+              "outil": "scan_ssh",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/ssh/authorized_keys:1",
+              "type": "related-crypto-material",
+              "primitive": "Ed25519",
+              "outil": "scan_ssh",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/ssh/authorized_keys.d/legacy:1",
+              "type": "related-crypto-material",
+              "primitive": "DSA-1024",
+              "outil": "scan_ssh",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P0",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/nginx/conf.d/legacy-vhost.conf:9",
+              "type": "protocol",
+              "primitive": "TLS 1.2",
+              "outil": "scan_tls_lab",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "déprécié_proche",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/nginx/conf.d/legacy-vhost.conf:10",
+              "type": "algorithm",
+              "primitive": "AES256-GCM-SHA384",
+              "outil": "scan_tls_lab",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:10",
+              "type": "protocol",
+              "primitive": "TLS 1.2",
+              "outil": "scan_tls_lab",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "déprécié_proche",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:10",
+              "type": "protocol",
+              "primitive": "TLS 1.3",
+              "outil": "scan_tls_lab",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:11",
+              "type": "algorithm",
+              "primitive": "ECDHE-RSA-AES256-GCM-SHA384",
+              "outil": "scan_tls_lab",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:14",
+              "type": "related-crypto-material",
+              "primitive": "X25519",
+              "outil": "scan_tls_lab",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/nginx/conf.d/tls.conf:15",
+              "type": "related-crypto-material",
+              "primitive": "DH",
+              "outil": "scan_tls_lab",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/nginx/snippets/legacy-ciphers.conf:2",
+              "type": "algorithm",
+              "primitive": "AES128-SHA",
+              "outil": "scan_tls_lab",
+              "exposition_quantique": "affaibli_par_grover",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P0",
+              "agilite": "agile"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/auth/api_keys.py:7",
+              "type": "algorithm",
+              "primitive": "SHA-256",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/auth/jwt.py:13",
+              "type": "algorithm",
+              "primitive": "HMAC-SHA256",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/auth/jwt.py:18",
+              "type": "algorithm",
+              "primitive": "RSA-2048",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/auth/jwt.py:23",
+              "type": "algorithm",
+              "primitive": "JWT alg=none",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P0",
+              "agilite": "rigide"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/auth/passwords.py:6",
+              "type": "algorithm",
+              "primitive": "bcrypt",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/auth/sessions.py:9",
+              "type": "algorithm",
+              "primitive": "HMAC-SHA1",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "déprécié_proche",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P2",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/core/crypto.py:13",
+              "type": "algorithm",
+              "primitive": "PBKDF2-HMAC-SHA256",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/core/crypto.py:20",
+              "type": "algorithm",
+              "primitive": "AES-256-GCM",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/core/crypto.py:29",
+              "type": "algorithm",
+              "primitive": "AES-CBC",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "déprécié_proche",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P2",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/core/crypto.py:36",
+              "type": "algorithm",
+              "primitive": "AES-ECB",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P0",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/core/random.py:8",
+              "type": "related-crypto-material",
+              "primitive": "CSPRNG",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/core/settings.py:9",
+              "type": "related-crypto-material",
+              "primitive": "clé symétrique en dur",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P0",
+              "agilite": "rigide"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/invoices/encrypt.py:15",
+              "type": "algorithm",
+              "primitive": "RSA-OAEP",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/legacy/crypto_utils.py:6",
+              "type": "algorithm",
+              "primitive": "3DES-CBC",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "affaibli_par_grover",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P0",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/legacy/hashing.py:7",
+              "type": "algorithm",
+              "primitive": "MD5",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P0",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/legacy/obfuscate.py:6",
+              "type": "algorithm",
+              "primitive": "base64 (obfuscation)",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P0",
+              "agilite": "rigide"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/payments/psp_client.py:10",
+              "type": "protocol",
+              "primitive": "TLS",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/api/payments/webhooks.py:7",
+              "type": "algorithm",
+              "primitive": "HMAC-SHA256",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/backups/backup.sh:12",
+              "type": "protocol",
+              "primitive": "OpenPGP",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/backups/backup.sh:14",
+              "type": "algorithm",
+              "primitive": "AES-256",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/factures/.env.example:3",
+              "type": "related-crypto-material",
+              "primitive": "secret HMAC",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/factures/signer.py:20",
+              "type": "algorithm",
+              "primitive": "RSA PKCS#1 v1.5",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "déprécié_proche",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/factures/signer.py:25",
+              "type": "algorithm",
+              "primitive": "SHA-256",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "résistant",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/factures/signer.py:1",
+              "type": "protocol",
+              "primitive": "PAdES",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "cassé_par_shor",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": true
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": true
+                }
+              },
+              "priorite": "P1",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/legacy/notifier.conf:5",
+              "type": "algorithm",
+              "primitive": "RC4",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P0",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/requirements.txt:3",
+              "type": "algorithm",
+              "primitive": "cryptography (AES/RSA)",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/requirements.txt:4",
+              "type": "algorithm",
+              "primitive": "pyjwt (HMAC/RSA)",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/requirements.txt:5",
+              "type": "algorithm",
+              "primitive": "bcrypt",
+              "outil": "semgrep_crypto",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "robuste",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P3",
+              "agilite": "modéré"
+            },
+            {
+              "emplacement": "data/si_billing_A/pki/client-mtls.key",
+              "type": "related-crypto-material",
+              "primitive": "clé réutilisée",
+              "outil": "detecter_cles_reutilisees",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P0",
+              "agilite": "rigide"
+            },
+            {
+              "emplacement": "data/si_billing_A/pki/facture-signing.key",
+              "type": "related-crypto-material",
+              "primitive": "clé réutilisée",
+              "outil": "detecter_cles_reutilisees",
+              "exposition_quantique": "sans_objet",
+              "statut_classique": "à_bannir",
+              "mosca": {
+                "prudent": {
+                  "annee_menace": 2030,
+                  "z_ans": 4,
+                  "expose": false
+                },
+                "central": {
+                  "annee_menace": 2035,
+                  "z_ans": 9,
+                  "expose": false
+                }
+              },
+              "priorite": "P0",
+              "agilite": "rigide"
+            }
+          ],
+          "resume": {
+            "total": 57,
+            "par_priorite": {
+              "P0": 15,
+              "P1": 23,
+              "P2": 2,
+              "P3": 17
+            },
+            "par_exposition": {
+              "cassé_par_shor": 28,
+              "résistant": 15,
+              "affaibli_par_grover": 2,
+              "sans_objet": 12
+            },
+            "mosca_exposes": {
+              "prudent": 28,
+              "central": 28
+            },
+            "agilite": {
+              "modéré": 34,
+              "rigide": 6,
+              "agile": 17
+            },
+            "taux_agilite_pct": 29.8
+          }
+        },
+        "plan": {
+          "synthese": "La migration post-quantique doit prioriser l'élimination des actifs cassés par Shor et à bannir, en commençant par les plus critiques (P0) pour éviter les failles de sécurité. L'hybridation avec des algorithmes classiques (RSA, ECDSA) reste essentielle pour la transition sécurisée, conformément aux recommandations ANSSI et FIPS-204-ML-DSA.",
+          "vagues": [
+            {
+              "numero": 1,
+              "intitule": "Élimination des actifs à bannir",
+              "priorite": "P0",
+              "actifs": [
+                "data/si_billing_A/pki/backup/server-tls.crt.bak",
+                "data/si_billing_A/pki/old-server.crt",
+                "data/si_billing_A/pki/partner-imported.crt",
+                "data/si_billing_A/ssh/authorized_keys.d/legacy:1",
+                "data/si_billing_A/nginx/snippets/legacy-ciphers.conf:2",
+                "data/si_billing_A/nginx/conf.d/legacy-vhost.conf:9",
+                "data/si_billing_A/nginx/conf.d/tls.conf:10",
+                "data/si_billing_A/api/auth/jwt.py:23",
+                "data/si_billing_A/api/core/crypto.py:36",
+                "data/si_billing_A/api/core/settings.py:9",
+                "data/si_billing_A/legacy/notifier.conf:5",
+                "data/si_billing_A/pki/client-mtls.key",
+                "data/si_billing_A/pki/facture-signing.key"
+              ],
+              "action": "Supprimer ou remplacer les actifs classés à bannir (P0) pour éviter les vulnérabilités post-quantiques immédiates.",
+              "justification": "Les actifs à bannir (P0) sont directement cassés par Shor ou affectés par Grover, représentant des risques critiques. Leur suppression est obligatoire pour respecter les normes ANSSI et FIPS-204-ML-DSA qui exigent l'élimination des algorithmes vulnérables.",
+              "effort_jours": 5,
+              "dependances": [],
+              "standard": "ANSSI-avis-migration-2023.pdf p.7"
+            },
+            {
+              "numero": 2,
+              "intitule": "Transition vers l'hybridation post-quantique",
+              "priorite": "P1",
+              "actifs": [
+                "data/si_billing_A/pki/client-mtls.crt",
+                "data/si_billing_A/pki/facture-signing.crt",
+                "data/si_billing_A/pki/intermediate-ca.crt",
+                "data/si_billing_A/pki/monitoring-selfsigned.crt",
+                "data/si_billing_A/pki/ocsp-responder.crt",
+                "data/si_billing_A/pki/server-tls.crt",
+                "data/si_billing_A/ssh/sshd_config:12",
+                "data/si_billing_A/ssh/ssh_host_ecdsa_key",
+                "data/si_billing_A/ssh/ssh_host_ed25519_key",
+                "data/si_billing_A/ssh/ssh_host_rsa_key",
+                "data/si_billing_A/ssh/authorized_keys:1",
+                "data/si_billing_A/nginx/conf.d/tls.conf:11",
+                "data/si_billing_A/nginx/conf.d/tls.conf:14",
+                "data/si_billing_A/nginx/conf.d/tls.conf:15",
+                "data/si_billing_A/api/invoices/encrypt.py:15",
+                "data/si_billing_A/factures/signer.py:20",
+                "data/si_billing_A/factures/signer.py:1"
+              ],
+              "action": "Migrer les actifs P1 vers des algorithmes post-quantiques (ML-KEM-768, ML-DSA-65) en combinant avec des algorithmes classiques (RSA, ECDSA) pour l'hybridation sécurisée.",
+              "justification": "L'hybridation est recommandée par l'ANSSI pour une transition sécurisée, comme indiqué dans FIPS-204-ML-DSA qui spécifie les mécanismes d'encapsulation de clé post-quantiques. Les actifs P1 nécessitent une migration progressive pour éviter les ruptures de sécurité.",
+              "effort_jours": 12,
+              "dependances": [
+                "Vague 1"
+              ],
+              "standard": "ANSSI-avis-migration-2023.pdf p.3"
+            },
+            {
+              "numero": 3,
+              "intitule": "Validation des mécanismes post-quantiques",
+              "priorite": "P2",
+              "actifs": [
+                "data/si_billing_A/pki/root-ca.crt",
+                "data/si_billing_A/api/payments/psp_client.py:10",
+                "data/si_billing_A/factures/signer.py:20"
+              ],
+              "action": "Valider la sécurité des mécanismes post-quantiques en testant l'interopérabilité avec les standards ML-KEM-768 et ML-DSA-65.",
+              "justification": "Les mécanismes post-quantiques doivent être vérifiés pour garantir leur résistance à Shor et Grover, conformément aux exigences de FIPS-204-ML-DSA et des références ANSSI pour la transition sécurisée.",
+              "effort_jours": 3,
+              "dependances": [
+                "Vague 2"
+              ],
+              "standard": "FIPS-204-ML-DSA.pdf p.36"
+            }
+          ]
+        },
+        "verdict": {
+          "plan_realisable": true,
+          "commentaire": "Le plan de migration propose d'éliminer les actifs cassés par Shor en priorisant les P0. L'hybridation avec des algorithmes classiques (RSA, ECDSA) est essentielle pour la transition sécurisée. Les surcouts mesurés montrent que la taille des mesures (signature, certificat, KEM) est significativement plus grande que le débit (handshake_debit_tout_pqc_vs_classique_pct est -9.9, ce qui indique un gain de débit). Bien que les surcouts en taille soient importants (jusqu'à 46.6 pour la signature), le plan reste réalisable car le débit est préservé et l'hybridation permet une transition sécurisée conformément aux recommandations ANSSI et FIPS-204-ML-DSA.",
+          "mesures": {
+            "signature_mldsa65_vs_ecdsa_p256": 46.6,
+            "certificat_mldsa65_vs_ecdsa_p256": 14.0,
+            "kem_mlkem768_vs_x25519": 27.4,
+            "signature_slhdsa192f_vs_mldsa65": 10.8,
+            "signature_slhdsa192s_vs_mldsa65": 4.9,
+            "sign_temps_slhdsa192f_vs_mldsa65": 4.9,
+            "sign_temps_slhdsa192s_vs_mldsa65": 97.7,
+            "handshake_chaine_vs_cert_unique": 2.0,
+            "handshake_debit_tout_pqc_vs_classique_pct": -9.9
+          }
+        },
+        "validation_humaine": true,
+        "iterations": 1
+      }
+    },
+    "bench_pqc": {
+      "mesure_le": "2026-12-07T20:53:01+00:00",
+      "repetitions": 3,
+      "duree_s_par_configuration": 20,
+      "duree_totale_s": 342.6,
       "agrege": {
         "tailles_octets": {
           "signature": {
@@ -37,12 +4359,12 @@
             "SLH-DSA-192f": 35664,
             "SLH-DSA-192s": 16224,
             "ECDSA-P256": {
-              "moyenne": 70.667,
-              "ecart_type": 0.577,
+              "moyenne": 71.0,
+              "ecart_type": 1.0,
               "min": 70,
-              "max": 71,
+              "max": 72,
               "n": 3,
-              "amplitude_pct": 1.4
+              "amplitude_pct": 2.8
             },
             "RSA-2048": 256
           },
@@ -63,85 +4385,88 @@
           "kem_pubkey": {
             "ML-KEM-768": 1206,
             "X25519": 44
+          },
+          "kem_chiffre": {
+            "ML-KEM-768": 1088
           }
         },
         "temps_op_us": {
           "ML-DSA-65": {
             "keygen": {
-              "moyenne": 3739.667,
-              "ecart_type": 70.238,
-              "min": 3673,
-              "max": 3813,
+              "moyenne": 4247.333,
+              "ecart_type": 379.666,
+              "min": 3961,
+              "max": 4678,
               "n": 3,
-              "amplitude_pct": 3.7
+              "amplitude_pct": 16.9
             },
             "sign": {
-              "moyenne": 4393.0,
-              "ecart_type": 149.83,
-              "min": 4233,
-              "max": 4530,
+              "moyenne": 4505.333,
+              "ecart_type": 332.401,
+              "min": 4304,
+              "max": 4889,
               "n": 3,
-              "amplitude_pct": 6.8
+              "amplitude_pct": 13.0
             },
             "verify": {
-              "moyenne": 3780.0,
-              "ecart_type": 353.586,
-              "min": 3379,
-              "max": 4047,
+              "moyenne": 3999.0,
+              "ecart_type": 319.118,
+              "min": 3675,
+              "max": 4313,
               "n": 3,
-              "amplitude_pct": 17.7
+              "amplitude_pct": 16.0
             }
           },
           "SLH-DSA-192f": {
             "keygen": {
-              "moyenne": 4542.0,
-              "ecart_type": 106.099,
-              "min": 4443,
-              "max": 4654,
+              "moyenne": 4737.667,
+              "ecart_type": 405.5,
+              "min": 4332,
+              "max": 5143,
               "n": 3,
-              "amplitude_pct": 4.6
+              "amplitude_pct": 17.1
             },
             "sign": {
-              "moyenne": 26795.0,
-              "ecart_type": 605.357,
-              "min": 26107,
-              "max": 27246,
+              "moyenne": 26170.0,
+              "ecart_type": 1410.426,
+              "min": 24731,
+              "max": 27550,
               "n": 3,
-              "amplitude_pct": 4.3
+              "amplitude_pct": 10.8
             },
             "verify": {
-              "moyenne": 4709.667,
-              "ecart_type": 305.4,
-              "min": 4363,
-              "max": 4939,
+              "moyenne": 4760.333,
+              "ecart_type": 733.259,
+              "min": 4331,
+              "max": 5607,
               "n": 3,
-              "amplitude_pct": 12.2
+              "amplitude_pct": 26.8
             }
           },
           "SLH-DSA-192s": {
             "keygen": {
-              "moyenne": 52053.0,
-              "ecart_type": 797.649,
-              "min": 51341,
-              "max": 52915,
+              "moyenne": 52232.333,
+              "ecart_type": 1540.768,
+              "min": 51308,
+              "max": 54011,
               "n": 3,
-              "amplitude_pct": 3.0
+              "amplitude_pct": 5.2
             },
             "sign": {
-              "moyenne": 514313.0,
-              "ecart_type": 3792.165,
-              "min": 510891,
-              "max": 518390,
+              "moyenne": 533740.333,
+              "ecart_type": 28104.317,
+              "min": 511535,
+              "max": 565338,
               "n": 3,
-              "amplitude_pct": 1.5
+              "amplitude_pct": 10.1
             },
             "verify": {
-              "moyenne": 4241.0,
-              "ecart_type": 568.219,
-              "min": 3833,
-              "max": 4890,
+              "moyenne": 3820.667,
+              "ecart_type": 157.176,
+              "min": 3644,
+              "max": 3945,
               "n": 3,
-              "amplitude_pct": 24.9
+              "amplitude_pct": 7.9
             }
           }
         },
@@ -153,83 +4478,126 @@
         },
         "handshake_cps": {
           "ECDSA-P256_X25519": {
-            "moyenne": 2396.667,
-            "ecart_type": 53.877,
-            "min": 2347.5,
-            "max": 2454.26,
+            "moyenne": 2312.007,
+            "ecart_type": 92.615,
+            "min": 2222.9,
+            "max": 2407.77,
             "n": 3,
-            "amplitude_pct": 4.5
+            "amplitude_pct": 8.0
           },
           "ECDSA-P256_X25519MLKEM768": {
-            "moyenne": 2185.28,
-            "ecart_type": 29.174,
-            "min": 2154.51,
-            "max": 2212.54,
+            "moyenne": 2066.173,
+            "ecart_type": 76.428,
+            "min": 2006.61,
+            "max": 2152.35,
             "n": 3,
-            "amplitude_pct": 2.7
+            "amplitude_pct": 7.1
           },
           "RSA-2048_X25519": {
-            "moyenne": 2604.737,
-            "ecart_type": 24.136,
-            "min": 2576.9,
-            "max": 2619.83,
+            "moyenne": 2579.297,
+            "ecart_type": 47.727,
+            "min": 2545.48,
+            "max": 2633.89,
             "n": 3,
-            "amplitude_pct": 1.6
+            "amplitude_pct": 3.4
           },
           "ML-DSA-65_X25519": {
-            "moyenne": 1958.16,
-            "ecart_type": 34.286,
-            "min": 1925.0,
-            "max": 1993.47,
+            "moyenne": 1944.163,
+            "ecart_type": 43.188,
+            "min": 1911.62,
+            "max": 1993.16,
             "n": 3,
-            "amplitude_pct": 3.5
+            "amplitude_pct": 4.2
           },
           "ML-DSA-65_X25519MLKEM768": {
-            "moyenne": 1829.85,
-            "ecart_type": 20.648,
-            "min": 1806.23,
-            "max": 1844.47,
+            "moyenne": 1828.293,
+            "ecart_type": 22.046,
+            "min": 1803.01,
+            "max": 1843.5,
             "n": 3,
-            "amplitude_pct": 2.1
+            "amplitude_pct": 2.2
+          }
+        },
+        "handshake_latence_ms": {
+          "ECDSA-P256_X25519": {
+            "moyenne": 0.433,
+            "ecart_type": 0.018,
+            "min": 0.415,
+            "max": 0.45,
+            "n": 3,
+            "amplitude_pct": 8.1
+          },
+          "ECDSA-P256_X25519MLKEM768": {
+            "moyenne": 0.484,
+            "ecart_type": 0.017,
+            "min": 0.465,
+            "max": 0.498,
+            "n": 3,
+            "amplitude_pct": 6.8
+          },
+          "RSA-2048_X25519": {
+            "moyenne": 0.388,
+            "ecart_type": 0.007,
+            "min": 0.38,
+            "max": 0.393,
+            "n": 3,
+            "amplitude_pct": 3.4
+          },
+          "ML-DSA-65_X25519": {
+            "moyenne": 0.515,
+            "ecart_type": 0.011,
+            "min": 0.502,
+            "max": 0.523,
+            "n": 3,
+            "amplitude_pct": 4.1
+          },
+          "ML-DSA-65_X25519MLKEM768": {
+            "moyenne": 0.547,
+            "ecart_type": 0.007,
+            "min": 0.542,
+            "max": 0.555,
+            "n": 3,
+            "amplitude_pct": 2.4
           }
         },
         "surcouts": {
           "signature_mldsa65_vs_ecdsa_p256": {
-            "moyenne": 46.833,
-            "ecart_type": 0.404,
-            "min": 46.6,
+            "moyenne": 46.633,
+            "ecart_type": 0.651,
+            "min": 46.0,
             "max": 47.3,
             "n": 3,
-            "amplitude_pct": 1.5
+            "amplitude_pct": 2.8
           },
           "certificat_mldsa65_vs_ecdsa_p256": 13.9,
           "kem_mlkem768_vs_x25519": 27.4,
+          "kem_chiffre_mlkem768_vs_x25519": 24.7,
           "signature_slhdsa192f_vs_mldsa65": 10.8,
           "signature_slhdsa192s_vs_mldsa65": 4.9,
           "sign_temps_slhdsa192f_vs_mldsa65": {
-            "moyenne": 6.1,
+            "moyenne": 5.8,
             "ecart_type": 0.265,
-            "min": 5.9,
-            "max": 6.4,
+            "min": 5.6,
+            "max": 6.1,
             "n": 3,
-            "amplitude_pct": 8.2
+            "amplitude_pct": 8.6
           },
           "sign_temps_slhdsa192s_vs_mldsa65": {
-            "moyenne": 117.2,
-            "ecart_type": 4.912,
-            "min": 112.8,
-            "max": 122.5,
+            "moyenne": 119.1,
+            "ecart_type": 13.535,
+            "min": 104.6,
+            "max": 131.4,
             "n": 3,
-            "amplitude_pct": 8.3
+            "amplitude_pct": 22.5
           },
           "handshake_chaine_vs_cert_unique": 2.0,
           "handshake_debit_tout_pqc_vs_classique_pct": {
-            "moyenne": -23.633,
-            "ecart_type": 1.686,
-            "min": -24.8,
-            "max": -21.7,
+            "moyenne": -20.833,
+            "ecart_type": 3.356,
+            "min": -23.6,
+            "max": -17.1,
             "n": 3,
-            "amplitude_pct": 13.1
+            "amplitude_pct": 31.2
           }
         },
         "environnement": {
@@ -249,7 +4617,7 @@
           "protocol": 8,
           "related-crypto-material": 12
         },
-        "duree_s": 0.527
+        "duree_s": 0.909
       },
       "cbom": {
         "composants": 57,
@@ -1559,6 +5927,40 @@
         "rappel_caches_pct": 100.0,
         "findings_corrects": 54,
         "precision_pct": 94.7,
+        "par_type": {
+          "algorithm": {
+            "actifs_plantes": 26,
+            "detectes": 26,
+            "rappel_pct": 100.0,
+            "trouvailles": 27,
+            "trouvailles_correctes": 26,
+            "precision_pct": 96.3
+          },
+          "certificate": {
+            "actifs_plantes": 10,
+            "detectes": 10,
+            "rappel_pct": 100.0,
+            "trouvailles": 10,
+            "trouvailles_correctes": 10,
+            "precision_pct": 100.0
+          },
+          "protocol": {
+            "actifs_plantes": 7,
+            "detectes": 7,
+            "rappel_pct": 100.0,
+            "trouvailles": 8,
+            "trouvailles_correctes": 7,
+            "precision_pct": 87.5
+          },
+          "related-crypto-material": {
+            "actifs_plantes": 11,
+            "detectes": 11,
+            "rappel_pct": 100.0,
+            "trouvailles": 12,
+            "trouvailles_correctes": 11,
+            "precision_pct": 91.7
+          }
+        },
         "faux_negatifs": [],
         "faux_positifs": [
           {
@@ -1578,24 +5980,24 @@
           }
         ]
       },
-      "duree_totale_s": 1.182
+      "duree_totale_s": 2.002
     },
     "si_payroll_B": {
       "si": "data/si_payroll_B",
       "nom": "SI payroll (variante B)",
       "verite_terrain": "data/si_payroll_B/verite_terrain.yaml",
       "inventaire": {
-        "trouvailles": 35,
+        "trouvailles": 38,
         "par_type": {
-          "algorithm": 11,
+          "algorithm": 13,
           "certificate": 7,
-          "protocol": 5,
+          "protocol": 6,
           "related-crypto-material": 12
         },
-        "duree_s": 0.212
+        "duree_s": 0.404
       },
       "cbom": {
-        "composants": 35,
+        "composants": 38,
         "schema_cyclonedx_1_6_valide": true,
         "erreur": null,
         "chemin": "out/cbom_si_payroll_B.json"
@@ -2118,6 +6520,72 @@
             "agilite": "modéré"
           },
           {
+            "emplacement": "data/si_payroll_B/paie/sceau.py:24",
+            "type": "algorithm",
+            "primitive": "SHA-256",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/paie/sceau.py:33",
+            "type": "algorithm",
+            "primitive": "HMAC",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "résistant",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": false
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": false
+              }
+            },
+            "priorite": "P3",
+            "agilite": "modéré"
+          },
+          {
+            "emplacement": "data/si_payroll_B/paie/sceau.py:36",
+            "type": "protocol",
+            "primitive": "PAdES",
+            "outil": "semgrep_crypto",
+            "exposition_quantique": "cassé_par_shor",
+            "statut_classique": "robuste",
+            "mosca": {
+              "prudent": {
+                "annee_menace": 2030,
+                "z_ans": 4,
+                "expose": true
+              },
+              "central": {
+                "annee_menace": 2035,
+                "z_ans": 9,
+                "expose": true
+              }
+            },
+            "priorite": "P1",
+            "agilite": "modéré"
+          },
+          {
             "emplacement": "data/si_payroll_B/requirements.txt:6",
             "type": "algorithm",
             "primitive": "cryptography (AES/RSA)",
@@ -2383,41 +6851,75 @@
           }
         ],
         "resume": {
-          "total": 35,
+          "total": 38,
           "par_priorite": {
             "P0": 8,
-            "P1": 17,
+            "P1": 18,
             "P2": 1,
-            "P3": 9
+            "P3": 11
           },
           "par_exposition": {
-            "cassé_par_shor": 19,
-            "résistant": 6,
+            "cassé_par_shor": 20,
+            "résistant": 8,
             "sans_objet": 9,
             "affaibli_par_grover": 1
           },
           "mosca_exposes": {
-            "prudent": 19,
-            "central": 19
+            "prudent": 20,
+            "central": 20
           },
           "agilite": {
-            "modéré": 17,
+            "modéré": 20,
             "agile": 14,
             "rigide": 4
           },
-          "taux_agilite_pct": 40.0
+          "taux_agilite_pct": 36.8
         }
       },
       "evaluation": {
         "total_verite": 70,
         "total_caches": 15,
-        "total_findings": 35,
-        "detectes": 34,
-        "rappel_pct": 48.6,
+        "total_findings": 38,
+        "detectes": 37,
+        "rappel_pct": 52.9,
         "caches_detectes": 6,
         "rappel_caches_pct": 40.0,
-        "findings_corrects": 34,
-        "precision_pct": 97.1,
+        "findings_corrects": 37,
+        "precision_pct": 97.4,
+        "par_type": {
+          "algorithm": {
+            "actifs_plantes": 36,
+            "detectes": 13,
+            "rappel_pct": 36.1,
+            "trouvailles": 13,
+            "trouvailles_correctes": 13,
+            "precision_pct": 100.0
+          },
+          "certificate": {
+            "actifs_plantes": 7,
+            "detectes": 7,
+            "rappel_pct": 100.0,
+            "trouvailles": 7,
+            "trouvailles_correctes": 7,
+            "precision_pct": 100.0
+          },
+          "protocol": {
+            "actifs_plantes": 11,
+            "detectes": 6,
+            "rappel_pct": 54.5,
+            "trouvailles": 6,
+            "trouvailles_correctes": 6,
+            "precision_pct": 100.0
+          },
+          "related-crypto-material": {
+            "actifs_plantes": 16,
+            "detectes": 11,
+            "rappel_pct": 68.8,
+            "trouvailles": 12,
+            "trouvailles_correctes": 11,
+            "precision_pct": 91.7
+          }
+        },
         "faux_negatifs": [
           {
             "id": "PAY-01",
@@ -2511,30 +7013,6 @@
             "id": "PAY-22",
             "type": "algorithm",
             "primitive": "Ed25519",
-            "ressource": "paie/sceau.py",
-            "visibilite": "visible",
-            "masquage": null
-          },
-          {
-            "id": "PAY-23",
-            "type": "algorithm",
-            "primitive": "SHA-256",
-            "ressource": "paie/sceau.py",
-            "visibilite": "visible",
-            "masquage": null
-          },
-          {
-            "id": "PAY-24",
-            "type": "algorithm",
-            "primitive": "HMAC-MD5",
-            "ressource": "paie/sceau.py",
-            "visibilite": "visible",
-            "masquage": null
-          },
-          {
-            "id": "PAY-25",
-            "type": "protocol",
-            "primitive": "PAdES-B-T",
             "ressource": "paie/sceau.py",
             "visibilite": "visible",
             "masquage": null
@@ -2716,11 +7194,11 @@
           }
         ]
       },
-      "duree_totale_s": 0.882
+      "duree_totale_s": 1.082
     }
   },
   "environnement": {
-    "capture_le": "2026-12-01T20:06:34+00:00",
+    "capture_le": "2026-12-07T20:53:01+00:00",
     "systeme": {
       "distribution": "Debian GNU/Linux 13 (trixie)",
       "noyau": "6.12.117+deb13-amd64",
@@ -2738,23 +7216,23 @@
       "python_complet": "3.12.16 (main, Nov 11 2026, 00:15:59) [Clang 23.1.3 ]",
       "uv": "uv 0.13.8 (x86_64-unknown-linux-gnu)",
       "openssl": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)",
-      "openssh": null,
+      "openssh": "OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.7 9 Jun 2026",
       "docker": "Docker version 26.1.5+dfsg1, build a72d7cd",
       "ollama": "ollama version is 0.40.17",
       "ollama_modeles": [
-        "NAME                       ID              SIZE      MODIFIED   ",
-        "qwen3:0.6b                 7df6b6e09427    522 MB    9 days ago    ",
-        "nomic-embed-text:latest    0a109f422b47    274 MB    9 days ago    ",
-        "qwen3:4b                   359d7dd4bcda    2.5 GB    9 days ago    ",
-        "qwen3:8b                   500a1f067a9f    5.2 GB    9 days ago"
+        "NAME                       ID              SIZE      MODIFIED    ",
+        "qwen3:0.6b                 7df6b6e09427    522 MB    2 weeks ago    ",
+        "nomic-embed-text:latest    0a109f422b47    274 MB    2 weeks ago    ",
+        "qwen3:4b                   359d7dd4bcda    2.5 GB    2 weeks ago    ",
+        "qwen3:8b                   500a1f067a9f    5.2 GB    2 weeks ago"
       ],
       "git": "git version 2.47.3"
     },
     "depot": {
-      "commit": "c35a9e310717441f6da91906742ba548d43a7745",
-      "etiquette": "c35a9e3",
-      "arbre_propre": true,
-      "fichiers_modifies": 0
+      "commit": "5285bf16e66777a9315fe2f20bd01ad44b3d26fe",
+      "etiquette": "5285bf1",
+      "arbre_propre": false,
+      "fichiers_modifies": 28
     }
   }
 }

@@ -10,7 +10,7 @@
       "protocol": 6,
       "related-crypto-material": 12
     },
-    "duree_s": 0.36
+    "duree_s": 0.404
   },
   "cbom": {
     "composants": 38,
@@ -902,6 +902,40 @@
     "rappel_caches_pct": 40.0,
     "findings_corrects": 37,
     "precision_pct": 97.4,
+    "par_type": {
+      "algorithm": {
+        "actifs_plantes": 36,
+        "detectes": 13,
+        "rappel_pct": 36.1,
+        "trouvailles": 13,
+        "trouvailles_correctes": 13,
+        "precision_pct": 100.0
+      },
+      "certificate": {
+        "actifs_plantes": 7,
+        "detectes": 7,
+        "rappel_pct": 100.0,
+        "trouvailles": 7,
+        "trouvailles_correctes": 7,
+        "precision_pct": 100.0
+      },
+      "protocol": {
+        "actifs_plantes": 11,
+        "detectes": 6,
+        "rappel_pct": 54.5,
+        "trouvailles": 6,
+        "trouvailles_correctes": 6,
+        "precision_pct": 100.0
+      },
+      "related-crypto-material": {
+        "actifs_plantes": 16,
+        "detectes": 11,
+        "rappel_pct": 68.8,
+        "trouvailles": 12,
+        "trouvailles_correctes": 11,
+        "precision_pct": 91.7
+      }
+    },
     "faux_negatifs": [
       {
         "id": "PAY-01",
@@ -1176,5 +1210,5 @@
       }
     ]
   },
-  "duree_totale_s": 1.484
+  "duree_totale_s": 1.082
 }

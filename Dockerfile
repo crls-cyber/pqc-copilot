@@ -33,7 +33,10 @@ FROM debian:trixie-slim
 # curl            : installation de uv
 # git             : capturer_environnement.py releve le commit courant
 # make            : point d'entree de toutes les cibles
-# openssl         : version 3.5, primitives post-quantiques
+# openssl         : version 3.5, primitives post-quantiques, ET signature SHA-1
+#                   (data/si_*/generate_pki.py appelle le binaire openssl pour
+#                   les deux certificats SHA-1 plantes : la bibliotheque Python
+#                   `cryptography` refuse de signer en SHA-1, openssl l'autorise)
 # openssh-client  : inventaire SSH et releve de version dans l'environnement
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -45,6 +48,17 @@ RUN apt-get update \
       openssl \
  && rm -rf /var/lib/apt/lists/* \
  && openssl version
+
+# Garde-fou de build. « openssl version » seul ne gardait rien : il reussit
+# quelle que soit la version. On verifie ici la propriete dont le projet depend
+# reellement -- la capacite a signer un certificat en SHA-1, sans laquelle
+# generate_pki.py ne peut pas planter CRT-06 ni CRT-07, et l'inventaire mesure
+# alors un systeme d'information amput.
+RUN openssl req -x509 -newkey rsa:2048 -sha1 -nodes -days 1 \
+      -subj "/CN=garde-fou-sha1" -keyout /tmp/g.key -out /tmp/g.crt >/dev/null 2>&1 \
+ && openssl x509 -in /tmp/g.crt -noout -text | grep -qi 'sha1WithRSA' \
+ && rm -f /tmp/g.key /tmp/g.crt \
+ && echo "signature SHA-1 disponible"
 
 # uv fige a la version utilisee par le projet (voir JOURNAL_Lot0_Socle.md).
 # Le script officiel a ete inspecte avant adoption ; la version est explicite
