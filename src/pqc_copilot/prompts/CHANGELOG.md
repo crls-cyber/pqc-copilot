@@ -35,3 +35,64 @@ Effet mesure : consigne par la campagne d'ablation
 deux champs selon la taille du modele fait partie des resultats publies : c'est
 precisement le genre de capacite ou l'ecart entre un modele de 4 et de 8
 milliards de parametres est attendu.
+
+> **Note du 2026-12-07.** Cette attente etait fausse, et l'entree suivante dit
+> pourquoi : les deux champs restaient vides non par incapacite des modeles,
+> mais parce que le schema les declarait facultatifs.
+
+### 2026-12-06/07 — Architecte : refonte du prompt et des champs requis
+
+**Constat.** La campagne d'ablation du 6 decembre donnait un resultat absurde :
+les deux configurations avec modele perdaient exactement deux criteres sur sept,
+toujours les memes — `trois_vagues` et `couverture_p0_p1` — et `qwen3:8b`
+echouait trois fois sur trois en consommant une demi-heure par tentative. Le
+plus gros modele faisait le moins bien, ce qui devait alerter plutot que
+satisfaire.
+
+**Diagnostic, par un banc d'essai rejouant l'appel reel de l'Architecte.** A
+modele, contexte et prompt identiques, la generation LIBRE enumerait les actifs
+avec leur chemin exact ; la generation CONTRAINTE par le schema ne les ecrivait
+pas. `actifs` et `effort_jours` portaient une valeur par defaut : ils etaient
+donc facultatifs dans le schema JSON, et un decodage contraint saute ce qui est
+facultatif. Le modele ne desobeissait pas — nous lui disions que c'etait
+optionnel. Le meme banc a montre la sortie structuree recopiant le resume de
+risque entier dans le champ `synthese` avant d'aborder la premiere vague, puis
+produisant six vagues : d'ou les 4 424 jetons emis sans jamais refermer le JSON.
+
+**Modifications, indissociables.**
+
+*Prompt* : trois vagues demandees explicitement — le sujet les exige, la grille
+les note, le prompt ne les demandait nulle part ; une consigne dediee par champ,
+chacune avec un EXEMPLE DE FORMAT, le seul champ que les deux modeles
+remplissaient correctement etant le seul qui en avait un ; `synthese` bornee a
+deux phrases, avec interdiction de recopier le contexte.
+
+*Schema* : `actifs`, `effort_jours` et `dependances` deviennent requis ;
+`vagues` devient requise avec au moins un element. Ce que la grille note, le
+schema doit l'exiger. La seconde correction a ete necessaire parce que la
+premiere, seule, avait ouvert une autre porte : rendre chaque vague plus
+couteuse tout en laissant legal de n'en produire AUCUNE. `qwen3:4b` a pris cette
+sortie trois fois sur trois, emettant une synthese et zero vague sans la moindre
+erreur.
+
+**Effet mesure.** Les quatre configurations ont ete remesurees ensemble, sur la
+meme grille, inchangee.
+
+| Configuration | Avant | Apres |
+|---|---|---|
+| (a) aucun modele | 71,4 % | 71,4 % |
+| (b) `qwen3:4b` | 42,9 % | **98,1 %** |
+| (c) `qwen3:8b` | echec x3 | **96,3 %** |
+| (d) `qwen3:0.6b` | 57,1 % | **72,6 %** |
+
+La reference deterministe est **inchangee**, ce qui etablit que la grille n'a pas
+ete rendue plus clemente : elle note exactement comme avant. Ce qui a change,
+c'est ce que nous demandions.
+
+**Ce qui n'a PAS ete modifie.** Aucun parametre d'echantillonnage : temperature
+0, graine 42 et fenetre de contexte 8 192 sont ceux du 5 decembre. La
+documentation de Qwen deconseille pourtant le decodage glouton, et un profil de
+sampling alternatif avait ete essaye au banc — il n'a pas ete retenu, la
+correction du prompt et du schema ayant suffi. Une borne `num_predict` a
+toutefois ete declaree, pour qu'une generation qui ne se termine pas echoue
+avant la borne de temps plutot que de la consommer entierement.

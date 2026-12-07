@@ -3,7 +3,7 @@
 [![CI](https://github.com/crls-cyber/pqc-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/crls-cyber/pqc-copilot/actions/workflows/ci.yml)
 [![Licence Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE)
 [![Documentation CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-blue)](LICENSE-docs)
-[![Couverture ≥ 70 %](https://img.shields.io/badge/couverture-93%25-brightgreen)](#tests)
+[![Couverture des outils 86 %](https://img.shields.io/badge/couverture%20outils-86%25-brightgreen)](#tests)
 
 **Copilote multi-agents de migration post-quantique** : inventaire
 cryptographique d'un système d'information, génération d'un CBOM CycloneDX 1.6,
@@ -37,9 +37,10 @@ regénéré.
 
 | | Valeur observée |
 |---|---|
-| Durée | <!-- À COMPLÉTER : mesure sous `/usr/bin/time -v make reproduce`. L'ancienne valeur de 7 min 54 ne couvrait que la partie déterministe et précède l'ajout de l'audit du copilote à cette cible. --> |
+| Durée | 33 min 36 s, dont 25 min 41 s pour l'audit du copilote |
 | Mémoire requise | 8 Go au minimum, 16 Go recommandés |
-| Machine de référence | Debian 13.7, 4 vCPU, 15,6 Go |
+| Mémoire de pointe mesurée | 173 Mio pour le pipeline, hors serveur de modèles |
+| Machine de référence | Debian 13.7, 4 vCPU, 15,6 Go, **sur secteur** |
 
 La campagne d'ablation, plus longue, se lance à part :
 
@@ -79,18 +80,23 @@ cryptographique, aucun score, aucune métrique n'est confié au modèle.
 | | Variante A (développement) | Variante B (non vue) |
 |---|---|---|
 | Actifs plantés | 54, dont 14 cachés | 70, dont 15 cachés |
-| Rappel | 100 % | **48,6 %** |
-| Précision | 94,7 % | **97,1 %** |
+| Rappel | 100 % | **52,9 %** |
+| Précision | 94,7 % | **97,4 %** |
 
 Le copilote conserve sa justesse sur un système d'information qu'il n'a jamais
-vu, mais perd la moitié de son rappel. L'analyse des causes figure dans
+vu, mais y perd près de la moitié de son rappel. Le détail par type d'actif est
+plus parlant que ce taux global : le rappel reste à **100 % sur les
+certificats**, qu'il décode, et tombe à **36,1 % sur les algorithmes**, qu'il
+reconnaît par leur nom. L'analyse complète figure dans
 [`SYSTEM_CARD.md`](SYSTEM_CARD.md).
 
 | Grandeur | Classique | Post-quantique | Rapport |
 |---|---|---|---|
-| Signature | ECDSA P-256 : 71 o | ML-DSA-65 : 3 309 o | ×46,8 |
+| Signature | ECDSA P-256 : 71 o | ML-DSA-65 : 3 309 o | ×46,6 |
 | Clé d'échange | X25519 : 44 o | ML-KEM-768 : 1 206 o | ×27,4 |
-| Débit de poignée de main | — | — | −23,6 % ± 1,7 |
+| Chiffré d'encapsulation | X25519 : 44 o | ML-KEM-768 : 1 088 o | ×24,7 |
+| Débit de poignée de main | 2 312 /s | 1 828 /s | **−20,8 % ± 3,4** |
+| Latence de poignée de main | 0,433 ms | 0,547 ms | ×1,26 |
 
 Toutes les valeurs citées proviennent de `results/metrics.json`, et les mesures
 variables sont répétées trois fois avec leur écart type.
@@ -110,8 +116,19 @@ uv run python scripts/run_audit.py --afficher-traces traces/essai.jsonl
 ## Tests
 
 ```bash
-make test     # 92 tests
+make test     # 128 tests
 make cov      # couverture, seuil 70 % verrouillé
+```
+
+Le sujet exige 70 % de couverture **sur le paquet des outils déterministes** :
+`pqc_copilot.outils` est couvert à **86 %** (373 instructions, 52 non couvertes).
+La couverture de l'ensemble du paquet `pqc_copilot` est de **71 %**, tirée vers
+le bas par `rag.py` à 26 % — l'indexation sémantique s'éprouve par les résultats
+du copilote, pas par des tests unitaires. Les deux chiffres se vérifient ainsi :
+
+```bash
+uv run pytest --cov=pqc_copilot.outils --cov-report=term   # 86 %
+uv run pytest --cov=pqc_copilot --cov-report=term          # 71 %
 ```
 
 ---

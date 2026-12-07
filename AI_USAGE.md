@@ -74,9 +74,21 @@ laissés passer, et qui figurent au rapport :
 - La **liste des répertoires analysés** était figée, rendant invisible un
   module métier entier.
 - Les prédictions chiffrées de l'assistant se sont révélées **fausses à
-  plusieurs reprises** — rappel attendu à 56 % contre 48,6 % mesurés, durée
-  d'exécution annoncée à 18 minutes contre 28 à 36 réelles. Les chiffres
+  plusieurs reprises** — rappel attendu à 56 % contre 52,9 % mesurés, durée
+  d'exécution annoncée à 18 minutes contre 33 min 36 s réelles. Les chiffres
   publiés sont les chiffres mesurés.
+- Plus grave que les prédictions : l'assistant a **cité de mémoire, à tort, des
+  valeurs déjà mesurées**, à six reprises au cours de la séance du 7 décembre,
+  en les présentant comme des faits plutôt qu'en les relisant dans les
+  fichiers de résultats. Chaque erreur a été détectée en confrontant
+  l'affirmation au fichier, jamais par l'assistant lui-même. C'est la raison
+  pour laquelle les décomptes publiés dans `SYSTEM_CARD.md` sont désormais
+  accompagnés de la commande qui les recalcule.
+- Un diagnostic erroné a également été produit et corrigé le même jour : un
+  ralentissement d'un facteur 1,7 du banc a d'abord été attribué à une
+  contention de processeur, alors qu'il provenait de l'état d'alimentation de
+  la machine hôte. L'hypothèse a été réfutée par la mesure, puis la cause réelle
+  établie par une mesure contrôlée batterie contre secteur.
 
 Une erreur de méthode a également été commise puis corrigée : la première
 vérité terrain de la variante B suivait des conventions différentes de celles
