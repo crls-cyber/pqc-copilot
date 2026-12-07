@@ -1,0 +1,134 @@
+/* Feuille de style du rapport technique — pqc-copilot
+ *
+ * Destinée à WeasyPrint, qui rend le CSS « paged media » : @page, compteurs de
+ * page, veuves et orphelines. Les couleurs reprennent la palette du site
+ * (scripts/generer_site.py), pour qu'un lecteur passant du PDF à la page de
+ * résultats reconnaisse le même objet.
+ *
+ * Aucune ressource distante : polices système, pas de @import, pas de CDN. Le
+ * rendu doit être identique sur une machine hors ligne.
+ */
+
+@page {
+  size: A4;
+  margin: 14mm 14mm 13mm 14mm;
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-size: 8.5pt;
+    color: #666666;
+  }
+  @top-right {
+    content: "pqc-copilot — rapport technique v1.0.0";
+    font-size: 8pt;
+    color: #999999;
+  }
+}
+
+/* La première page ne porte ni en-tête ni numéro : c'est la page de titre. */
+@page :first {
+  @top-right { content: ""; }
+  @bottom-center { content: ""; }
+}
+
+html {
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 9.5pt;
+  line-height: 1.32;
+  color: #191919;
+  hyphens: auto;
+}
+
+body { margin: 0; text-align: justify; }
+
+h1, h2, h3, h4 {
+  font-family: "DejaVu Sans", "Liberation Sans", Helvetica, Arial, sans-serif;
+  color: #0e3d7e;
+  line-height: 1.25;
+  text-align: left;
+  break-after: avoid;          /* jamais un titre seul en bas de page */
+}
+
+h1 {
+  font-size: 17pt;
+  margin: 0 0 0.45em;
+  border-bottom: 2px solid #1b64be;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 12pt;
+  margin: 0.9em 0 0.3em;
+  border-bottom: 1px solid #e4e4e4;
+  padding-bottom: 0.2em;
+  break-before: auto;
+}
+h3 { font-size: 10.5pt; margin: 0.85em 0 0.3em; }
+h4 { font-size: 9.8pt; margin: 0.7em 0 0.25em; color: #333333; }
+
+p { margin: 0 0 0.36em; orphans: 2; widows: 2; }
+
+/* Tableaux : compacts, lisibles, et jamais coupés en deux si l'on peut
+ * l'éviter. L'en-tête se répète si la coupure est inévitable. */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5em 0 0.7em;
+  font-size: 8pt;
+  font-family: "DejaVu Sans", "Liberation Sans", Helvetica, Arial, sans-serif;
+  break-inside: avoid;
+}
+thead { display: table-header-group; }
+th, td {
+  border-bottom: 1px solid #d8d8d8;
+  padding: 2.5pt 4pt;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  color: #0e3d7e;
+  font-weight: 600;
+  border-bottom: 1.5px solid #1b64be;
+}
+tbody tr:nth-child(even) { background: #f7f9fc; }
+
+code, pre {
+  font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 8pt;
+}
+code { background: #f2f4f7; padding: 0.5pt 2pt; border-radius: 2pt; }
+pre {
+  background: #f7f9fc;
+  border-left: 2.5pt solid #84b9f3;
+  padding: 4pt 7pt;
+  margin: 0.45em 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  break-inside: avoid;
+  font-size: 7.5pt;
+  line-height: 1.3;
+}
+pre code { background: none; padding: 0; }
+
+blockquote {
+  margin: 0.5em 0;
+  padding: 3pt 9pt;
+  border-left: 2.5pt solid #f2a600;
+  background: #fffaf0;
+  break-inside: avoid;
+}
+blockquote p { margin: 0 0 0.3em; }
+blockquote p:last-child { margin-bottom: 0; }
+
+ul, ol { margin: 0 0 0.36em; padding-left: 1.2em; }
+li { margin-bottom: 0.08em; }
+
+a { color: #1b64be; text-decoration: none; }
+
+img, svg { max-width: 100%; break-inside: avoid; }
+
+hr {
+  border: none;
+  border-top: 1px solid #e4e4e4;
+  margin: 0.9em 0;
+}
+
+strong { color: #0e3d7e; }

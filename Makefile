@@ -127,6 +127,33 @@ metrics: | $(RAW)
 site:
 	$(PY) scripts/generer_site.py --sortie docs
 
+# --- Rapport technique : docs/rapport.md -> docs/rapport.pdf ---------------
+# Le sujet exige le rapport a l'adresse docs/rapport.pdf. Il est PRODUIT sur la
+# machine, et non depose a la main : la commande ci-dessous est la seule source
+# du PDF publie.
+#
+# Chaine : pandoc traduit le Markdown en HTML5 autonome, weasyprint applique
+# docs/rapport.css (format A4, numeros de page, veuves et orphelines) et rend le
+# PDF. Aucun moteur TeX, aucune ressource distante.
+#
+# Prerequis, une seule fois :  sudo apt-get install -y pandoc weasyprint
+rapport:
+	@command -v pandoc     >/dev/null || { echo "!! pandoc absent : sudo apt-get install -y pandoc" ; exit 1 ; }
+	@command -v weasyprint >/dev/null || { echo "!! weasyprint absent : sudo apt-get install -y weasyprint" ; exit 1 ; }
+	pandoc docs/rapport.md \
+	  --from=gfm --to=html5 --standalone \
+	  --metadata title="Copilote multi-agents de migration post-quantique" \
+	  --metadata lang=fr \
+	  --css=rapport.css \
+	  --table-of-contents --toc-depth=1 \
+	  -o docs/rapport.html
+	cd docs && weasyprint rapport.html rapport.pdf
+	@echo ">>> docs/rapport.pdf ecrit ($$(du -h docs/rapport.pdf | cut -f1))"
+	@echo -n ">>> pages (le sujet en demande 12 a 20) : "
+	@pdfinfo docs/rapport.pdf 2>/dev/null | awk '/^Pages/{print $$2}' \
+	  || python3 -c "import pypdf;print(len(pypdf.PdfReader('docs/rapport.pdf').pages))" 2>/dev/null \
+	  || echo "non compte (installer poppler-utils pour le savoir)"
+
 # --- Evaluation reduite ----------------------------------------------------
 # Une execution du copilote avec le tres petit modele. Tolerante a l'absence
 # d'Ollama et a l'echec de l'execution : l'integration continue doit exercer la

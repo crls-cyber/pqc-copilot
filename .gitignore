@@ -74,3 +74,6 @@ traces/*.log
 # Corpus RAG : PDF regenerables (5 via script) ou a licence non explicite (avis ANSSI) -> non versionnes
 data/standards/*.pdf
 data/standards/index/
+
+# Intermediaire de production du rapport (pandoc -> weasyprint)
+docs/rapport.html
